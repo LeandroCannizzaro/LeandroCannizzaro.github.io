@@ -45,5 +45,8 @@ table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto
 th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: start; vertical-align: top; }
 code { background: var(--card); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
 .qr { width: 190px; background: #fff; padding: 8px; border-radius: 12px; }
+.get { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start; }
+.get > div { flex: 1 1 320px; min-width: 0; }
+.get figure { margin: 0 auto; max-width: 190px; text-align: center; color: var(--muted); font-size: .9rem; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; padding: 24px 0 40px; margin-top: 30px; }
 @media (max-width: 760px) { .hero .wrap, .split { grid-template-columns: 1fr; } .hero { padding: 32px 0; } }
