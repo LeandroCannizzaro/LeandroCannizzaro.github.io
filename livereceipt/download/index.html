@@ -23,11 +23,11 @@
   <div class="get">
     <div>
   
-  <p><a class="button" href="https://github.com/LeandroCannizzaro/livereceipt-releases/releases/latest/download/LiveReceipt.apk">Scarica l'APK 0.4.0</a></p>
+  <p><a class="button" href="https://github.com/LeandroCannizzaro/livereceipt-releases/releases/latest/download/LiveReceipt.apk">Scarica l'APK 0.5.0</a></p>
   <table>
-    <tr><th>Versione</th><td>0.4.0 del 2026-12-01</td></tr>
+    <tr><th>Versione</th><td>0.5.0 del 2026-12-01</td></tr>
     <tr><th>Dimensione</th><td>105 MB</td></tr>
-    <tr><th>SHA-256 del file</th><td><code>25cbdde979e36a912ff75785c294769288542072372de08fbfc8d3af078ac34e</code></td></tr>
+    <tr><th>SHA-256 del file</th><td><code>b065fa8f473e9acac7974ad30198c5edd4784bea192c345f23cd1c989814a89d</code></td></tr>
     <tr><th>Impronta SHA-256 del certificato</th><td><code>b1068dcc5e2d605f781da9d5493a6cad0ca8aa54c8fd11e01526696038153897</code></td></tr>
   </table>
   
@@ -36,6 +36,8 @@
       <img class="qr" src="/livereceipt/assets/qr-it.svg" alt="Codice QR di questa pagina">
       <figcaption>Sei al computer? Inquadra il codice con il telefono.</figcaption>
     </figure>
+    <!-- On an Android device the code would only point back to this page. -->
+    <script>if (/Android/i.test(navigator.userAgent)) document.querySelector('.get figure').remove();</script>
   </div>
 
   <h2>Requisiti</h2>
