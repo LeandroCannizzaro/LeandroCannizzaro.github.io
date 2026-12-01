@@ -151,7 +151,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <p><bdi class="ui">Avec vérification</bdi> est le mode par défaut : c'est le plus sûr quand les données lues doivent être vérifiées tout de suite.</p>
 <h2>Le même ticket deux fois</h2>
 <p>Chaque prise de vue de la caméra est comparée aux 3 derniers tickets enregistrés pendant le balayage en cours. S'il s'agit du même ticket, il n'est pas capturé et <bdi class="ui">Reçu déjà capturé : pas de second enregistrement</bdi> s'affiche en haut. Cela vaut pour tous les modes de capture, pas pour les images importées ; un ticket écarté à la vérification peut être cadré de nouveau.</p>
-<p>La comparaison se fait sur l'appareil et ne regarde que l'image, sans lire le texte : deux tickets qui diffèrent de quelques caractères (même magasin et mêmes articles, autre heure) peuvent sembler identiques. Dans ce cas, arrêtez le balayage, relancez-le et capturez le second.</p>
+<p>La comparaison se fait sur l'appareil. À chaque prise de vue, l'application lit le numéro du document (par exemple « DOCUMENTO N. 0123-0045 ») et le numéro de série de la caisse enregistreuse, souvent précédé de « RT » : s'ils coïncident, c'est le même ticket, même cadré autrement. La lecture a lieu aussi avec le niveau qui n'enregistre que l'image ; elle sert à la comparaison et n'est pas enregistrée dans le ticket. Quand le numéro n'est pas lisible, ce sont les images qui sont comparées : deux tickets presque identiques peuvent alors sembler les mêmes. Dans ce cas, arrêtez le balayage, relancez-le et capturez le second. Cadrez aussi le bas du ticket, où ces numéros sont généralement imprimés.</p>
 <h2>Importer des images</h2>
 <p>Appuyez sur <bdi class="ui">🖼 Importer un fichier</bdi> et choisissez un ou plusieurs fichiers. Chaque image est recadrée et lue comme un ticket capturé avec la webcam.</p>
 <h2>Conseils pour une bonne capture</h2>
@@ -603,7 +603,7 @@ Il manque une ligne, ou une remise ou un prix a été mal lu : corrigez les <a h
 <p><strong>Le montant, la date et le commerçant n'apparaissent pas.</strong>
 Le niveau de capture par défaut n'enregistre que l'image. Pour lire les données, choisissez <bdi class="ui">Images + données de base</bdi> ou <bdi class="ui">Images + données complètes</bdi> dans les <a href="#capture-settings">réglages de capture</a> : cela vaut pour les tickets capturés ensuite.</p>
 <p><strong>L'application dit que le ticket est déjà capturé, mais c'en est un autre.</strong>
-Deux tickets presque identiques peuvent sembler <a href="#capture">le même</a> : arrêtez le balayage, relancez-le et capturez-le.</p>
+Si le numéro du document n'est pas lisible, deux tickets presque identiques peuvent sembler <a href="#capture">le même</a> : arrêtez le balayage, relancez-le et capturez-le.</p>
 <p><strong>La webcam ne démarre pas.</strong>
 Vérifiez qu'aucune autre application ne l'utilise et que le système d'exploitation en autorise l'usage. En attendant, vous pouvez importer des images depuis des fichiers.</p>
 <p class="back"><a href="#contents">↑ Sommaire</a></p></section>

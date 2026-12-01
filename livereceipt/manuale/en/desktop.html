@@ -151,7 +151,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <p><bdi class="ui">With review</bdi> is the default mode: it is the safest when the data read must be checked straight away.</p>
 <h2>The same receipt twice</h2>
 <p>Every camera shot is compared with the last 3 receipts saved in the current scan. If it is the same receipt it is not captured, and <bdi class="ui">Receipt already captured: not saved again</bdi> appears at the top. This applies to every capture mode, not to imported images; a receipt discarded at checking can be framed again.</p>
-<p>The comparison runs on the device and looks only at the image, without reading the text: two receipts that differ in a few characters (same shop and items, another time) may look like the same one. In that case stop the scan, start it again and capture the second one.</p>
+<p>The comparison runs on the device. At every shot the app reads the document number (for example “DOCUMENTO N. 0123-0045”) and the serial number of the cash register, often preceded by “RT”: when they match it is the same receipt, even framed differently. The reading happens also with the level that saves only the image; it serves the comparison and is not saved in the receipt. When the number cannot be read the images are compared: two nearly identical receipts may then look like the same one. In that case stop the scan, start it again and capture the second one. Frame the bottom of the receipt too, where these numbers are usually printed.</p>
 <h2>Importing images</h2>
 <p>Press <bdi class="ui">🖼 Import file</bdi> and choose one or more files. Each image is cropped and read like a receipt captured with the webcam.</p>
 <h2>Tips for a good capture</h2>
@@ -603,7 +603,7 @@ A line is missing, or a discount or price was misread: correct the <a href="#ite
 <p><strong>Amount, date and merchant do not appear.</strong>
 The default capture level saves only the image. To read the data choose <bdi class="ui">Images + basic data</bdi> or <bdi class="ui">Images + full data</bdi> in the <a href="#capture-settings">capture settings</a>: it applies to the receipts captured from then on.</p>
 <p><strong>It says the receipt was already captured, but it is another one.</strong>
-Two nearly identical receipts may look like <a href="#capture">the same one</a>: stop the scan, start it again and capture it.</p>
+If the document number cannot be read, two nearly identical receipts may look like <a href="#capture">the same one</a>: stop the scan, start it again and capture it.</p>
 <p><strong>The webcam does not start.</strong>
 Check that no other application is using it and that the operating system allows its use. Meanwhile you can import images from files.</p>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>

@@ -171,7 +171,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <p><bdi class="ui">Con verifica</bdi> è la modalità predefinita: è la più sicura quando i dati letti vanno controllati subito.</p>
 <h2>Lo stesso scontrino due volte</h2>
 <p>Ogni scatto della fotocamera viene confrontato con gli ultimi 3 scontrini salvati nella scansione in corso. Se è lo stesso scontrino non viene acquisito e in alto compare <bdi class="ui">Scontrino già acquisito: non salvato di nuovo</bdi>. Vale per tutte le modalità di acquisizione, non per le immagini importate; uno scontrino scartato nella verifica si può inquadrare di nuovo.</p>
-<p>Il confronto avviene sul dispositivo e guarda solo l'immagine, senza leggere il testo: due scontrini che differiscono per pochi caratteri (stesso negozio e stessi articoli, ora diversa) possono sembrare lo stesso. In quel caso ferma la scansione e riavviala, poi acquisisci il secondo.</p>
+<p>Il confronto avviene sul dispositivo. A ogni scatto l'app legge il numero del documento (per esempio «DOCUMENTO N. 0123-0045») e il numero di matricola del registratore di cassa, spesso preceduto da «RT»: se coincidono è lo stesso scontrino, anche inquadrato in modo diverso. La lettura avviene anche con il livello che salva solo l'immagine; serve al confronto e non viene salvata nello scontrino. Quando il numero non si legge, si confrontano le immagini: due scontrini quasi identici possono allora sembrare lo stesso. In quel caso ferma la scansione e riavviala, poi acquisisci il secondo. Inquadra anche il fondo dello scontrino, dove di solito sono stampati questi numeri.</p>
 <h2>Importare immagini</h2>
 <p>Premi Importa (1) e scegli una o più foto. Ogni immagine viene ritagliata e letta come uno scontrino acquisito con la fotocamera. Se importi una sola immagine si apre il suo dettaglio, altrimenti l'elenco.</p>
 <h2>Consigli per una buona acquisizione</h2>
@@ -623,7 +623,7 @@ Manca una riga, oppure uno sconto o un prezzo è stato letto male: correggi gli 
 <p><strong>Importo, data ed esercente non compaiono.</strong>
 Il livello di acquisizione predefinito salva la sola immagine. Per leggere i dati scegli <bdi class="ui">Immagini + dati base</bdi> o <bdi class="ui">Immagini + dati completi</bdi> nelle <a href="#capture-settings">impostazioni di acquisizione</a>: vale per gli scontrini successivi.</p>
 <p><strong>Compare «già acquisito», ma è un altro scontrino.</strong>
-Due scontrini quasi identici possono sembrare <a href="#capture">lo stesso</a>: ferma la scansione, riavviala e acquisiscilo.</p>
+Se il numero del documento non si legge, due scontrini quasi identici possono sembrare <a href="#capture">lo stesso</a>: ferma la scansione, riavviala e acquisiscilo.</p>
 <p><strong>La fotocamera non si avvia.</strong>
 Concedi il permesso della fotocamera dalle impostazioni di sistema del telefono e riapri l'app. Nel frattempo puoi importare le foto.</p>
 <p class="back"><a href="#contents">↑ Indice</a></p></section>

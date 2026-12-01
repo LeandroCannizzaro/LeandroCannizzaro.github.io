@@ -151,7 +151,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <p><bdi class="ui">Mit Prüfung</bdi> ist der Standardmodus: Er ist am sichersten, wenn die gelesenen Daten sofort geprüft werden müssen.</p>
 <h2>Derselbe Beleg zweimal</h2>
 <p>Jede Kameraaufnahme wird mit den letzten 3 Belegen verglichen, die im laufenden Scan gespeichert wurden. Ist es derselbe Beleg, wird er nicht erfasst, und oben erscheint <bdi class="ui">Beleg bereits erfasst: nicht erneut gespeichert</bdi>. Das gilt für alle Erfassungsmodi, nicht für importierte Bilder; ein bei der Prüfung verworfener Beleg kann erneut aufgenommen werden.</p>
-<p>Der Vergleich läuft auf dem Gerät und betrachtet nur das Bild, ohne den Text zu lesen: Zwei Belege, die sich nur in wenigen Zeichen unterscheiden (gleiches Geschäft und gleiche Artikel, andere Uhrzeit), können wie derselbe aussehen. Beenden Sie dann den Scan, starten Sie ihn neu und erfassen Sie den zweiten.</p>
+<p>Der Vergleich läuft auf dem Gerät. Bei jeder Aufnahme liest die App die Dokumentnummer (zum Beispiel „DOCUMENTO N. 0123-0045“) und die Seriennummer der Registrierkasse, oft nach „RT“: Stimmen sie überein, ist es derselbe Beleg, auch wenn er anders im Bild liegt. Gelesen wird auch auf der Stufe, die nur das Bild speichert; das Gelesene dient dem Vergleich und wird nicht im Beleg gespeichert. Ist die Nummer nicht lesbar, werden die Bilder verglichen: Zwei fast gleiche Belege können dann wie derselbe aussehen. Beenden Sie in diesem Fall den Scan, starten Sie ihn neu und erfassen Sie den zweiten. Nehmen Sie auch den unteren Teil des Belegs auf, wo diese Nummern meist stehen.</p>
 <h2>Bilder importieren</h2>
 <p>Drücken Sie <bdi class="ui">🖼 Datei importieren</bdi> und wählen Sie eine oder mehrere Dateien. Jedes Bild wird zugeschnitten und wie ein mit der Webcam erfasster Beleg gelesen.</p>
 <h2>Tipps für eine gute Aufnahme</h2>
@@ -603,7 +603,7 @@ Es fehlt eine Zeile, oder ein Rabatt oder Preis wurde falsch gelesen: Korrigiere
 <p><strong>Betrag, Datum und Händler erscheinen nicht.</strong>
 Die voreingestellte Erfassungsstufe speichert nur das Bild. Damit Daten gelesen werden, wählen Sie in den <a href="#capture-settings">Erfassungseinstellungen</a> <bdi class="ui">Bilder + Basisdaten</bdi> oder <bdi class="ui">Bilder + vollständige Daten</bdi>: Das gilt für die danach erfassten Belege.</p>
 <p><strong>Der Beleg soll bereits erfasst sein, ist aber ein anderer.</strong>
-Zwei fast gleiche Belege können wie <a href="#capture">derselbe</a> aussehen: Beenden Sie den Scan, starten Sie ihn neu und erfassen Sie ihn.</p>
+Ist die Dokumentnummer nicht lesbar, können zwei fast gleiche Belege wie <a href="#capture">derselbe</a> aussehen: Beenden Sie den Scan, starten Sie ihn neu und erfassen Sie ihn.</p>
 <p><strong>Die Webcam startet nicht.</strong>
 Prüfen Sie, ob keine andere Anwendung sie verwendet und ob das Betriebssystem ihre Nutzung erlaubt. In der Zwischenzeit können Sie Bilder aus Dateien importieren.</p>
 <p class="back"><a href="#contents">↑ Inhalt</a></p></section>

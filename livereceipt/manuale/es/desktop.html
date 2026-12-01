@@ -151,7 +151,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <p><bdi class="ui">Con verificación</bdi> es el modo predeterminado: es el más seguro cuando hay que comprobar los datos leídos de inmediato.</p>
 <h2>El mismo ticket dos veces</h2>
 <p>Cada foto de la cámara se compara con los últimos 3 tickets guardados en el escaneo en curso. Si es el mismo ticket no se captura y arriba aparece <bdi class="ui">Recibo ya capturado: no se ha guardado de nuevo</bdi>. Vale para todos los modos de captura, no para las imágenes importadas; un ticket descartado en la comprobación se puede volver a encuadrar.</p>
-<p>La comparación se hace en el dispositivo y mira solo la imagen, sin leer el texto: dos tickets que difieren en pocos caracteres (misma tienda y mismos artículos, otra hora) pueden parecer el mismo. En ese caso detén el escaneo, vuelve a iniciarlo y captura el segundo.</p>
+<p>La comparación se hace en el dispositivo. En cada foto la aplicación lee el número del documento (por ejemplo «DOCUMENTO N. 0123-0045») y el número de serie de la caja registradora, a menudo precedido de «RT»: si coinciden es el mismo ticket, aunque esté encuadrado de otra forma. La lectura se hace también con el nivel que guarda solo la imagen; sirve para la comparación y no se guarda en el ticket. Cuando el número no se puede leer se comparan las imágenes: entonces dos tickets casi idénticos pueden parecer el mismo. En ese caso detén el escaneo, vuelve a iniciarlo y captura el segundo. Encuadra también la parte de abajo del ticket, donde suelen estar impresos estos números.</p>
 <h2>Importar imágenes</h2>
 <p>Pulsa <bdi class="ui">🖼 Importar archivo</bdi> y elige uno o más archivos. Cada imagen se recorta y se lee como un ticket capturado con la cámara web.</p>
 <h2>Consejos para una buena captura</h2>
@@ -603,7 +603,7 @@ Falta una línea, o se leyó mal un descuento o un precio: corrige los <a href="
 <p><strong>No aparecen el importe, la fecha ni el comercio.</strong>
 El nivel de captura predeterminado guarda solo la imagen. Para leer los datos elige <bdi class="ui">Imágenes + datos básicos</bdi> o <bdi class="ui">Imágenes + datos completos</bdi> en los <a href="#capture-settings">ajustes de captura</a>: vale para los tickets que captures a partir de entonces.</p>
 <p><strong>Dice que el ticket ya se capturó, pero es otro.</strong>
-Dos tickets casi idénticos pueden parecer <a href="#capture">el mismo</a>: detén el escaneo, vuelve a iniciarlo y captúralo.</p>
+Si el número del documento no se puede leer, dos tickets casi idénticos pueden parecer <a href="#capture">el mismo</a>: detén el escaneo, vuelve a iniciarlo y captúralo.</p>
 <p><strong>La cámara web no se inicia.</strong>
 Comprueba que ninguna otra aplicación la esté usando y que el sistema operativo permita su uso. Mientras tanto puedes importar imágenes desde archivos.</p>
 <p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
