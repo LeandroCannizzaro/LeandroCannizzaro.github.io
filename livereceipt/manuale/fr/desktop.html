@@ -58,7 +58,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <nav id="contents" class="toc"><h2>Sommaire</h2><ol><li><a href="#getting-started">Premiers pas</a></li><li><a href="#capture">Capturer un ticket</a></li><li><a href="#capture-settings">R&#233;glages de capture</a></li><li><a href="#review">V&#233;rifier et corriger</a></li><li><a href="#items">Articles et cat&#233;gories</a></li><li><a href="#archive">L&#39;archive des tickets</a></li><li><a href="#recognition">Reconnaissance</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Envoi par e-mail</a></li><li><a href="#privacy">Donn&#233;es et confidentialit&#233;</a></li><li><a href="#troubleshooting">D&#233;pannage</a></li><li><a href="#platforms">Diff&#233;rences entre smartphone et Desktop</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Premiers pas</h1>
-<p>LiveReceipt photographie les tickets de caisse, les recadre, lit le montant, la date et le commerçant, puis les conserve dans une archive sur l'appareil. Vous pouvez ensuite les corriger, les transformer en PDF et les envoyer par e-mail, par exemple pour une note de frais.</p>
+<p>LiveReceipt photographie les tickets de caisse, les recadre, lit le montant, la date et le commerçant, puis les conserve dans une archive sur l'appareil. Vous pouvez ensuite les corriger, les transformer en PDF et les envoyer par e-mail, par exemple pour une note de frais. Ce qui est lu dépend du <a href="#capture-settings">niveau de capture</a> : avec celui par défaut, seule l'image est enregistrée, sans lecture des données.</p>
 <p>Tout ce qui sert à capturer et à lire les tickets se trouve dans l'application : le réseau n'est nécessaire que si vous choisissez un outil de reconnaissance IA dans le cloud ou si vous envoyez des e-mails.</p>
 <h2>Les trois sections de l'application</h2>
 <p>Dans la barre latérale à gauche, il y a trois entrées :</p>
@@ -149,6 +149,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p><bdi class="ui">Avec vérification</bdi> est le mode par défaut : c'est le plus sûr quand les données lues doivent être vérifiées tout de suite.</p>
+<h2>Le même ticket deux fois</h2>
+<p>Chaque prise de vue de la caméra est comparée aux 3 derniers tickets enregistrés pendant le balayage en cours. S'il s'agit du même ticket, il n'est pas capturé et <bdi class="ui">Reçu déjà capturé : pas de second enregistrement</bdi> s'affiche en haut. Cela vaut pour tous les modes de capture, pas pour les images importées ; un ticket écarté à la vérification peut être cadré de nouveau.</p>
+<p>La comparaison se fait sur l'appareil et ne regarde que l'image, sans lire le texte : deux tickets qui diffèrent de quelques caractères (même magasin et mêmes articles, autre heure) peuvent sembler identiques. Dans ce cas, arrêtez le balayage, relancez-le et capturez le second.</p>
 <h2>Importer des images</h2>
 <p>Appuyez sur <bdi class="ui">🖼 Importer un fichier</bdi> et choisissez un ou plusieurs fichiers. Chaque image est recadrée et lue comme un ticket capturé avec la webcam.</p>
 <h2>Conseils pour une bonne capture</h2>
@@ -178,7 +181,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>1</td>
 <td><bdi class="ui">Image originale seule</bdi></td>
-<td>Le ticket recadré et redressé, sans lecture des données. Dans la liste, il apparaît comme <bdi class="ui">Image seule</bdi></td>
+<td>Le ticket recadré et redressé, sans lecture des données. Dans la liste, il apparaît comme <bdi class="ui">Image seule</bdi> (par défaut)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -188,7 +191,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>3</td>
 <td><bdi class="ui">Images + données de base</bdi></td>
-<td>Aussi le montant, la date et le commerçant lus sur le ticket (par défaut)</td>
+<td>Aussi le montant, la date et le commerçant lus sur le ticket</td>
 </tr>
 <tr>
 <td>4</td>
@@ -197,7 +200,8 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
-<p>Un ticket capturé à un niveau bas peut être lu plus tard avec une <a href="#rescan">nouvelle lecture</a>.</p>
+<p>Avec <bdi class="ui">Image originale seule</bdi> (le niveau par défaut), la vérification et le détail n'affichent que l'heure de capture et les notes : les champs de données, les articles et <bdi class="ui">Réessayer avec l'IA</bdi> n'apparaissent pas. Un ticket qui contient déjà des données continue de toutes les afficher. Changer de niveau ne modifie pas les tickets déjà enregistrés.</p>
+<p>Un ticket avec l'image nettoyée et sans données peut être lu plus tard avec <bdi class="ui">🤖 Réessayer avec l'IA</bdi> ; un ticket capturé en <bdi class="ui">Image originale seule</bdi> ne peut pas être relu sur le bureau.</p>
 <h2>Résolution de l'image</h2>
 <table>
 <thead>
@@ -259,6 +263,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
+<p>Pour un ticket capturé en <bdi class="ui">Image originale seule</bdi>, l'écran n'affiche que la miniature, le numéro d'ordre, l'heure de capture et les notes : voir <a href="#capture-settings">Niveau de capture</a>.</p>
 <p>Corrigez ce qui est nécessaire, puis appuyez sur <strong>OK</strong> pour enregistrer ou sur <bdi class="ui">Annuler</bdi> pour écarter le ticket et reprendre le scan.</p>
 <p>Les mêmes champs peuvent être modifiés à tout moment depuis le <a href="#receipt-detail">détail</a> du ticket.</p>
 <h2>Quand la lecture ne suffit pas</h2>
@@ -297,8 +302,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <li><strong>Articles</strong> : voir <a href="#items">Articles et catégories</a>.</li>
 <li><strong>Actions</strong> : <bdi class="ui">🤖 Réessayer avec l'IA</bdi>, <bdi class="ui">📄 Générer et ouvrir PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">✉ Envoyer PDF par e-mail</bdi> (<a href="#send-email">e-mail</a>) et <bdi class="ui">🗑 Supprimer</bdi>.</li>
 </ul>
+<p>Pour un ticket capturé en <bdi class="ui">Image originale seule</bdi> et sans données, le détail n'affiche que l'heure de capture et les notes, sans champs, articles ni lecture par IA.</p>
 <h2 id="rescan">Nouvelle lecture</h2>
-<p>Le Desktop n'a pas de nouvelle lecture avec un outil de reconnaissance de votre choix : pour relire un ticket, utilisez <bdi class="ui">🤖 Réessayer avec l'IA</bdi> dans le détail, ou le bouton qui relit tous les tickets à vérifier.</p>
+<p>Le Desktop n'a pas de nouvelle lecture avec un outil de reconnaissance de votre choix : pour relire un ticket, utilisez <bdi class="ui">🤖 Réessayer avec l'IA</bdi> dans le détail, ou le bouton qui relit tous les tickets à vérifier. Cela vaut pour les tickets qui affichent leurs champs, pas pour ceux capturés en <bdi class="ui">Image originale seule</bdi>.</p>
 <h2 id="delete">Suppression</h2>
 <p><bdi class="ui">🗑 Supprimer</bdi> dans le détail supprime le ticket ouvert, avec ses images, immédiatement et sans demander de confirmation.</p>
 <p>Avec un ticket sont supprimés ses images, son PDF et ses copies dans l'archive des sessions ; avec le dernier ticket d'une session terminée, tout le dossier de la session disparaît. Sont en revanche conservés les PDF qui regroupent plusieurs tickets, les fichiers .zip déjà exportés, les données de diagnostic d'une session qui contient encore d'autres tickets et ce que vous avez déjà envoyé ou partagé.</p>
@@ -432,7 +438,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 <tr>
 <td><bdi class="ui">Image du reçu dans le PDF de l'e-mail</bdi></td>
-<td><bdi class="ui">Image nettoyée uniquement (fond blanc)</bdi> (par défaut), <bdi class="ui">Image originale uniquement</bdi>, <bdi class="ui">Les deux images (nettoyée + originale)</bdi></td>
+<td><bdi class="ui">Image nettoyée uniquement (fond blanc)</bdi>, <bdi class="ui">Image originale uniquement</bdi> (par défaut), <bdi class="ui">Les deux images (nettoyée + originale)</bdi></td>
 </tr>
 </tbody>
 </table>
@@ -594,6 +600,10 @@ Il faut une connexion réseau et un fournisseur cloud avec une clé valide : vé
 Testez la connexion avec <bdi class="ui">🔌 Tester l'envoi d'e-mail</bdi>. Avec Gmail, iCloud, Yahoo et de nombreux autres fournisseurs, il faut un mot de passe d'application, pas le mot de passe habituel de la boîte. Vérifiez aussi le réseau.</p>
 <p><strong>La somme des articles ne correspond pas au total.</strong>
 Il manque une ligne, ou une remise ou un prix a été mal lu : corrigez les <a href="#items">articles</a> dans le détail.</p>
+<p><strong>Le montant, la date et le commerçant n'apparaissent pas.</strong>
+Le niveau de capture par défaut n'enregistre que l'image. Pour lire les données, choisissez <bdi class="ui">Images + données de base</bdi> ou <bdi class="ui">Images + données complètes</bdi> dans les <a href="#capture-settings">réglages de capture</a> : cela vaut pour les tickets capturés ensuite.</p>
+<p><strong>L'application dit que le ticket est déjà capturé, mais c'en est un autre.</strong>
+Deux tickets presque identiques peuvent sembler <a href="#capture">le même</a> : arrêtez le balayage, relancez-le et capturez-le.</p>
 <p><strong>La webcam ne démarre pas.</strong>
 Vérifiez qu'aucune autre application ne l'utilise et que le système d'exploitation en autorise l'usage. En attendant, vous pouvez importer des images depuis des fichiers.</p>
 <p class="back"><a href="#contents">↑ Sommaire</a></p></section>

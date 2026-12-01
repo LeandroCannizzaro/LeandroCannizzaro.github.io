@@ -58,7 +58,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <nav id="contents" class="toc"><h2>目次</h2><ol><li><a href="#getting-started">はじめに</a></li><li><a href="#capture">レシートを撮影する</a></li><li><a href="#capture-settings">撮影の設定</a></li><li><a href="#review">確認と修正</a></li><li><a href="#items">明細とカテゴリー</a></li><li><a href="#archive">レシートのアーカイブ</a></li><li><a href="#recognition">認識</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">メールで送信する</a></li><li><a href="#privacy">データとプライバシー</a></li><li><a href="#troubleshooting">トラブルシューティング</a></li><li><a href="#platforms">スマートフォンとデスクトップの違い</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">はじめに</h1>
-<p>LiveReceipt はレシートを撮影して切り抜き、金額・日付・店名を読み取って、端末内のアーカイブに保存します。保存したレシートは修正したり、PDF にして経費精算などのためにメールで送信したりできます。</p>
+<p>LiveReceipt はレシートを撮影して切り抜き、金額・日付・店名を読み取って、端末内のアーカイブに保存します。保存したレシートは修正したり、PDF にして経費精算などのためにメールで送信したりできます。何を読み取るかは<a href="#capture-settings">撮影レベル</a>で決まります。既定のレベルでは画像だけを保存し、データは読み取りません。</p>
 <p>レシートの撮影と読み取りに必要なものはすべてアプリ内にあります。ネットワークが必要なのは、クラウド AI 認識エンジンを選んだ場合とメールを送信する場合だけです。</p>
 <h2>アプリの 3 つのセクション</h2>
 <p>画面下部に 3 つのタブがあります。</p>
@@ -169,6 +169,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p><bdi class="ui">確認付き</bdi> が既定のモードです。読み取ったデータをすぐに確認する必要がある場合に最も安全です。</p>
+<h2>同じレシートを二度撮った場合</h2>
+<p>カメラで撮るたびに、現在のスキャンで直近に保存した 3 枚のレシートと比較します。同じレシートであれば撮影せず、上部に <bdi class="ui">このレシートは撮影済みです。もう一度は保存しません</bdi> と表示します。すべての撮影モードが対象で、読み込んだ画像は対象外です。確認で破棄したレシートは、もう一度撮影できます。</p>
+<p>比較は端末内で行い、文字は読まずに画像だけを見ます。数文字だけが違う 2 枚（同じ店・同じ品目で時刻が違うなど）は同じレシートに見えることがあります。その場合はスキャンを停止して再開し、2 枚目を撮影してください。</p>
 <h2>画像を取り込む</h2>
 <p>取り込み（1）を押して、写真を 1 枚以上選びます。各画像はカメラで撮影したレシートと同様に切り抜かれ、読み取られます。画像を 1 枚だけ取り込んだ場合はその詳細が、複数の場合は一覧が開きます。</p>
 <h2>きれいに撮影するコツ</h2>
@@ -198,7 +201,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>1</td>
 <td><bdi class="ui">元の画像のみ</bdi></td>
-<td>切り抜いて補正したレシート。データは読み取りません。一覧では <bdi class="ui">画像のみ</bdi> と表示されます</td>
+<td>切り抜いて補正したレシート。データは読み取りません。一覧では <bdi class="ui">画像のみ</bdi> と表示されます（既定）</td>
 </tr>
 <tr>
 <td>2</td>
@@ -208,7 +211,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>3</td>
 <td><bdi class="ui">画像 + 基本データ</bdi></td>
-<td>レシートから読み取った金額、日付、店名も得られます（既定）</td>
+<td>レシートから読み取った金額、日付、店名も得られます</td>
 </tr>
 <tr>
 <td>4</td>
@@ -217,7 +220,8 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
-<p>低いレベルで撮影したレシートは、後で<a href="#rescan">再スキャン</a>して読み取ることができます。</p>
+<p><bdi class="ui">元の画像のみ</bdi>（既定のレベル）では、確認画面と詳細には撮影時刻とメモだけが表示され、データの項目、品目、<bdi class="ui">AIで再試行</bdi> は表示されません。すでにデータがあるレシートは、引き続きすべて表示されます。レベルを変更しても、保存済みのレシートは変わりません。</p>
+<p>低いレベルで撮影したレシートは、後から<a href="#rescan">再スキャン</a>で読み取れます。</p>
 <h2>画像の解像度</h2>
 <table>
 <thead>
@@ -279,6 +283,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
+<p><bdi class="ui">元の画像のみ</bdi> で撮影したレシートでは、画面にはサムネイル、通し番号、撮影時刻、メモだけが表示されます。<a href="#capture-settings">撮影レベル</a>を参照してください。</p>
 <p>必要な箇所を修正してから、<strong>OK</strong> で保存するか、<bdi class="ui">キャンセル</bdi> でレシートを破棄してスキャンを再開します。</p>
 <p>同じフィールドは、レシートの<a href="#receipt-detail">詳細</a>からいつでも変更できます。</p>
 <h2>読み取りだけでは不十分なとき</h2>
@@ -317,6 +322,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <li><strong>明細</strong>：<a href="#items">明細とカテゴリー</a>を参照してください。</li>
 <li><strong>操作</strong>：<bdi class="ui">AIで再試行</bdi>、<bdi class="ui">PDFを共有</bdi>（<a href="#pdf">PDF</a>）、<bdi class="ui">メール送信</bdi>（<a href="#send-email">メール</a>）、<bdi class="ui">削除</bdi>。</li>
 </ul>
+<p><bdi class="ui">元の画像のみ</bdi> で撮影しデータがないレシートの詳細には、撮影時刻とメモだけが表示され、項目、品目、AI による読み取りはありません。</p>
 <h2 id="rescan">再スキャン</h2>
 <p>選択したレシートを、任意の認識エンジンで再度読み取ります。たとえば <bdi class="ui">元の画像のみ</bdi> レベルで撮影した後や、AI プロバイダーを試したいときに使います。レシートを選んで <bdi class="ui">↻ 再スキャン</bdi> を押し、<bdi class="ui">認識プロバイダー</bdi> を選んで <bdi class="ui">再スキャン</bdi> で確定します。進捗はレシートごとに表示され、<bdi class="ui">キャンセル</bdi> で中止できます。処理済みのものは更新されたままになります。</p>
 <h2 id="delete">削除</h2>
@@ -452,7 +458,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 <tr>
 <td><bdi class="ui">メールPDF内のレシート画像</bdi></td>
-<td><bdi class="ui">補正済み画像のみ（白背景）</bdi>（既定）、<bdi class="ui">オリジナル画像のみ</bdi>、<bdi class="ui">両方の画像（補正済み＋オリジナル）</bdi></td>
+<td><bdi class="ui">補正済み画像のみ（白背景）</bdi>、<bdi class="ui">オリジナル画像のみ</bdi>（既定）、<bdi class="ui">両方の画像（補正済み＋オリジナル）</bdi></td>
 </tr>
 </tbody>
 </table>
@@ -614,6 +620,10 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <bdi class="ui">🔌 メール送信テスト</bdi> で接続をテストします。Gmail、iCloud、Yahoo、および多くの他のプロバイダーでは、通常のメールボックスパスワードではなくアプリパスワードが必要です。ネットワークも確認してください。</p>
 <p><strong>明細の合計が総額と一致しない。</strong>
 行が欠けているか、割引や価格の読み取りミスです。詳細で<a href="#items">明細</a>を修正してください。</p>
+<p><strong>金額、日付、店名が表示されません。</strong>
+既定の撮影レベルは画像だけを保存します。データを読み取るには<a href="#capture-settings">撮影の設定</a>で <bdi class="ui">画像 + 基本データ</bdi> か <bdi class="ui">画像 + 全データ</bdi> を選びます。以後に撮影するレシートから有効です。</p>
+<p><strong>別のレシートなのに撮影済みと表示されます。</strong>
+ほとんど同じ 2 枚は<a href="#capture">同じレシート</a>に見えることがあります。スキャンを停止して再開し、撮影してください。</p>
 <p><strong>カメラが起動しない。</strong>
 スマートフォンのシステム設定でカメラの権限を許可し、アプリを開き直してください。その間は写真を取り込めます。</p>
 <p class="back"><a href="#contents">↑ 目次</a></p></section>

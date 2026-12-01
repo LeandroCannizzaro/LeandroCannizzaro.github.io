@@ -58,7 +58,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <nav id="contents" class="toc"><h2>目录</h2><ol><li><a href="#getting-started">快速入门</a></li><li><a href="#capture">拍摄收据</a></li><li><a href="#capture-settings">拍摄设置</a></li><li><a href="#review">检查与更正</a></li><li><a href="#items">商品与类别</a></li><li><a href="#archive">收据档案</a></li><li><a href="#recognition">识别</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">通过电子邮件发送</a></li><li><a href="#privacy">数据与隐私</a></li><li><a href="#troubleshooting">故障排除</a></li><li><a href="#platforms">智能手机与桌面版的差异</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">快速入门</h1>
-<p>LiveReceipt 可以拍摄收据、裁剪图像、识别金额、日期和商户,并将收据保存在设备上的档案中。之后您可以更正内容、将其转为 PDF,并通过电子邮件发送,例如用于报销。</p>
+<p>LiveReceipt 可以拍摄收据、裁剪图像、识别金额、日期和商户,并将收据保存在设备上的档案中。之后您可以更正内容、将其转为 PDF,并通过电子邮件发送,例如用于报销。识别哪些内容取决于<a href="#capture-settings">拍摄级别</a>:默认级别只保存图像,不识别数据。</p>
 <p>拍摄和识别收据所需的一切都在应用内完成:只有选择云端 AI 识别器或发送电子邮件时才需要网络。</p>
 <h2>应用的三个板块</h2>
 <p>左侧边栏有三个入口:</p>
@@ -149,6 +149,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p><bdi class="ui">带核对</bdi> 是默认模式:需要立即核对识别数据时,这是最稳妥的方式。</p>
+<h2>同一张收据拍两次</h2>
+<p>相机的每次拍摄都会与本次扫描中最近保存的 3 张收据进行比较。如果是同一张收据,则不会拍摄,顶部显示 <bdi class="ui">该小票已拍摄过：未重复保存</bdi>。这适用于所有拍摄模式,不适用于导入的图像;在核对时丢弃的收据可以重新拍摄。</p>
+<p>比较在设备上进行,只看图像,不读取文字:仅有少量字符不同的两张收据(同一商店、同样的商品、时间不同)可能看起来是同一张。这时请停止扫描,重新开始,再拍摄第二张。</p>
 <h2>导入图像</h2>
 <p>按 <bdi class="ui">🖼 导入文件</bdi> 并选择一个或多个文件。每张图像都会像用网络摄像头拍摄的收据一样被裁剪和识别。</p>
 <h2>良好拍摄的技巧</h2>
@@ -178,7 +181,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>1</td>
 <td><bdi class="ui">仅原始图像</bdi></td>
-<td>经过裁剪和矫正的收据,不识别数据。在列表中显示为 <bdi class="ui">仅图像</bdi></td>
+<td>经过裁剪和矫正的收据,不识别数据。在列表中显示为 <bdi class="ui">仅图像</bdi>(默认)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -188,7 +191,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>3</td>
 <td><bdi class="ui">图像 + 基本数据</bdi></td>
-<td>另有从收据中识别出的金额、日期和商户(默认)</td>
+<td>另有从收据中识别出的金额、日期和商户</td>
 </tr>
 <tr>
 <td>4</td>
@@ -197,7 +200,8 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
-<p>以较低级别拍摄的收据,之后可通过<a href="#rescan">重新扫描</a>进行识别。</p>
+<p>使用 <bdi class="ui">仅原始图像</bdi>(默认级别)时,核对界面和详情只显示拍摄时间和备注:不显示数据字段、商品和 <bdi class="ui">使用 AI 重试</bdi>。已经含有数据的收据仍会全部显示。更改级别不会改变已保存的收据。</p>
+<p>只有清理后图像而没有数据的收据,以后可以用 <bdi class="ui">🤖 使用 AI 重试</bdi> 识别;以 <bdi class="ui">仅原始图像</bdi> 拍摄的收据在桌面版上无法再次识别。</p>
 <h2>图像分辨率</h2>
 <table>
 <thead>
@@ -259,6 +263,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
+<p>对于以 <bdi class="ui">仅原始图像</bdi> 拍摄的收据,界面只显示缩略图、序号、拍摄时间和备注:参见<a href="#capture-settings">拍摄级别</a>。</p>
 <p>按需更正,然后按 <strong>OK</strong> 保存,或按 <bdi class="ui">取消</bdi> 丢弃收据并继续扫描。</p>
 <p>同样的字段随时都可以在收据<a href="#receipt-detail">详情</a>中修改。</p>
 <h2>当识别不够时</h2>
@@ -297,8 +302,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <li><strong>商品</strong>:参见<a href="#items">商品与类别</a>。</li>
 <li><strong>操作</strong>:<bdi class="ui">🤖 使用 AI 重试</bdi>、<bdi class="ui">📄 生成并打开 PDF</bdi>(<a href="#pdf">PDF</a>)、<bdi class="ui">✉ 发送 PDF 邮件</bdi>(<a href="#send-email">电子邮件</a>)和 <bdi class="ui">🗑 删除</bdi>。</li>
 </ul>
+<p>对于以 <bdi class="ui">仅原始图像</bdi> 拍摄且没有数据的收据,详情只显示拍摄时间和备注,没有字段、商品和 AI 识别。</p>
 <h2 id="rescan">重新扫描</h2>
-<p>桌面版没有使用自选识别器的重新扫描:要重新识别收据,请使用详情中的 <bdi class="ui">🤖 使用 AI 重试</bdi>,或重新识别所有待核对收据的按钮。</p>
+<p>桌面版没有使用自选识别器的重新扫描:要重新识别收据,请使用详情中的 <bdi class="ui">🤖 使用 AI 重试</bdi>,或重新识别所有待核对收据的按钮。这适用于显示字段的收据,不适用于以 <bdi class="ui">仅原始图像</bdi> 拍摄的收据。</p>
 <h2 id="delete">删除</h2>
 <p>详情中的 <bdi class="ui">🗑 删除</bdi> 会立即删除当前打开的收据及其图像,且不会请求确认。</p>
 <p>删除收据时,其图像、PDF 以及会话存档中的副本会一并删除;删除已结束会话中的最后一张收据时,整个会话文件夹会被删除。以下内容会保留:包含多张收据的 PDF、已导出的 .zip 文件、仍含其他收据的会话的诊断数据,以及您已发送或分享的内容。</p>
@@ -432,7 +438,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 <tr>
 <td><bdi class="ui">邮件 PDF 中的收据图像</bdi></td>
-<td><bdi class="ui">仅清理后图像（白色背景）</bdi>(默认)、<bdi class="ui">仅原始图像</bdi>、<bdi class="ui">两张图像（清理后 + 原图）</bdi></td>
+<td><bdi class="ui">仅清理后图像（白色背景）</bdi>、<bdi class="ui">仅原始图像</bdi>(默认)、<bdi class="ui">两张图像（清理后 + 原图）</bdi></td>
 </tr>
 </tbody>
 </table>
@@ -594,6 +600,10 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 用 <bdi class="ui">🔌 测试发送邮件</bdi> 测试连接。对于 Gmail、iCloud、Yahoo 和许多其他提供商,需要使用应用专用密码,而不是平时的邮箱密码。同时也请检查网络。</p>
 <p><strong>商品合计与总额不一致。</strong>
 可能漏了一行,或折扣、价格识别错误:请在详情中更正<a href="#items">商品</a>。</p>
+<p><strong>金额、日期和商户没有显示。</strong>
+默认拍摄级别只保存图像。要识别数据,请在<a href="#capture-settings">拍摄设置</a>中选择 <bdi class="ui">图像 + 基本数据</bdi> 或 <bdi class="ui">图像 + 完整数据</bdi>:对之后拍摄的收据生效。</p>
+<p><strong>提示收据已拍摄过,但其实是另一张。</strong>
+两张几乎相同的收据可能看起来是<a href="#capture">同一张</a>:停止扫描,重新开始,再拍摄它。</p>
 <p><strong>网络摄像头无法启动。</strong>
 请检查是否有其他应用正在使用它,以及操作系统是否允许使用。在此期间可以从文件导入图像。</p>
 <p class="back"><a href="#contents">↑ 目录</a></p></section>

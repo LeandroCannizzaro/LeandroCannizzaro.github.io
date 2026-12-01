@@ -58,7 +58,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <nav id="contents" class="toc"><h2>Contents</h2><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#capture">Capturing a receipt</a></li><li><a href="#capture-settings">Capture settings</a></li><li><a href="#review">Checking and correcting</a></li><li><a href="#items">Items and categories</a></li><li><a href="#archive">The receipt archive</a></li><li><a href="#recognition">Recognition</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Sending by e-mail</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#platforms">Smartphone and Desktop differences</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Getting started</h1>
-<p>LiveReceipt photographs receipts, crops them, reads the amount, date and merchant, and keeps them in an archive on the device. From there you can correct them, turn them into a PDF and send them by e-mail, for example for an expense claim.</p>
+<p>LiveReceipt photographs receipts, crops them, reads the amount, date and merchant, and keeps them in an archive on the device. From there you can correct them, turn them into a PDF and send them by e-mail, for example for an expense claim. What is read depends on the <a href="#capture-settings">capture level</a>: with the default one only the image is saved, and no data are read.</p>
 <p>Everything needed to capture and read receipts is inside the app: the network is needed only if you choose a cloud AI recognizer or send e-mails.</p>
 <h2>The three sections of the app</h2>
 <p>At the bottom there are three tabs:</p>
@@ -169,6 +169,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p><bdi class="ui">With review</bdi> is the default mode: it is the safest when the data read must be checked straight away.</p>
+<h2>The same receipt twice</h2>
+<p>Every camera shot is compared with the last 3 receipts saved in the current scan. If it is the same receipt it is not captured, and <bdi class="ui">Receipt already captured: not saved again</bdi> appears at the top. This applies to every capture mode, not to imported images; a receipt discarded at checking can be framed again.</p>
+<p>The comparison runs on the device and looks only at the image, without reading the text: two receipts that differ in a few characters (same shop and items, another time) may look like the same one. In that case stop the scan, start it again and capture the second one.</p>
 <h2>Importing images</h2>
 <p>Press Import (1) and choose one or more photos. Each image is cropped and read like a receipt captured with the camera. If you import a single image its detail opens, otherwise the list.</p>
 <h2>Tips for a good capture</h2>
@@ -198,7 +201,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>1</td>
 <td><bdi class="ui">Original image only</bdi></td>
-<td>The cropped, straightened receipt, without reading the data. In the list it shows as <bdi class="ui">Image only</bdi></td>
+<td>The cropped, straightened receipt, without reading the data. In the list it shows as <bdi class="ui">Image only</bdi> (default)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -208,7 +211,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>3</td>
 <td><bdi class="ui">Images + basic data</bdi></td>
-<td>Also the amount, date and merchant read from the receipt (default)</td>
+<td>Also the amount, date and merchant read from the receipt</td>
 </tr>
 <tr>
 <td>4</td>
@@ -217,6 +220,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
+<p>With <bdi class="ui">Original image only</bdi> (the default level) the checking screen and the detail show only the capture time and the notes: the data fields, the items and <bdi class="ui">Retry with AI</bdi> do not appear. A receipt that already holds data keeps showing them all. Changing the level does not change receipts already saved.</p>
 <p>A receipt captured at a low level can be read later with a <a href="#rescan">rescan</a>.</p>
 <h2>Image resolution</h2>
 <table>
@@ -279,6 +283,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
+<p>For a receipt captured as <bdi class="ui">Original image only</bdi> the screen shows only the thumbnail, the sequence number, the capture time and the notes: see <a href="#capture-settings">Capture level</a>.</p>
 <p>Correct what is needed, then press <strong>OK</strong> to save or <bdi class="ui">Cancel</bdi> to discard the receipt and resume scanning.</p>
 <p>The same fields can be changed at any time from the receipt <a href="#receipt-detail">detail</a>.</p>
 <h2>When reading is not enough</h2>
@@ -317,6 +322,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <li><strong>Items</strong>: see <a href="#items">Items and categories</a>.</li>
 <li><strong>Actions</strong>: <bdi class="ui">Retry with AI</bdi>, <bdi class="ui">Share PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">Send Email</bdi> (<a href="#send-email">e-mail</a>) and <bdi class="ui">Delete</bdi>.</li>
 </ul>
+<p>For a receipt captured as <bdi class="ui">Original image only</bdi> and holding no data, the detail shows only the capture time and the notes, with no fields, items or AI reading.</p>
 <h2 id="rescan">Rescan</h2>
 <p>Reads the selected receipts again with a recognizer of your choice, for example after capturing at the <bdi class="ui">Original image only</bdi> level or to try an AI provider. Select the receipts, press <bdi class="ui">↻ Rescan</bdi>, choose the <bdi class="ui">Recognition provider</bdi> and confirm with <bdi class="ui">Rescan</bdi>. Progress is shown receipt by receipt and you can stop with <bdi class="ui">Cancel</bdi>: those already processed stay updated.</p>
 <h2 id="delete">Deleting</h2>
@@ -452,7 +458,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 <tr>
 <td><bdi class="ui">Receipt image in email PDF</bdi></td>
-<td><bdi class="ui">Cleaned image only (white background)</bdi> (default), <bdi class="ui">Original image only</bdi>, <bdi class="ui">Both images (cleaned + original)</bdi></td>
+<td><bdi class="ui">Cleaned image only (white background)</bdi>, <bdi class="ui">Original image only</bdi> (default), <bdi class="ui">Both images (cleaned + original)</bdi></td>
 </tr>
 </tbody>
 </table>
@@ -614,6 +620,10 @@ It needs a network connection and a cloud provider with a valid key: check it wi
 Test the connection with <bdi class="ui">🔌 Test email delivery</bdi>. With Gmail, iCloud, Yahoo and many other providers you need an app password, not the usual mailbox password. Check the network as well.</p>
 <p><strong>The sum of the items does not match the total.</strong>
 A line is missing, or a discount or price was misread: correct the <a href="#items">items</a> in the detail.</p>
+<p><strong>Amount, date and merchant do not appear.</strong>
+The default capture level saves only the image. To read the data choose <bdi class="ui">Images + basic data</bdi> or <bdi class="ui">Images + full data</bdi> in the <a href="#capture-settings">capture settings</a>: it applies to the receipts captured from then on.</p>
+<p><strong>It says the receipt was already captured, but it is another one.</strong>
+Two nearly identical receipts may look like <a href="#capture">the same one</a>: stop the scan, start it again and capture it.</p>
 <p><strong>The camera does not start.</strong>
 Grant the camera permission in the phone's system settings and reopen the app. Meanwhile you can import photos.</p>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>

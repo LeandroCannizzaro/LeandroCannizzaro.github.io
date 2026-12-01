@@ -58,7 +58,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <nav id="contents" class="toc"><h2>Indice</h2><ol><li><a href="#getting-started">Primi passi</a></li><li><a href="#capture">Acquisire uno scontrino</a></li><li><a href="#capture-settings">Impostazioni di acquisizione</a></li><li><a href="#review">Verificare e correggere</a></li><li><a href="#items">Articoli e categorie</a></li><li><a href="#archive">Archivio degli scontrini</a></li><li><a href="#recognition">Riconoscimento</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Invio per e-mail</a></li><li><a href="#privacy">Dati e riservatezza</a></li><li><a href="#troubleshooting">Problemi frequenti</a></li><li><a href="#platforms">Differenze tra smartphone e Desktop</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Primi passi</h1>
-<p>LiveReceipt fotografa gli scontrini, li ritaglia, ne legge importo, data ed esercente e li conserva in un archivio sul dispositivo. Da lì puoi correggerli, crearne un PDF e inviarli per e-mail, per esempio per un rimborso spese.</p>
+<p>LiveReceipt fotografa gli scontrini, li ritaglia, ne legge importo, data ed esercente e li conserva in un archivio sul dispositivo. Da lì puoi correggerli, crearne un PDF e inviarli per e-mail, per esempio per un rimborso spese. Che cosa viene letto dipende dal <a href="#capture-settings">livello di acquisizione</a>: con quello predefinito si salva la sola immagine, senza leggere i dati.</p>
 <p>Tutto il necessario per acquisire e leggere gli scontrini è dentro l'app: la rete serve solo se scegli un riconoscitore AI nel cloud o se invii e-mail.</p>
 <h2>Le tre sezioni dell'app</h2>
 <p>Nella barra laterale a sinistra trovi tre voci:</p>
@@ -149,6 +149,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p><bdi class="ui">Con verifica</bdi> è la modalità predefinita: è la più sicura quando i dati letti vanno controllati subito.</p>
+<h2>Lo stesso scontrino due volte</h2>
+<p>Ogni scatto della fotocamera viene confrontato con gli ultimi 3 scontrini salvati nella scansione in corso. Se è lo stesso scontrino non viene acquisito e in alto compare <bdi class="ui">Scontrino già acquisito: non salvato di nuovo</bdi>. Vale per tutte le modalità di acquisizione, non per le immagini importate; uno scontrino scartato nella verifica si può inquadrare di nuovo.</p>
+<p>Il confronto avviene sul dispositivo e guarda solo l'immagine, senza leggere il testo: due scontrini che differiscono per pochi caratteri (stesso negozio e stessi articoli, ora diversa) possono sembrare lo stesso. In quel caso ferma la scansione e riavviala, poi acquisisci il secondo.</p>
 <h2>Importare immagini</h2>
 <p>Premi <bdi class="ui">🖼 Importa file</bdi> e scegli uno o più file. Ogni immagine viene ritagliata e letta come uno scontrino acquisito con la webcam.</p>
 <h2>Consigli per una buona acquisizione</h2>
@@ -178,7 +181,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>1</td>
 <td><bdi class="ui">Solo immagine originale</bdi></td>
-<td>Lo scontrino ritagliato e raddrizzato, senza lettura dei dati. Nell'elenco appare come <bdi class="ui">Solo immagine</bdi></td>
+<td>Lo scontrino ritagliato e raddrizzato, senza lettura dei dati. Nell'elenco appare come <bdi class="ui">Solo immagine</bdi> (predefinito)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -188,7 +191,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>3</td>
 <td><bdi class="ui">Immagini + dati base</bdi></td>
-<td>Anche importo, data ed esercente letti dallo scontrino (predefinito)</td>
+<td>Anche importo, data ed esercente letti dallo scontrino</td>
 </tr>
 <tr>
 <td>4</td>
@@ -197,7 +200,8 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
-<p>Uno scontrino acquisito con un livello basso può essere letto in seguito con una <a href="#rescan">riscansione</a>.</p>
+<p>Con <bdi class="ui">Solo immagine originale</bdi> (il livello predefinito) la verifica e il dettaglio mostrano solo l'ora di acquisizione e le note: i campi dei dati, gli articoli e <bdi class="ui">Riprova con AI</bdi> non compaiono. Uno scontrino che contiene già dei dati continua a mostrarli tutti. Cambiare il livello non modifica gli scontrini già salvati.</p>
+<p>Uno scontrino con la sola immagine ripulita si può leggere in seguito con <bdi class="ui">🤖 Riprova con AI</bdi>; uno acquisito con <bdi class="ui">Solo immagine originale</bdi> sul Desktop non si può rileggere.</p>
 <h2>Risoluzione immagine</h2>
 <table>
 <thead>
@@ -259,6 +263,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
+<p>Per uno scontrino acquisito con <bdi class="ui">Solo immagine originale</bdi> la schermata mostra solo la miniatura, il numero progressivo, l'ora di acquisizione e le note: vedi <a href="#capture-settings">Livello di acquisizione</a>.</p>
 <p>Correggi ciò che serve, poi premi <strong>OK</strong> per salvare oppure <bdi class="ui">Annulla</bdi> per scartare lo scontrino e riprendere la scansione.</p>
 <p>Gli stessi campi si modificano in qualsiasi momento dal <a href="#receipt-detail">dettaglio</a> dello scontrino.</p>
 <h2>Quando la lettura non basta</h2>
@@ -297,8 +302,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <li><strong>Articoli</strong>: vedi <a href="#items">Articoli e categorie</a>.</li>
 <li><strong>Azioni</strong>: <bdi class="ui">🤖 Riprova con AI</bdi>, <bdi class="ui">📄 Genera e apri PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">✉ Invia E-mail PDF</bdi> (<a href="#send-email">e-mail</a>) e <bdi class="ui">🗑 Elimina</bdi>.</li>
 </ul>
+<p>Per uno scontrino acquisito con <bdi class="ui">Solo immagine originale</bdi> e senza dati il dettaglio mostra solo l'ora di acquisizione e le note, senza campi, articoli e rilettura con l'AI.</p>
 <h2 id="rescan">Riscansione</h2>
-<p>Sul Desktop non c'è la riscansione con un riconoscitore a scelta: per rileggere uno scontrino usa <bdi class="ui">🤖 Riprova con AI</bdi> nel dettaglio, oppure il pulsante che rilegge tutti gli scontrini da verificare.</p>
+<p>Sul Desktop non c'è la riscansione con un riconoscitore a scelta: per rileggere uno scontrino usa <bdi class="ui">🤖 Riprova con AI</bdi> nel dettaglio, oppure il pulsante che rilegge tutti gli scontrini da verificare. Vale per gli scontrini che mostrano i campi, non per quelli acquisiti con <bdi class="ui">Solo immagine originale</bdi>.</p>
 <h2 id="delete">Eliminazione</h2>
 <p><bdi class="ui">🗑 Elimina</bdi> nel dettaglio elimina subito lo scontrino aperto, con le sue immagini, senza chiedere conferma.</p>
 <p>Con lo scontrino spariscono le sue immagini, il suo PDF e le copie nell'archivio delle sessioni; con l'ultimo scontrino di una sessione già chiusa sparisce l'intera cartella della sessione. Restano invece i PDF che riuniscono più scontrini, i file .zip già esportati, i dati diagnostici di una sessione che ha ancora altri scontrini e ciò che hai già inviato o condiviso.</p>
@@ -432,7 +438,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 <tr>
 <td><bdi class="ui">Immagine dello scontrino nel PDF e-mail</bdi></td>
-<td><bdi class="ui">Solo immagine ripulita (sfondo bianco)</bdi> (predefinita), <bdi class="ui">Solo immagine originale</bdi>, <bdi class="ui">Entrambe le immagini (ripulita + originale)</bdi></td>
+<td><bdi class="ui">Solo immagine ripulita (sfondo bianco)</bdi>, <bdi class="ui">Solo immagine originale</bdi> (predefinita), <bdi class="ui">Entrambe le immagini (ripulita + originale)</bdi></td>
 </tr>
 </tbody>
 </table>
@@ -594,6 +600,10 @@ Serve la rete e un provider nel cloud con una chiave valida: provala con <bdi cl
 Prova la connessione con <bdi class="ui">🔌 Test invio e-mail</bdi>. Con Gmail, iCloud, Yahoo e molti altri provider serve una password per le app, non la password abituale della casella. Controlla anche la rete.</p>
 <p><strong>La somma degli articoli non coincide con il totale.</strong>
 Manca una riga, oppure uno sconto o un prezzo è stato letto male: correggi gli <a href="#items">articoli</a> nel dettaglio.</p>
+<p><strong>Importo, data ed esercente non compaiono.</strong>
+Il livello di acquisizione predefinito salva la sola immagine. Per leggere i dati scegli <bdi class="ui">Immagini + dati base</bdi> o <bdi class="ui">Immagini + dati completi</bdi> nelle <a href="#capture-settings">impostazioni di acquisizione</a>: vale per gli scontrini successivi.</p>
+<p><strong>Compare «già acquisito», ma è un altro scontrino.</strong>
+Due scontrini quasi identici possono sembrare <a href="#capture">lo stesso</a>: ferma la scansione, riavviala e acquisiscilo.</p>
 <p><strong>La webcam non si avvia.</strong>
 Controlla che non sia usata da un'altra applicazione e che il sistema operativo ne permetta l'uso. Nel frattempo puoi importare le immagini da file.</p>
 <p class="back"><a href="#contents">↑ Indice</a></p></section>

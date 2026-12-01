@@ -58,7 +58,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <nav id="contents" class="toc"><h2>Inhalt</h2><ol><li><a href="#getting-started">Erste Schritte</a></li><li><a href="#capture">Einen Beleg erfassen</a></li><li><a href="#capture-settings">Erfassungseinstellungen</a></li><li><a href="#review">Pr&#252;fen und korrigieren</a></li><li><a href="#items">Artikel und Kategorien</a></li><li><a href="#archive">Das Belegarchiv</a></li><li><a href="#recognition">Erkennung</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Per E-Mail senden</a></li><li><a href="#privacy">Daten und Datenschutz</a></li><li><a href="#troubleshooting">Fehlerbehebung</a></li><li><a href="#platforms">Unterschiede zwischen Smartphone und Desktop</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Erste Schritte</h1>
-<p>LiveReceipt fotografiert Belege, schneidet sie zu, liest Betrag, Datum und Händler aus und speichert sie in einem Archiv auf dem Gerät. Von dort aus können Sie sie korrigieren, in ein PDF umwandeln und per E-Mail versenden, zum Beispiel für eine Reisekostenabrechnung.</p>
+<p>LiveReceipt fotografiert Belege, schneidet sie zu, liest Betrag, Datum und Händler aus und speichert sie in einem Archiv auf dem Gerät. Von dort aus können Sie sie korrigieren, in ein PDF umwandeln und per E-Mail versenden, zum Beispiel für eine Reisekostenabrechnung. Was gelesen wird, hängt von der <a href="#capture-settings">Erfassungsstufe</a> ab: Mit der voreingestellten wird nur das Bild gespeichert, es werden keine Daten gelesen.</p>
 <p>Alles, was zum Erfassen und Lesen von Belegen nötig ist, steckt in der App: Eine Netzwerkverbindung brauchen Sie nur, wenn Sie einen KI-Erkenner in der Cloud wählen oder E-Mails senden.</p>
 <h2>Die drei Bereiche der App</h2>
 <p>Unten finden Sie drei Registerkarten:</p>
@@ -169,6 +169,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p><bdi class="ui">Mit Prüfung</bdi> ist der Standardmodus: Er ist am sichersten, wenn die gelesenen Daten sofort geprüft werden müssen.</p>
+<h2>Derselbe Beleg zweimal</h2>
+<p>Jede Kameraaufnahme wird mit den letzten 3 Belegen verglichen, die im laufenden Scan gespeichert wurden. Ist es derselbe Beleg, wird er nicht erfasst, und oben erscheint <bdi class="ui">Beleg bereits erfasst: nicht erneut gespeichert</bdi>. Das gilt für alle Erfassungsmodi, nicht für importierte Bilder; ein bei der Prüfung verworfener Beleg kann erneut aufgenommen werden.</p>
+<p>Der Vergleich läuft auf dem Gerät und betrachtet nur das Bild, ohne den Text zu lesen: Zwei Belege, die sich nur in wenigen Zeichen unterscheiden (gleiches Geschäft und gleiche Artikel, andere Uhrzeit), können wie derselbe aussehen. Beenden Sie dann den Scan, starten Sie ihn neu und erfassen Sie den zweiten.</p>
 <h2>Bilder importieren</h2>
 <p>Drücken Sie Import (1) und wählen Sie ein oder mehrere Fotos. Jedes Bild wird zugeschnitten und wie ein mit der Kamera erfasster Beleg gelesen. Bei einem einzelnen Bild öffnet sich die Detailansicht, sonst die Liste.</p>
 <h2>Tipps für eine gute Aufnahme</h2>
@@ -198,7 +201,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>1</td>
 <td><bdi class="ui">Nur Originalbild</bdi></td>
-<td>Der zugeschnittene, begradigte Beleg, ohne Daten zu lesen. In der Liste erscheint er als <bdi class="ui">Nur Bild</bdi></td>
+<td>Der zugeschnittene, begradigte Beleg, ohne Daten zu lesen. In der Liste erscheint er als <bdi class="ui">Nur Bild</bdi> (Standard)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -208,7 +211,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <tr>
 <td>3</td>
 <td><bdi class="ui">Bilder + Basisdaten</bdi></td>
-<td>Zusätzlich Betrag, Datum und Händler, die vom Beleg gelesen wurden (Standard)</td>
+<td>Zusätzlich Betrag, Datum und Händler, die vom Beleg gelesen wurden</td>
 </tr>
 <tr>
 <td>4</td>
@@ -217,7 +220,8 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
-<p>Ein auf niedriger Stufe erfasster Beleg kann später mit einem <a href="#rescan">erneuten Scan</a> gelesen werden.</p>
+<p>Mit <bdi class="ui">Nur Originalbild</bdi> (der voreingestellten Stufe) zeigen Prüfung und Detailansicht nur die Erfassungszeit und die Notizen: Die Datenfelder, die Artikel und <bdi class="ui">Mit KI wiederholen</bdi> erscheinen nicht. Ein Beleg, der bereits Daten enthält, zeigt weiterhin alle an. Eine andere Stufe ändert bereits gespeicherte Belege nicht.</p>
+<p>Ein mit niedriger Stufe erfasster Beleg kann später durch <a href="#rescan">erneutes Scannen</a> gelesen werden.</p>
 <h2>Bildauflösung</h2>
 <table>
 <thead>
@@ -279,6 +283,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 </tbody>
 </table>
+<p>Bei einem als <bdi class="ui">Nur Originalbild</bdi> erfassten Beleg zeigt der Bildschirm nur das Vorschaubild, die laufende Nummer, die Erfassungszeit und die Notizen: siehe <a href="#capture-settings">Erfassungsstufe</a>.</p>
 <p>Korrigieren Sie, was nötig ist, und drücken Sie dann <strong>OK</strong> zum Speichern oder <bdi class="ui">Abbrechen</bdi>, um den Beleg zu verwerfen und die Erfassung fortzusetzen.</p>
 <p>Dieselben Felder können Sie jederzeit in der <a href="#receipt-detail">Detailansicht</a> des Belegs ändern.</p>
 <h2>Wenn das Lesen nicht ausreicht</h2>
@@ -317,6 +322,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <li><strong>Artikel</strong>: Siehe <a href="#items">Artikel und Kategorien</a>.</li>
 <li><strong>Aktionen</strong>: <bdi class="ui">Mit KI wiederholen</bdi>, <bdi class="ui">PDF teilen</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">E-Mail senden</bdi> (<a href="#send-email">E-Mail</a>) und <bdi class="ui">Löschen</bdi>.</li>
 </ul>
+<p>Bei einem als <bdi class="ui">Nur Originalbild</bdi> erfassten Beleg ohne Daten zeigt die Detailansicht nur die Erfassungszeit und die Notizen, ohne Felder, Artikel und KI-Auswertung.</p>
 <h2 id="rescan">Erneut scannen</h2>
 <p>Liest die ausgewählten Belege erneut mit einem Erkenner Ihrer Wahl, zum Beispiel nach einer Erfassung auf Stufe <bdi class="ui">Nur Originalbild</bdi> oder um einen KI-Anbieter zu testen. Wählen Sie die Belege aus, drücken Sie <bdi class="ui">↻ Neu scannen</bdi>, wählen Sie den <bdi class="ui">Erkennungsanbieter</bdi> und bestätigen Sie mit <bdi class="ui">Neu scannen</bdi>. Der Fortschritt wird Beleg für Beleg angezeigt und Sie können mit <bdi class="ui">Abbrechen</bdi> abbrechen: Bereits verarbeitete bleiben aktualisiert.</p>
 <h2 id="delete">Löschen</h2>
@@ -452,7 +458,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tr>
 <tr>
 <td><bdi class="ui">Belegbild im E-Mail-PDF</bdi></td>
-<td><bdi class="ui">Nur bereinigtes Bild (weißer Hintergrund)</bdi> (Standard), <bdi class="ui">Nur Originalbild</bdi>, <bdi class="ui">Beide Bilder (bereinigt + Original)</bdi></td>
+<td><bdi class="ui">Nur bereinigtes Bild (weißer Hintergrund)</bdi>, <bdi class="ui">Nur Originalbild</bdi> (Standard), <bdi class="ui">Beide Bilder (bereinigt + Original)</bdi></td>
 </tr>
 </tbody>
 </table>
@@ -614,6 +620,10 @@ Sie braucht eine Netzwerkverbindung und einen Cloud-Anbieter mit gültigem Schl�
 Testen Sie die Verbindung mit <bdi class="ui">🔌 E-Mail-Versand testen</bdi>. Bei Gmail, iCloud, Yahoo und vielen anderen Anbietern brauchen Sie ein App-Passwort, nicht das übliche Postfachpasswort. Prüfen Sie auch das Netzwerk.</p>
 <p><strong>Die Summe der Artikel stimmt nicht mit dem Gesamtbetrag überein.</strong>
 Es fehlt eine Zeile, oder ein Rabatt oder Preis wurde falsch gelesen: Korrigieren Sie die <a href="#items">Artikel</a> in der Detailansicht.</p>
+<p><strong>Betrag, Datum und Händler erscheinen nicht.</strong>
+Die voreingestellte Erfassungsstufe speichert nur das Bild. Damit Daten gelesen werden, wählen Sie in den <a href="#capture-settings">Erfassungseinstellungen</a> <bdi class="ui">Bilder + Basisdaten</bdi> oder <bdi class="ui">Bilder + vollständige Daten</bdi>: Das gilt für die danach erfassten Belege.</p>
+<p><strong>Der Beleg soll bereits erfasst sein, ist aber ein anderer.</strong>
+Zwei fast gleiche Belege können wie <a href="#capture">derselbe</a> aussehen: Beenden Sie den Scan, starten Sie ihn neu und erfassen Sie ihn.</p>
 <p><strong>Die Kamera startet nicht.</strong>
 Erteilen Sie die Kameraberechtigung in den Systemeinstellungen des Telefons und öffnen Sie die App erneut. In der Zwischenzeit können Sie Fotos importieren.</p>
 <p class="back"><a href="#contents">↑ Inhalt</a></p></section>
