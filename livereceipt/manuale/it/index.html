@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="it" dir="ltr" class="light mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; Manuale</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/">← LiveReceipt</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><a lang="ar" href="../ar/">العربية</a> · <a lang="de" href="../de/">Deutsch</a> · <a lang="en" href="../en/">English</a> · <a lang="es" href="../es/">Espa&#241;ol</a> · <a lang="fr" href="../fr/">Fran&#231;ais</a> · <strong lang="it">Italiano</strong> · <a lang="ja" href="../ja/">日本語</a> · <a lang="ru" href="../ru/">Русский</a> · <a lang="zh" href="../zh/">中文</a></nav>
+<header><h1 class="manual-title">LiveReceipt · Manuale</h1></header>
+<nav id="contents" class="toc"><h2>Indice</h2><ol><li><a href="#getting-started">Primi passi</a></li><li><a href="#capture">Acquisire uno scontrino</a></li><li><a href="#capture-settings">Impostazioni di acquisizione</a></li><li><a href="#review">Verificare e correggere</a></li><li><a href="#items">Articoli e categorie</a></li><li><a href="#archive">Archivio degli scontrini</a></li><li><a href="#recognition">Riconoscimento</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Invio per e-mail</a></li><li><a href="#privacy">Dati e riservatezza</a></li><li><a href="#troubleshooting">Problemi frequenti</a></li><li><a href="#platforms">Differenze tra smartphone e Desktop</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">Primi passi</h1>
+<p>LiveReceipt fotografa gli scontrini, li ritaglia, ne legge importo, data ed esercente e li conserva in un archivio sul dispositivo. Da lì puoi correggerli, crearne un PDF e inviarli per e-mail, per esempio per un rimborso spese.</p>
+<p>Tutto il necessario per acquisire e leggere gli scontrini è dentro l'app: la rete serve solo se scegli un riconoscitore AI nel cloud o se invii e-mail.</p>
+<h2>Le tre sezioni dell'app</h2>
+<p>In basso trovi tre schede:</p>
+<table>
+<thead>
+<tr>
+<th>Sezione</th>
+<th>A cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Acquisisci</bdi></td>
+<td>Inquadrare gli scontrini con la fotocamera o importare immagini</td>
+</tr>
+<tr>
+<td><bdi class="ui">Scontrini</bdi></td>
+<td>Cercare, verificare, correggere, inviare ed eliminare gli scontrini salvati</td>
+</tr>
+<tr>
+<td><bdi class="ui">Impostazioni</bdi></td>
+<td>Scegliere come acquisire, come riconoscere, come inviare e in che lingua lavorare</td>
+</tr>
+</tbody>
+</table>
+<h2>Permessi</h2>
+<p>La prima volta che avvii la scansione l'app chiede il permesso di usare la fotocamera. Se lo neghi puoi comunque importare immagini già salvate sul telefono; per usare la fotocamera concedi il permesso dalle impostazioni di sistema del telefono.</p>
+<h2 id="language">Lingua</h2>
+<p>L'app è disponibile in 9 lingue. Per cambiarla apri <bdi class="ui">Impostazioni</bdi>, sezione <bdi class="ui">Localizzazione</bdi>, scegli la lingua e premi <bdi class="ui">✓ Salva impostazioni</bdi>. Anche questo manuale segue la lingua scelta; in arabo il testo scorre da destra a sinistra.</p>
+<h2>Aprire questo manuale</h2>
+<p>Premi il pulsante <strong>?</strong> in alto in ogni schermata: il manuale si apre nel punto che riguarda quella schermata. Da qui l'<bdi class="ui">Indice</bdi> porta a tutti gli altri capitoli. Per tornare all'app premi <bdi class="ui">Chiudi</bdi> oppure il tasto Indietro.</p>
+<p>Il manuale funziona anche senza rete.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="capture">Acquisire uno scontrino</h1>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjUyMCI+DQogIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIHJ4PSIzNiIgZmlsbD0iIzFlMWUyMiIvPg0KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNDUyIiByeD0iMjAiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMTgwIDIzMCkiPg0KICAgIDxyZWN0IHg9IjExOCIgeT0iMTEwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjE0MCIgeDI9IjIyNCIgeTI9IjE0MCIvPjxsaW5lIHgxPSIxMzYiIHkxPSIxNjUiIHgyPSIyMDAiIHkyPSIxNjUiLz4NCiAgICAgIDxsaW5lIHgxPSIxMzYiIHkxPSIxOTAiIHgyPSIyMjQiIHkyPSIxOTAiLz48bGluZSB4MT0iMTM2IiB5MT0iMjE1IiB4Mj0iMTkwIiB5Mj0iMjE1Ii8+DQogICAgICA8bGluZSB4MT0iMTM2IiB5MT0iMjQwIiB4Mj0iMjI0IiB5Mj0iMjQwIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjIyNCIgeTI9IjMwMCIvPg0KICAgIDwvZz4NCiAgICA8cmVjdCB4PSIxMTIiIHk9IjEwNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyNDIiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMTgpIiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8L2c+DQogIDxyZWN0IHg9IjUwIiB5PSI1MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuNjUiLz4NCiAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yNDkgNTMgTDIzOSA2OCBMMjQ2IDY4IEwyNDMgODAgTDI1NCA2NCBMMjQ3IDY0IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yODcgNjEgYTcgNyAwIDEgMSA5IDcgdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iNzciIHI9IjIiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iOTgiIGN5PSI0MzIiIHI9IjI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz4NCiAgPHBhdGggZD0iTTg2IDQyMiBoMjQgdjIwIGgtMjQgeiBNODYgNDM4IGw3IC03IGw2IDYgbDQgLTQgbDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSI0MzIiIHI9IjM2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDxwYXRoIGQ9Ik0xNzAgNDE2IEwxOTYgNDMyIEwxNzAgNDQ4IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDMyIiByPSIyOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC40IiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iMyIvPg0KICA8cGF0aCBkPSJNMjQ5IDQyNSBoNiBsMyAtNCBoOCBsMyA0IGg2IHYxOSBoLTI2IHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDM0IiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPg0KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMzg0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9Ijk4IiB5PSIzODkiPjE8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMzc4IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjE4MCIgeT0iMzgzIj4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjI2MiIgY3k9IjM4NCIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIyNjIiIHk9IjM4OSI+MzwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIxMDQiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iMjQ2IiB5PSIxMDkiPjQ8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjI5NCIgeT0iMTA5Ij41PC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTAwIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDUiPjY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Schermata di acquisizione: 1 importa, 2 avvia o ferma, 3 acquisisci, 4 torcia, 5 manuale, 6 contatore" /></p>
+<table>
+<thead>
+<tr>
+<th>N.</th>
+<th>Comando</th>
+<th>Cosa fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Importa</td>
+<td>Carica una o più immagini già salvate sul telefono</td>
+</tr>
+<tr>
+<td>2</td>
+<td>▶ / ■</td>
+<td>Avvia la scansione con la fotocamera; ■ la ferma</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fotocamera</td>
+<td>Acquisisce lo scontrino quando il riquadro è verde (modalità <bdi class="ui">Rapida con conferma</bdi>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Torcia</td>
+<td>Accende o spegne la luce del telefono durante la scansione</td>
+</tr>
+<tr>
+<td>5</td>
+<td>?</td>
+<td>Apre questo manuale</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Contatore</td>
+<td>Quanti scontrini hai acquisito nella scansione in corso</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Premi ▶ al centro.</li>
+<li>Inquadra lo scontrino intero, su uno sfondo che contrasta con la carta.</li>
+<li>Il riquadro attorno allo scontrino è arancione mentre l'app lo allinea e diventa <strong>verde</strong> quando è stabile.</li>
+<li>Secondo la <a href="#capture-modes">modalità di acquisizione</a>, lo scontrino viene acquisito da solo, dopo la verifica o quando premi Fotocamera.</li>
+<li>Inquadra il successivo. Quando hai finito premi ■: se hai acquisito almeno uno scontrino si apre l'elenco degli scontrini.</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Riquadro arancione mentre l'app allinea lo scontrino, verde quando è pronto" /></p>
+<p>In alto un messaggio indica cosa sta succedendo, per esempio <bdi class="ui">Allinea e tieni fermo lo scontrino...</bdi> oppure <bdi class="ui">Inquadra lo scontrino su uno sfondo contrastato</bdi>.</p>
+<h2 id="capture-modes">Modalità di acquisizione</h2>
+<p>La modalità decide cosa succede quando il riquadro diventa verde. Si sceglie in <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Acquisizione</bdi> › <bdi class="ui">Modalità di Acquisizione</bdi>.</p>
+<table>
+<thead>
+<tr>
+<th>Modalità</th>
+<th>Quando il riquadro è verde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Rapida automatica</bdi></td>
+<td>Lo scontrino viene acquisito e salvato subito; la scansione continua</td>
+</tr>
+<tr>
+<td><bdi class="ui">Rapida con conferma</bdi></td>
+<td>L'app aspetta che tu prema il pulsante di acquisizione, poi salva direttamente</td>
+</tr>
+<tr>
+<td><bdi class="ui">Con verifica</bdi></td>
+<td>Si apre la schermata di <a href="#review">verifica</a>: con OK lo scontrino viene salvato, con <bdi class="ui">Annulla</bdi> viene scartato e la scansione riprende</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">Con verifica</bdi> è la modalità predefinita: è la più sicura quando i dati letti vanno controllati subito.</p>
+<h2>Importare immagini</h2>
+<p>Premi Importa (1) e scegli una o più foto. Ogni immagine viene ritagliata e letta come uno scontrino acquisito con la fotocamera. Se importi una sola immagine si apre il suo dettaglio, altrimenti l'elenco.</p>
+<h2>Consigli per una buona acquisizione</h2>
+<ul>
+<li>Appoggia lo scontrino su un piano scuro e uniforme: il bordo della carta si riconosce meglio.</li>
+<li>Distendi le pieghe ed evita riflessi e ombre sul testo; con poca luce usa la torcia.</li>
+<li>Inquadra lo scontrino intero, senza tagliare l'intestazione o il totale.</li>
+<li>Tieni fermo il dispositivo finché il riquadro non diventa verde.</li>
+</ul>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="capture-settings">Impostazioni di acquisizione</h1>
+<p>In <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Acquisizione</bdi> scegli come lavora la scansione. Dopo ogni modifica premi <bdi class="ui">✓ Salva impostazioni</bdi>.</p>
+<h2>Modalità</h2>
+<p>Cosa succede quando il riquadro diventa verde: vedi <a href="#capture-modes">Modalità di acquisizione</a>.</p>
+<h2>Livello di acquisizione</h2>
+<p>Quanto lavoro fa l'app a ogni scatto. Meno lavoro vuol dire un'acquisizione più veloce.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="I quattro livelli: 1 solo immagine, 2 anche immagine ripulita, 3 anche i dati base, 4 anche gli articoli" /></p>
+<table>
+<thead>
+<tr>
+<th>N.</th>
+<th>Livello</th>
+<th>Cosa ottieni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">Solo immagine originale</bdi></td>
+<td>Lo scontrino ritagliato e raddrizzato, senza lettura dei dati. Nell'elenco appare come <bdi class="ui">Solo immagine</bdi></td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">Originale + immagine ripulita</bdi></td>
+<td>Anche una versione ripulita su sfondo bianco, più leggibile e adatta al PDF</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">Immagini + dati base</bdi></td>
+<td>Anche importo, data ed esercente letti dallo scontrino (predefinito)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">Immagini + dati completi</bdi></td>
+<td>Anche gli <a href="#items">articoli acquistati</a>, con prezzo e categoria</td>
+</tr>
+</tbody>
+</table>
+<p>Uno scontrino acquisito con un livello basso può essere letto in seguito con una <a href="#rescan">riscansione</a>.</p>
+<h2>Risoluzione immagine</h2>
+<table>
+<thead>
+<tr>
+<th>Risoluzione</th>
+<th>Quando sceglierla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Alta (2560 px)</bdi></td>
+<td>Testo piccolo o scontrini lunghi (predefinita)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Media (1920 px)</bdi></td>
+<td>Un buon compromesso tra velocità e leggibilità</td>
+</tr>
+<tr>
+<td><bdi class="ui">Bassa (1280 px)</bdi></td>
+<td>La più veloce e leggera; il testo piccolo può leggersi peggio</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="review">Verificare e correggere</h1>
+<p>Con la modalità <bdi class="ui">Con verifica</bdi>, dopo ogni scatto si apre la schermata <bdi class="ui">Conferma Scontrino</bdi>. In alto vedi la miniatura, il numero progressivo, l'ora di acquisizione e il riconoscitore usato, con l'esito:</p>
+<ul>
+<li><bdi class="ui">Verificato</bdi>: i dati principali sono stati letti con sicurezza;</li>
+<li><bdi class="ui">Da verificare</bdi>: almeno un dato, di solito importo o data, va controllato.</li>
+</ul>
+<h2>I campi</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenuto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Prezzo finale</bdi></td>
+<td>Il totale pagato. I decimali si scrivono con la virgola o con il punto</td>
+</tr>
+<tr>
+<td><bdi class="ui">Data scontrino</bdi></td>
+<td>La data stampata sullo scontrino</td>
+</tr>
+<tr>
+<td><bdi class="ui">Esercente</bdi></td>
+<td>Il nome del negozio o la ragione sociale</td>
+</tr>
+<tr>
+<td><bdi class="ui">Categoria</bdi></td>
+<td>Solo nel dettaglio: una voce libera per tutto lo scontrino, per esempio una voce di spesa del rimborso</td>
+</tr>
+<tr>
+<td><bdi class="ui">Note</bdi></td>
+<td>Un appunto libero, per esempio il motivo della spesa</td>
+</tr>
+</tbody>
+</table>
+<p>Correggi ciò che serve, poi premi <strong>OK</strong> per salvare oppure <bdi class="ui">Annulla</bdi> per scartare lo scontrino e riprendere la scansione.</p>
+<p>Gli stessi campi si modificano in qualsiasi momento dal <a href="#receipt-detail">dettaglio</a> dello scontrino.</p>
+<h2>Quando la lettura non basta</h2>
+<p>Se lo scontrino è <bdi class="ui">Da verificare</bdi> e hai configurato un riconoscitore AI nel cloud, apri il dettaglio e premi <bdi class="ui">Riprova con AI</bdi>: l'immagine viene inviata al provider scelto e i campi vengono aggiornati. Serve la rete. Vedi <a href="#recognition">Riconoscimento</a>.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="items">Articoli e categorie</h1>
+<p>Con il livello <bdi class="ui">Immagini + dati completi</bdi> l'app legge anche le righe dello scontrino: per ogni articolo una descrizione, un prezzo e una categoria. Le trovi nella sezione <bdi class="ui">Articoli acquistati</bdi> della verifica e del dettaglio.</p>
+<ul>
+<li>Tocca una riga per correggerne descrizione, prezzo o categoria.</li>
+<li><bdi class="ui">Aggiungi articolo</bdi> aggiunge una riga che la lettura ha saltato.</li>
+<li>Sotto l'elenco appare la somma degli articoli. Se non coincide con il <bdi class="ui">Prezzo finale</bdi> compare un avviso: di solito manca una riga o un prezzo è stato letto male.</li>
+</ul>
+<h2>Categorie</h2>
+<p>L'elenco delle categorie è fisso e tradotto nella lingua dell'app:</p>
+<p><bdi class="ui">Alimentari</bdi> · <bdi class="ui">Bevande</bdi> · <bdi class="ui">Casa e pulizia</bdi> · <bdi class="ui">Igiene e cura</bdi> · <bdi class="ui">Salute</bdi> · <bdi class="ui">Abbigliamento</bdi> · <bdi class="ui">Casa e arredo</bdi> · <bdi class="ui">Elettronica</bdi> · <bdi class="ui">Trasporti e carburante</bdi> · <bdi class="ui">Ristorazione</bdi> · <bdi class="ui">Altro</bdi></p>
+<p>Un articolo che la lettura non sa classificare resta <bdi class="ui">Senza categoria</bdi>.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="archive">Archivio degli scontrini</h1>
+<p>La sezione <bdi class="ui">Scontrini</bdi> elenca tutti gli scontrini salvati, i più recenti in alto.</p>
+<h2>Cercare e filtrare</h2>
+<ul>
+<li><p>La casella di ricerca trova il numero progressivo, l'esercente o il testo delle note.</p>
+</li>
+<li><p>Il filtro di stato mostra <bdi class="ui">Tutti</bdi>, <bdi class="ui">Da verificare</bdi>, <bdi class="ui">Verificato</bdi>, <bdi class="ui">E-mail inviata</bdi> o <bdi class="ui">E-mail non inviata</bdi>.</p>
+</li>
+<li><p><bdi class="ui">📅 Filtri data</bdi> apre i filtri per <bdi class="ui">Data scontrino</bdi> e per <bdi class="ui">Data acquisizione</bdi>: attiva la casella accanto a ogni data che vuoi usare. <bdi class="ui">Azzera filtri data</bdi> li toglie tutti.</p>
+</li>
+</ul>
+<h2>Lavorare su più scontrini</h2>
+<p>Seleziona gli scontrini con la casella accanto a ciascuno, o tutti con la casella in cima all'elenco, poi usa <bdi class="ui">✉ E-mail</bdi>, <bdi class="ui">↻ Riscansiona</bdi> o <bdi class="ui">🗑 Elimina</bdi>.</p>
+<h2 id="receipt-detail">Dettaglio di uno scontrino</h2>
+<p>Tocca uno scontrino per aprirne il dettaglio.</p>
+<ul>
+<li><strong>Immagine</strong>: il pulsante sopra l'immagine passa da <bdi class="ui">✨ Ripulita</bdi> a <bdi class="ui">📷 Originale</bdi> e viceversa. <bdi class="ui">🔍 Zoom</bdi> la apre a tutto schermo: <bdi class="ui">Pizzica con due dita per ingrandire · Doppio tocco per zoom rapido</bdi>.</li>
+<li><strong>Dati</strong>: correggi i campi come nella <a href="#review">verifica</a> e premi <bdi class="ui">Salva</bdi>.</li>
+<li><strong>Articoli</strong>: vedi <a href="#items">Articoli e categorie</a>.</li>
+<li><strong>Azioni</strong>: <bdi class="ui">Riprova con AI</bdi>, <bdi class="ui">Condividi PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">Invia E-mail</bdi> (<a href="#send-email">e-mail</a>) e <bdi class="ui">Elimina</bdi>.</li>
+</ul>
+<h2 id="rescan">Riscansione</h2>
+<p>Rilegge gli scontrini selezionati con un riconoscitore a scelta, per esempio dopo un'acquisizione con il livello <bdi class="ui">Solo immagine originale</bdi> o per provare un provider AI. Seleziona gli scontrini, premi <bdi class="ui">↻ Riscansiona</bdi>, scegli il <bdi class="ui">Provider di riconoscimento</bdi> e conferma con <bdi class="ui">Riscansiona</bdi>. L'avanzamento è mostrato scontrino per scontrino e puoi interrompere con <bdi class="ui">Annulla</bdi>: quelli già elaborati restano aggiornati.</p>
+<h2 id="delete">Eliminazione</h2>
+<p><bdi class="ui">🗑 Elimina</bdi> elimina gli scontrini selezionati, con le loro immagini, dopo una conferma. Dal dettaglio, <bdi class="ui">Elimina</bdi> elimina il solo scontrino aperto.</p>
+<p>Con lo scontrino spariscono le sue immagini, il suo PDF e le copie nell'archivio delle sessioni; con l'ultimo scontrino di una sessione già chiusa sparisce l'intera cartella della sessione. Restano invece i PDF che riuniscono più scontrini, i file .zip già esportati, i dati diagnostici di una sessione che ha ancora altri scontrini e ciò che hai già inviato o condiviso.</p>
+<p>All'avvio l'app elimina anche i file rimasti senza scontrino, per esempio dopo eliminazioni fatte con versioni precedenti o acquisizioni annullate. Tocca solo ciò che non viene modificato da almeno un'ora; i PDF che riuniscono più scontrini e i file .zip esportati restano.</p>
+<p>L'eliminazione è definitiva: non c'è un cestino.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="recognition">Riconoscimento</h1>
+<p>Il riconoscimento legge importo, data, esercente e, se richiesto, gli articoli. Si configura in <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Riconoscitore AI</bdi>: in alto scegli il provider, sotto ne imposti i parametri. Premi <bdi class="ui">✓ Salva impostazioni</bdi> per confermare.</p>
+<h2>Sul dispositivo o nel cloud</h2>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Dove lavora</th>
+<th>Rete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Offline · Modello ML Scontrini (consigliato)</bdi></td>
+<td>Sul dispositivo, con modelli specializzati per scontrini</td>
+<td>No</td>
+</tr>
+<tr>
+<td><bdi class="ui">Offline · OCR di sistema + Parser</bdi></td>
+<td>Sul dispositivo, con la lettura del testo del sistema operativo</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>Nel cloud del provider</td>
+<td>Sì</td>
+</tr>
+<tr>
+<td><bdi class="ui">Endpoint personalizzato (OpenAI-compatibile)</bdi></td>
+<td>Su un tuo server compatibile, solo HTTPS</td>
+<td>Sì</td>
+</tr>
+</tbody>
+</table>
+<p>I provider nel cloud ricevono l'immagine dello scontrino e di solito leggono meglio scontrini piegati o sbiaditi. Richiedono una chiave API: <bdi class="ui">Ottieni chiave API dal sito del provider</bdi> apre nel browser la pagina del provider dove ottenerla. Il campo del modello può restare vuoto per usare quello consigliato.</p>
+<p><bdi class="ui">🔌 Test riconoscitore</bdi> verifica che chiave e modello funzionino.</p>
+<h2 id="ai-mode">Quando usare l'AI</h2>
+<p><bdi class="ui">Modalità cascata Offline ↔ AI in rete</bdi> decide come si combinano dispositivo e cloud:</p>
+<table>
+<thead>
+<tr>
+<th>Scelta</th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Sul dispositivo, AI su richiesta</bdi></td>
+<td><bdi class="ui">Riconosce sul dispositivo (ML ONNX / OCR); per gli scontrini incerti puoi premere «Riprova con AI».</bdi> (predefinita)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Solo sul dispositivo</bdi></td>
+<td><bdi class="ui">Nessuna immagine di scontrino esce mai dal telefono o PC.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">AI automatica sugli incerti (Cascata)</bdi></td>
+<td><bdi class="ui">Prima analizza sul dispositivo; solo gli scontrini con prezzo o data incerti passano subito in cascata all'AI cloud.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">AI sempre, dispositivo se non disponibile (Primaria)</bdi></td>
+<td><bdi class="ui">Ogni scontrino ritagliato va subito all'AI cloud configurata; usa il dispositivo solo se manca rete.</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Con <bdi class="ui">Solo sul dispositivo</bdi> nessuna immagine lascia mai il dispositivo, nemmeno premendo <bdi class="ui">Riprova con AI</bdi>.</p>
+<h2 id="offline-parameters">Parametri del riconoscimento sul dispositivo</h2>
+<p>Con un provider sul dispositivo compaiono questi parametri. <bdi class="ui">Ripristina predefiniti</bdi> riporta tutti ai valori iniziali.</p>
+<table>
+<thead>
+<tr>
+<th>Parametro</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soglia di incertezza</td>
+<td>Sotto questa sicurezza lo scontrino è <bdi class="ui">da verificare</bdi> e, con l'AI automatica sugli incerti, passa al cloud</td>
+</tr>
+<tr>
+<td><bdi class="ui">Ritaglio automatico dello scontrino</bdi></td>
+<td>Ritaglia lo scontrino dallo sfondo; se lo spegni si conserva l'immagine intera</td>
+</tr>
+<tr>
+<td>Confidenza minima per ritagliare</td>
+<td>Quanto deve essere sicuro il ritaglio per essere applicato</td>
+</tr>
+<tr>
+<td><bdi class="ui">OCR sull’immagine ripulita</bdi></td>
+<td>Legge il testo sull'immagine ripulita invece che sull'originale</td>
+</tr>
+<tr>
+<td><bdi class="ui">Ricorda gli esercenti verificati</bdi></td>
+<td>Riconosce più facilmente gli esercenti che hai già verificato</td>
+</tr>
+<tr>
+<td><bdi class="ui">Integra con i modelli ML quando mancano dati</bdi></td>
+<td>Usa i modelli ML per cercare i dati che la lettura del testo non ha trovato</td>
+</tr>
+<tr>
+<td>Confidenza minima dei campi ML</td>
+<td>Quanto deve essere sicuro un dato trovato dai modelli ML per essere usato</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>Dal dettaglio di uno scontrino, <bdi class="ui">Condividi PDF</bdi> crea il PDF e apre la condivisione del telefono: puoi salvarlo, stamparlo o inviarlo con un'altra app.</p>
+<p>I PDF allegati alle e-mail seguono le impostazioni di <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Composizione PDF</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Impostazione</th>
+<th>Scelte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Formato PDF per spedizioni e-mail</bdi></td>
+<td><bdi class="ui">Un PDF per scontrino</bdi>, oppure <bdi class="ui">Una pagina per scontrino (PDF unico)</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Includi attributi rilevati nel PDF</bdi></td>
+<td><bdi class="ui">Se disattivato, la pagina PDF conterrà solo l'immagine dello scontrino.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Immagine dello scontrino nel PDF e-mail</bdi></td>
+<td><bdi class="ui">Solo immagine ripulita (sfondo bianco)</bdi> (predefinita), <bdi class="ui">Solo immagine originale</bdi>, <bdi class="ui">Entrambe le immagini (ripulita + originale)</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>L'immagine ripulita esiste solo per gli scontrini acquisiti con il livello <bdi class="ui">Originale + immagine ripulita</bdi> o superiore; altrimenti nel PDF va l'originale.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="email">Invio per e-mail</h1>
+<p>LiveReceipt invia gli scontrini come PDF allegati, direttamente dalla tua casella di posta. Prima di inviare scegli una connessione; poi, se vuoi, personalizza oggetto e testo.</p>
+<h2 id="email-connection">Connessione</h2>
+<p>In <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Invio</bdi> scegli in alto il <bdi class="ui">Metodo di invio e-mail</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Metodo</th>
+<th>Come funziona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>Accedi con l'account Microsoft: nessuna password viene salvata</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>Accedi con l'account Google: nessuna password viene salvata</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi>, iCloud, Yahoo, Outlook e gli altri provider dell'elenco</td>
+<td>Server già compilati: inserisci nome utente e una password per le app, generata dal tuo provider</td>
+</tr>
+<tr>
+<td><bdi class="ui">SMTP Personalizzato</bdi></td>
+<td>Indichi tu server, porta e sicurezza, per esempio per la posta aziendale o una PEC</td>
+</tr>
+<tr>
+<td><bdi class="ui">Condivisione OS</bdi></td>
+<td>Nessun invio diretto: il PDF passa al sistema operativo e lo invii con l'app che preferisci</td>
+</tr>
+</tbody>
+</table>
+<p>Con l'accesso Microsoft l'app copia un codice e apre la pagina di accesso in una finestra interna: incolla il codice, accedi e torna all'app.</p>
+<p>Le password sono salvate cifrate sul dispositivo. <bdi class="ui">🔌 Test invio e-mail</bdi> verifica la connessione e invia un messaggio di prova.</p>
+<p>Nella stessa sezione indichi il destinatario predefinito. Se lo lasci vuoto, l'indirizzo viene chiesto a ogni invio.</p>
+<h2 id="email-templates">Oggetto e testo</h2>
+<p>In <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Composizione e-mail</bdi> trovi due modelli: uno per l'invio di un solo scontrino, uno per gli invii multipli. Premi <bdi class="ui">✏ Modifica</bdi> per modificarli. I tag tra parentesi graffe vengono sostituiti al momento dell'invio:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Diventa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">Data dello scontrino</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">Importo rilevato</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">Nome esercente</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">Numero progressivo scontrino</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">Numero di scontrini</bdi>, negli invii multipli</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">Totale importo</bdi>, negli invii multipli</td>
+</tr>
+</tbody>
+</table>
+<p>Nell'editor tocca un tag per inserirlo nel punto in cui si trova il cursore.</p>
+<h2 id="send-email">Inviare</h2>
+<ul>
+<li><strong>Un solo scontrino</strong>: nel dettaglio premi <bdi class="ui">Invia E-mail</bdi>.</li>
+<li><strong>Più scontrini</strong>: nell'elenco selezionali e premi <bdi class="ui">✉ E-mail</bdi>.</li>
+</ul>
+<p>Negli invii multipli scegli la <bdi class="ui">Modalità invio multiplo</bdi>: <bdi class="ui">1 e-mail unica con tutti i PDF allegati</bdi>, oppure <bdi class="ui">1 e-mail per ogni scontrino</bdi>. I PDF seguono le impostazioni del capitolo <a href="#pdf">PDF</a>.</p>
+<p>Dopo l'invio lo scontrino risulta <bdi class="ui">E-mail inviata</bdi>. Se l'invio non riesce lo scontrino risulta <bdi class="ui">Errore e-mail</bdi> e puoi riprovare; quando ci sono scontrini <bdi class="ui">In coda invio</bdi>, nell'elenco compare un pulsante 🔄 che li invia di nuovo.</p>
+<p>L'invio richiede la rete.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="privacy">Dati e riservatezza</h1>
+<h2>Cosa resta sul dispositivo</h2>
+<p>Scontrini, immagini, dati letti, impostazioni e password restano sul dispositivo. Le password e le chiavi sono salvate cifrate. LiveReceipt non ha un proprio servizio online. Non contiene pubblicità e lo sviluppatore non riceve statistiche proprie sul tuo utilizzo. Alcuni componenti inclusi inviano però dati tecnici: Google ML Kit, che legge il testo sul dispositivo, manda a Google informazioni su dispositivo, app, prestazioni e diagnostica; Microsoft ONNX Runtime può mandare a Microsoft dati tecnici di utilizzo.</p>
+<h2>Cosa esce dal dispositivo</h2>
+<table>
+<thead>
+<tr>
+<th>Quando</th>
+<th>Cosa viene inviato</th>
+<th>A chi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Riconoscimento con un provider nel cloud, <bdi class="ui">Riprova con AI</bdi> o riscansione con AI</td>
+<td>L'immagine dello scontrino</td>
+<td>Il provider AI che hai scelto</td>
+</tr>
+<tr>
+<td>Invio per e-mail</td>
+<td>I PDF e il testo del messaggio</td>
+<td>Il tuo servizio di posta e il destinatario</td>
+</tr>
+<tr>
+<td>Accesso Microsoft o Google</td>
+<td>I dati di accesso, inseriti nella pagina del provider</td>
+<td>Microsoft o Google</td>
+</tr>
+</tbody>
+</table>
+<p>Con <bdi class="ui">Solo sul dispositivo</bdi> e con <bdi class="ui">Condivisione OS</bdi> l'app non invia da sé in rete né scontrini né dati letti; restano possibili i dati tecnici dei componenti descritti sopra.</p>
+<h2 id="diagnostics">Archivio delle sessioni e diagnostica</h2>
+<p>Ogni scansione è una sessione. In <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Archivio e debug</bdi> scegli quanto conservare di ciascuna:</p>
+<table>
+<thead>
+<tr>
+<th>Livello</th>
+<th>Cosa si salva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Scontrini e registro (predefinito, leggero)</bdi></td>
+<td><bdi class="ui">Conserva i ritagli raddrizzati, l'istantanea session.json con le correzioni e il registro eventi diagnostics.jsonl (~1–3 MB a sessione).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Con fasi intermedie del riconoscimento</bdi></td>
+<td><bdi class="ui">Salva anche il fotogramma intero originale e le 6 mappe visuali di ogni scatto (riflettanza, semi del testo, candidati ONNX/RANSAC, deskew, campi OCR) anche se annullato (~5–15 MB).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Fotogrammi in debug (per SessionReplay su PC)</bdi></td>
+<td><bdi class="ui">Registra inoltre tutti i fotogrammi live della fotocamera in frames/frames.jsonl per rigiocare l'intera sessione su desktop con SessionReplay (~15–40 MB a sessione).</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>I livelli più alti servono solo per analizzare un problema di riconoscimento e occupano molto spazio.</p>
+<p><bdi class="ui">📦 Esporta tutto l'archivio (.zip)</bdi> crea un archivio .zip di tutte le sessioni, da condividere se ti viene chiesto di analizzare un problema. Contiene le immagini degli scontrini: condividilo solo con chi deve vederle.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">Problemi frequenti</h1>
+<p><strong>Il riquadro non diventa verde.</strong>
+Lo scontrino non si distingue dallo sfondo o si muove. Appoggialo su un piano scuro e uniforme, inquadralo intero e tieni fermo il dispositivo. Se c'è poca luce accendi la torcia.</p>
+<p><strong>Il riquadro taglia una parte dello scontrino.</strong>
+Allontana un poco il dispositivo, in modo che ci sia sfondo attorno a tutti i bordi. Per scontrini molto lunghi acquisisci con la <bdi class="ui">Alta (2560 px)</bdi>.</p>
+<p><strong>L'importo o la data sono sbagliati.</strong>
+Correggili nella verifica o nel dettaglio. Se capita spesso prova <bdi class="ui">Riprova con AI</bdi>, scegli un provider nel cloud o alza la <a href="#capture-settings">risoluzione</a>.</p>
+<p><strong>L'acquisizione è lenta.</strong>
+Scegli un <a href="#capture-settings">livello di acquisizione</a> più basso o una risoluzione più bassa. Gli scontrini acquisiti con poco lavoro si possono leggere in seguito.</p>
+<p><strong>Il pulsante <bdi class="ui">Riprova con AI</bdi> non fa nulla o dà errore.</strong>
+Serve la rete e un provider nel cloud con una chiave valida: provala con <bdi class="ui">🔌 Test riconoscitore</bdi>. Con <bdi class="ui">Solo sul dispositivo</bdi> l'AI non viene mai usata.</p>
+<p><strong>L'e-mail non parte.</strong>
+Prova la connessione con <bdi class="ui">🔌 Test invio e-mail</bdi>. Con Gmail, iCloud, Yahoo e molti altri provider serve una password per le app, non la password abituale della casella. Controlla anche la rete.</p>
+<p><strong>La somma degli articoli non coincide con il totale.</strong>
+Manca una riga, oppure uno sconto o un prezzo è stato letto male: correggi gli <a href="#items">articoli</a> nel dettaglio.</p>
+<p><strong>La fotocamera non si avvia.</strong>
+Concedi il permesso della fotocamera dalle impostazioni di sistema del telefono e riapri l'app. Nel frattempo puoi importare le foto.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+<section class="chapter"><h1 id="platforms">Differenze tra smartphone e Desktop</h1>
+<p>LiveReceipt esiste come app per smartphone (Android) e come applicazione Desktop per Windows, macOS e Linux. Le funzioni sono le stesse, con queste differenze:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Smartphone</th>
+<th>Desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigazione</td>
+<td>Tre schede in basso</td>
+<td>Barra laterale a sinistra</td>
+</tr>
+<tr>
+<td>Acquisizione</td>
+<td>Fotocamera del telefono, con torcia</td>
+<td>Webcam, se presente</td>
+</tr>
+<tr>
+<td>Importazione</td>
+<td>Foto del telefono</td>
+<td>File dal disco</td>
+</tr>
+<tr>
+<td>Selezione multipla</td>
+<td>Caselle nell'elenco: e-mail, riscansione, eliminazione</td>
+<td><bdi class="ui">✉ Invia sessione / lista</bdi> invia l'elenco mostrato</td>
+</tr>
+<tr>
+<td>Riscansione con un riconoscitore a scelta</td>
+<td>Sì</td>
+<td>No: <bdi class="ui">🤖 Riprova con AI</bdi></td>
+</tr>
+<tr>
+<td>Zoom sull'immagine</td>
+<td>Sì, con le dita</td>
+<td>No</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Condivisione del telefono</td>
+<td>Si apre con il lettore PDF</td>
+</tr>
+<tr>
+<td>Accesso Microsoft</td>
+<td>Finestra interna all'app</td>
+<td>Browser di sistema</td>
+</tr>
+<tr>
+<td>Manuale</td>
+<td>Pulsante <strong>?</strong> in ogni schermata</td>
+<td><bdi class="ui">Manuale</bdi> nella barra laterale e tasto <strong>F1</strong></td>
+</tr>
+<tr>
+<td>Esportazione delle sessioni</td>
+<td>Tutto l'archivio in un .zip</td>
+<td>Una sessione alla volta, più la cartella</td>
+</tr>
+</tbody>
+</table>
+<p>Gli scontrini non si sincronizzano tra dispositivi: ognuno ha il proprio archivio.</p>
+<p class="back"><a href="#contents">↑ Indice</a></p></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="zh" dir="ltr" class="light mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; 使用手册</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/en/">← LiveReceipt</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><a lang="ar" href="../ar/">العربية</a> · <a lang="de" href="../de/">Deutsch</a> · <a lang="en" href="../en/">English</a> · <a lang="es" href="../es/">Espa&#241;ol</a> · <a lang="fr" href="../fr/">Fran&#231;ais</a> · <a lang="it" href="../it/">Italiano</a> · <a lang="ja" href="../ja/">日本語</a> · <a lang="ru" href="../ru/">Русский</a> · <strong lang="zh">中文</strong></nav>
+<header><h1 class="manual-title">LiveReceipt · 使用手册</h1><p class="notice">本译文由人工智能生成，未经母语人士审校。</p></header>
+<nav id="contents" class="toc"><h2>目录</h2><ol><li><a href="#getting-started">快速入门</a></li><li><a href="#capture">拍摄收据</a></li><li><a href="#capture-settings">拍摄设置</a></li><li><a href="#review">检查与更正</a></li><li><a href="#items">商品与类别</a></li><li><a href="#archive">收据档案</a></li><li><a href="#recognition">识别</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">通过电子邮件发送</a></li><li><a href="#privacy">数据与隐私</a></li><li><a href="#troubleshooting">故障排除</a></li><li><a href="#platforms">智能手机与桌面版的差异</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">快速入门</h1>
+<p>LiveReceipt 可以拍摄收据、裁剪图像、识别金额、日期和商户,并将收据保存在设备上的档案中。之后您可以更正内容、将其转为 PDF,并通过电子邮件发送,例如用于报销。</p>
+<p>拍摄和识别收据所需的一切都在应用内完成:只有选择云端 AI 识别器或发送电子邮件时才需要网络。</p>
+<h2>应用的三个板块</h2>
+<p>底部有三个标签页:</p>
+<table>
+<thead>
+<tr>
+<th>板块</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">扫描</bdi></td>
+<td>用相机取景拍摄收据,或导入图像</td>
+</tr>
+<tr>
+<td><bdi class="ui">收据</bdi></td>
+<td>搜索、检查、更正、发送和删除已保存的收据</td>
+</tr>
+<tr>
+<td><bdi class="ui">设置</bdi></td>
+<td>选择拍摄方式、识别方式、发送方式以及界面语言</td>
+</tr>
+</tbody>
+</table>
+<h2>权限</h2>
+<p>首次开始扫描时,应用会请求使用相机的权限。如果您拒绝,仍可导入手机中已保存的图像;若要使用相机,请在手机的系统设置中授予权限。</p>
+<h2 id="language">语言</h2>
+<p>应用提供 9 种语言。要更改语言,请打开 <bdi class="ui">设置</bdi>,进入 <bdi class="ui">本地化</bdi> 部分,选择语言并按 <bdi class="ui">✓ 保存设置</bdi>。本手册也会随所选语言切换;阿拉伯语的文字从右向左排列。</p>
+<h2>打开本手册</h2>
+<p>按任意屏幕顶部的 <strong>?</strong> 按钮:手册会打开到介绍该屏幕的位置。在那里,<bdi class="ui">目录</bdi> 可跳转到其他所有章节。要返回应用,请按 <bdi class="ui">关闭</bdi> 或“返回”键。</p>
+<p>本手册在没有网络时也可使用。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="capture">拍摄收据</h1>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjUyMCI+DQogIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIHJ4PSIzNiIgZmlsbD0iIzFlMWUyMiIvPg0KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNDUyIiByeD0iMjAiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMTgwIDIzMCkiPg0KICAgIDxyZWN0IHg9IjExOCIgeT0iMTEwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjE0MCIgeDI9IjIyNCIgeTI9IjE0MCIvPjxsaW5lIHgxPSIxMzYiIHkxPSIxNjUiIHgyPSIyMDAiIHkyPSIxNjUiLz4NCiAgICAgIDxsaW5lIHgxPSIxMzYiIHkxPSIxOTAiIHgyPSIyMjQiIHkyPSIxOTAiLz48bGluZSB4MT0iMTM2IiB5MT0iMjE1IiB4Mj0iMTkwIiB5Mj0iMjE1Ii8+DQogICAgICA8bGluZSB4MT0iMTM2IiB5MT0iMjQwIiB4Mj0iMjI0IiB5Mj0iMjQwIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjIyNCIgeTI9IjMwMCIvPg0KICAgIDwvZz4NCiAgICA8cmVjdCB4PSIxMTIiIHk9IjEwNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyNDIiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMTgpIiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8L2c+DQogIDxyZWN0IHg9IjUwIiB5PSI1MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuNjUiLz4NCiAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yNDkgNTMgTDIzOSA2OCBMMjQ2IDY4IEwyNDMgODAgTDI1NCA2NCBMMjQ3IDY0IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yODcgNjEgYTcgNyAwIDEgMSA5IDcgdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iNzciIHI9IjIiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iOTgiIGN5PSI0MzIiIHI9IjI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz4NCiAgPHBhdGggZD0iTTg2IDQyMiBoMjQgdjIwIGgtMjQgeiBNODYgNDM4IGw3IC03IGw2IDYgbDQgLTQgbDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSI0MzIiIHI9IjM2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDxwYXRoIGQ9Ik0xNzAgNDE2IEwxOTYgNDMyIEwxNzAgNDQ4IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDMyIiByPSIyOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC40IiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iMyIvPg0KICA8cGF0aCBkPSJNMjQ5IDQyNSBoNiBsMyAtNCBoOCBsMyA0IGg2IHYxOSBoLTI2IHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDM0IiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPg0KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMzg0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9Ijk4IiB5PSIzODkiPjE8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMzc4IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjE4MCIgeT0iMzgzIj4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjI2MiIgY3k9IjM4NCIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIyNjIiIHk9IjM4OSI+MzwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIxMDQiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iMjQ2IiB5PSIxMDkiPjQ8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjI5NCIgeT0iMTA5Ij41PC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTAwIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDUiPjY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="拍摄屏幕:1 导入,2 开始或停止,3 拍摄,4 手电筒,5 手动,6 计数器" /></p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>控件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>导入</td>
+<td>载入手机中已保存的一张或多张图像</td>
+</tr>
+<tr>
+<td>2</td>
+<td>▶ / ■</td>
+<td>用相机开始扫描;■ 停止扫描</td>
+</tr>
+<tr>
+<td>3</td>
+<td>相机</td>
+<td>取景框变绿时拍摄收据(<bdi class="ui">快速手动</bdi>模式)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>手电筒</td>
+<td>扫描时打开或关闭手机补光灯</td>
+</tr>
+<tr>
+<td>5</td>
+<td>?</td>
+<td>打开本手册</td>
+</tr>
+<tr>
+<td>6</td>
+<td>计数器</td>
+<td>本次扫描已拍摄的收据数量</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>按中间的 ▶。</li>
+<li>将整张收据纳入取景,背景应与纸张形成反差。</li>
+<li>应用对齐收据时,收据周围的框为橙色;稳定后变为<strong>绿色</strong>。</li>
+<li>根据<a href="#capture-modes">拍摄模式</a>,收据会自动拍摄、在检查后拍摄,或在您按下相机按钮时拍摄。</li>
+<li>继续拍摄下一张。完成后按 ■:如果至少拍摄了一张收据,会打开收据列表。</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="应用对齐收据时为橙色框,准备就绪时为绿色框" /></p>
+<p>顶部的消息会告诉您当前的状态,例如 <bdi class="ui">请对齐并保持收据稳定...</bdi> 或 <bdi class="ui">请将收据放在高对比度背景上对准</bdi>。</p>
+<h2 id="capture-modes">拍摄模式</h2>
+<p>模式决定取景框变绿时会发生什么。请在 <bdi class="ui">设置</bdi> › <bdi class="ui">采集与识别</bdi> › <bdi class="ui">采集模式</bdi> 中选择。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>取景框变绿时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">快速自动</bdi></td>
+<td>立即拍摄并保存收据;扫描继续</td>
+</tr>
+<tr>
+<td><bdi class="ui">快速手动</bdi></td>
+<td>应用等待您按下拍摄按钮,然后直接保存</td>
+</tr>
+<tr>
+<td><bdi class="ui">带核对</bdi></td>
+<td>打开<a href="#review">检查</a>屏幕:OK 保存收据,<bdi class="ui">取消</bdi> 丢弃收据并继续扫描</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">带核对</bdi> 是默认模式:需要立即核对识别数据时,这是最稳妥的方式。</p>
+<h2>导入图像</h2>
+<p>按导入 (1) 并选择一张或多张照片。每张图像都会像用相机拍摄的收据一样被裁剪和识别。如果只导入一张图像,会打开其详情,否则打开列表。</p>
+<h2>良好拍摄的技巧</h2>
+<ul>
+<li>将收据放在深色、平整均匀的表面上:纸张边缘更容易被识别。</li>
+<li>压平折痕,避免文字上出现反光和阴影;光线不足时使用手电筒。</li>
+<li>将整张收据纳入取景,不要裁掉抬头或合计。</li>
+<li>保持设备稳定,直到取景框变绿。</li>
+</ul>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="capture-settings">拍摄设置</h1>
+<p>在 <bdi class="ui">设置</bdi> › <bdi class="ui">采集与识别</bdi> 中选择扫描的工作方式。每次更改后请按 <bdi class="ui">✓ 保存设置</bdi>。</p>
+<h2>模式</h2>
+<p>取景框变绿时会发生什么:参见<a href="#capture-modes">拍摄模式</a>。</p>
+<h2>拍摄级别</h2>
+<p>应用在每次拍摄时所做的处理量。处理越少,拍摄越快。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="四个级别:1 仅图像,2 加上清理后的图像,3 加上基本数据,4 加上商品明细" /></p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>级别</th>
+<th>您得到的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">仅原始图像</bdi></td>
+<td>经过裁剪和矫正的收据,不识别数据。在列表中显示为 <bdi class="ui">仅图像</bdi></td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">原始 + 清理后图像</bdi></td>
+<td>另有白色背景的清理版本,更易阅读,适合用于 PDF</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">图像 + 基本数据</bdi></td>
+<td>另有从收据中识别出的金额、日期和商户(默认)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">图像 + 完整数据</bdi></td>
+<td>另有带价格和类别的<a href="#items">所购商品</a></td>
+</tr>
+</tbody>
+</table>
+<p>以较低级别拍摄的收据,之后可通过<a href="#rescan">重新扫描</a>进行识别。</p>
+<h2>图像分辨率</h2>
+<table>
+<thead>
+<tr>
+<th>分辨率</th>
+<th>何时选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">高 (2560 px)</bdi></td>
+<td>小字或较长的收据(默认)</td>
+</tr>
+<tr>
+<td><bdi class="ui">中 (1920 px)</bdi></td>
+<td>速度与清晰度的良好平衡</td>
+</tr>
+<tr>
+<td><bdi class="ui">低 (1280 px)</bdi></td>
+<td>最快、占用最小;小字的识别效果可能较差</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="review">检查与更正</h1>
+<p>在 <bdi class="ui">带核对</bdi> 模式下,每次拍摄后都会打开 <bdi class="ui">确认收据</bdi> 屏幕。顶部会显示缩略图、序号、拍摄时间和所用的识别器,以及识别结果:</p>
+<ul>
+<li><bdi class="ui">已验证</bdi>:主要数据已被可靠识别;</li>
+<li><bdi class="ui">待核对</bdi>:至少有一个值(通常是金额或日期)需要核对。</li>
+</ul>
+<h2>字段</h2>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">最终金额</bdi></td>
+<td>实际支付的总额。小数可以用逗号或点书写</td>
+</tr>
+<tr>
+<td><bdi class="ui">收据日期</bdi></td>
+<td>收据上印的日期</td>
+</tr>
+<tr>
+<td><bdi class="ui">商家</bdi></td>
+<td>商店或公司的名称</td>
+</tr>
+<tr>
+<td><bdi class="ui">类别</bdi></td>
+<td>仅在详情中:整张收据的自由标签,例如报销类别</td>
+</tr>
+<tr>
+<td><bdi class="ui">备注</bdi></td>
+<td>自由备注,例如支出的原因</td>
+</tr>
+</tbody>
+</table>
+<p>按需更正,然后按 <strong>OK</strong> 保存,或按 <bdi class="ui">取消</bdi> 丢弃收据并继续扫描。</p>
+<p>同样的字段随时都可以在收据<a href="#receipt-detail">详情</a>中修改。</p>
+<h2>当识别不够时</h2>
+<p>如果收据为 <bdi class="ui">待核对</bdi>,且您已设置云端 AI 识别器,请打开详情并按 <bdi class="ui">使用 AI 重试</bdi>:图像会发送给所选的提供商,字段随之更新。需要网络连接。参见<a href="#recognition">识别</a>。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="items">商品与类别</h1>
+<p>在 <bdi class="ui">图像 + 完整数据</bdi> 级别,应用还会识别收据的各行:每件商品都有描述、价格和类别。您可以在检查和详情的 <bdi class="ui">购买的商品</bdi> 部分找到它们。</p>
+<ul>
+<li>点按某一行,可更正其描述、价格或类别。</li>
+<li><bdi class="ui">添加商品</bdi> 可添加识别时漏掉的行。</li>
+<li>列表下方显示商品合计。如果与 <bdi class="ui">最终金额</bdi> 不一致,会出现警告:通常是漏了一行,或某个价格识别错误。</li>
+</ul>
+<h2>类别</h2>
+<p>类别列表是固定的,并已翻译为应用语言:</p>
+<p><bdi class="ui">食品</bdi> · <bdi class="ui">饮料</bdi> · <bdi class="ui">家居清洁</bdi> · <bdi class="ui">个人护理</bdi> · <bdi class="ui">健康</bdi> · <bdi class="ui">服装</bdi> · <bdi class="ui">家装家具</bdi> · <bdi class="ui">电子产品</bdi> · <bdi class="ui">交通与燃油</bdi> · <bdi class="ui">餐饮</bdi> · <bdi class="ui">其他</bdi></p>
+<p>识别无法归类的商品会保持为 <bdi class="ui">无类别</bdi>。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="archive">收据档案</h1>
+<p><bdi class="ui">收据</bdi> 板块列出所有已保存的收据,最新的在前。</p>
+<h2>搜索与筛选</h2>
+<ul>
+<li><p>搜索框可按序号、商户或备注文本查找。</p>
+</li>
+<li><p>状态筛选可显示 <bdi class="ui">全部</bdi>、<bdi class="ui">待核对</bdi>、<bdi class="ui">已验证</bdi>、<bdi class="ui">邮件已发送</bdi> 或 <bdi class="ui">邮件未发送</bdi>。</p>
+</li>
+<li><p><bdi class="ui">📅 日期筛选</bdi> 会打开 <bdi class="ui">收据日期</bdi> 和 <bdi class="ui">采集日期</bdi> 的筛选:勾选要使用的每个日期旁的复选框。<bdi class="ui">清除日期筛选</bdi> 会全部清除。</p>
+</li>
+</ul>
+<h2>同时处理多张收据</h2>
+<p>用每张收据旁的复选框选择收据,或用列表顶部的复选框全选,然后使用 <bdi class="ui">✉ 邮件</bdi>、<bdi class="ui">↻ 重新扫描</bdi> 或 <bdi class="ui">🗑 删除</bdi>。</p>
+<h2 id="receipt-detail">收据详情</h2>
+<p>点按收据即可打开其详情。</p>
+<ul>
+<li><strong>图像</strong>:图像上方的按钮可在 <bdi class="ui">✨ 已清理</bdi> 与 <bdi class="ui">📷 原图</bdi> 之间切换。<bdi class="ui">🔍 缩放</bdi> 以全屏方式打开:<bdi class="ui">双指捏合缩放 · 双击快速放大</bdi>。</li>
+<li><strong>数据</strong>:像在<a href="#review">检查</a>中一样更正字段,然后按 <bdi class="ui">保存</bdi>。</li>
+<li><strong>商品</strong>:参见<a href="#items">商品与类别</a>。</li>
+<li><strong>操作</strong>:<bdi class="ui">使用 AI 重试</bdi>、<bdi class="ui">分享 PDF</bdi>(<a href="#pdf">PDF</a>)、<bdi class="ui">发送邮件</bdi>(<a href="#send-email">电子邮件</a>)和 <bdi class="ui">删除</bdi>。</li>
+</ul>
+<h2 id="rescan">重新扫描</h2>
+<p>用您选择的识别器重新识别所选收据,例如在以 <bdi class="ui">仅原始图像</bdi> 级别拍摄之后,或想尝试某个 AI 提供商时。选择收据,按 <bdi class="ui">↻ 重新扫描</bdi>,选择 <bdi class="ui">识别服务商</bdi>,然后用 <bdi class="ui">重新扫描</bdi> 确认。进度会逐张收据显示,您可以用 <bdi class="ui">取消</bdi> 停止:已处理的收据保持更新。</p>
+<h2 id="delete">删除</h2>
+<p><bdi class="ui">🗑 删除</bdi> 会在确认后删除所选收据及其图像。在详情中,<bdi class="ui">删除</bdi> 只删除当前打开的收据。</p>
+<p>删除收据时,其图像、PDF 以及会话存档中的副本会一并删除;删除已结束会话中的最后一张收据时,整个会话文件夹会被删除。以下内容会保留:包含多张收据的 PDF、已导出的 .zip 文件、仍含其他收据的会话的诊断数据,以及您已发送或分享的内容。</p>
+<p>应用启动时还会删除没有对应收据的残留文件,例如用旧版本删除收据后或取消拍摄后留下的文件。只处理至少一小时内未被修改的内容;包含多张收据的 PDF 和已导出的 .zip 文件会保留。</p>
+<p>删除是永久性的:没有回收站。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="recognition">识别</h1>
+<p>识别会读取金额、日期、商户,并在需要时读取商品明细。请在 <bdi class="ui">设置</bdi> › <bdi class="ui">AI 识别器</bdi> 中设置:在顶部选择提供商,并在下方设置其参数。按 <bdi class="ui">✓ 保存设置</bdi> 确认。</p>
+<h2>设备端或云端</h2>
+<table>
+<thead>
+<tr>
+<th>提供商</th>
+<th>运行位置</th>
+<th>网络</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">离线 · 收据 ML 模型（推荐）</bdi></td>
+<td>在设备上,使用针对收据训练的模型</td>
+<td>否</td>
+</tr>
+<tr>
+<td><bdi class="ui">离线 · 系统 OCR + 解析器</bdi></td>
+<td>在设备上,使用操作系统的文字识别</td>
+<td>否</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>在提供商的云端</td>
+<td>是</td>
+</tr>
+<tr>
+<td><bdi class="ui">自定义端点（兼容 OpenAI）</bdi></td>
+<td>在您自己的兼容服务器上,仅限 HTTPS</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>云端提供商会接收收据的图像,通常对折叠或褪色的收据识别得更好。它们需要 API 密钥:<bdi class="ui">从服务商网站获取 API 密钥</bdi> 会在浏览器中打开可获取密钥的提供商页面。模型字段可以留空,以使用推荐的模型。</p>
+<p><bdi class="ui">🔌 测试识别器</bdi> 可检查密钥和模型是否可用。</p>
+<h2 id="ai-mode">何时使用 AI</h2>
+<p><bdi class="ui">离线 ↔ 云端 AI 级联模式</bdi> 决定设备端与云端如何配合:</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">本地识别，按需使用 AI</bdi></td>
+<td><bdi class="ui">在设备上识别（ONNX ML / OCR）；对于不确定的收据可点击«使用 AI 重试»。</bdi>(默认)</td>
+</tr>
+<tr>
+<td><bdi class="ui">仅本地设备</bdi></td>
+<td><bdi class="ui">任何收据图片都不会离开您的手机或电脑。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">不确定时自动 AI（级联）</bdi></td>
+<td><bdi class="ui">先在本地分析；仅价格或日期不确定的收据会立即级联至云端 AI。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">始终使用 AI，离线时回退本地（主选）</bdi></td>
+<td><bdi class="ui">每张裁剪后的收据直接发送至配置的云端 AI；仅在断网时使用本地识别。</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>选择 <bdi class="ui">仅本地设备</bdi> 时,任何图像都不会离开设备,即使您按下 <bdi class="ui">使用 AI 重试</bdi> 也是如此。</p>
+<h2 id="offline-parameters">设备端识别参数</h2>
+<p>使用设备端提供商时会显示这些参数。<bdi class="ui">恢复默认值</bdi> 会将它们全部恢复为初始值。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不确定阈值</td>
+<td>置信度低于此值时,收据为 <bdi class="ui">待核对</bdi>;若启用了对不确定收据自动使用 AI,则会交给云端</td>
+</tr>
+<tr>
+<td><bdi class="ui">自动裁剪小票</bdi></td>
+<td>将收据从背景中裁剪出来;关闭后保留整张图像</td>
+</tr>
+<tr>
+<td>裁剪最低置信度</td>
+<td>裁剪需达到多大把握才会被采用</td>
+</tr>
+<tr>
+<td><bdi class="ui">对清理后的图像进行 OCR</bdi></td>
+<td>在清理后的图像而非原图上识别文字</td>
+</tr>
+<tr>
+<td><bdi class="ui">记住已核实的商户</bdi></td>
+<td>更容易识别您已核实过的商户</td>
+</tr>
+<tr>
+<td><bdi class="ui">数据缺失时使用 ML 模型补充</bdi></td>
+<td>使用 ML 模型查找文字识别未找到的数据</td>
+</tr>
+<tr>
+<td>ML 字段最低置信度</td>
+<td>ML 模型找到的值需达到多大把握才会被采用</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>在收据详情中,<bdi class="ui">分享 PDF</bdi> 会创建 PDF 并打开手机的分享面板:您可以保存、打印,或用其他应用发送。</p>
+<p>附加到电子邮件的 PDF 遵循 <bdi class="ui">设置</bdi> › <bdi class="ui">PDF 排版</bdi> 中的设置:</p>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>选项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">邮件发送的 PDF 格式</bdi></td>
+<td><bdi class="ui">每张收据一个 PDF</bdi>,或 <bdi class="ui">每张收据一页（单个 PDF）</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">在 PDF 中包含识别属性</bdi></td>
+<td><bdi class="ui">禁用时，PDF 页面仅包含收据图像。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">邮件 PDF 中的收据图像</bdi></td>
+<td><bdi class="ui">仅清理后图像（白色背景）</bdi>(默认)、<bdi class="ui">仅原始图像</bdi>、<bdi class="ui">两张图像（清理后 + 原图）</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>清理后的图像仅适用于以 <bdi class="ui">原始 + 清理后图像</bdi> 或更高级别拍摄的收据;否则 PDF 中使用原图。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="email">通过电子邮件发送</h1>
+<p>LiveReceipt 会将收据作为 PDF 附件,直接从您的邮箱发送。发送前请选择连接方式;然后,如有需要,可自定义主题和正文。</p>
+<h2 id="email-connection">连接</h2>
+<p>在 <bdi class="ui">设置</bdi> › <bdi class="ui">发送</bdi> 中,于顶部选择 <bdi class="ui">邮件发送方式</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>工作原理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>使用 Microsoft 帐户登录:不保存密码</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>使用 Google 帐户登录:不保存密码</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi>、iCloud、Yahoo、Outlook 以及列表中的其他提供商</td>
+<td>服务器已预先填好:输入用户名和由提供商生成的应用专用密码</td>
+</tr>
+<tr>
+<td><bdi class="ui">自定义 SMTP</bdi></td>
+<td>由您自行输入服务器、端口和安全方式,例如用于公司邮箱或挂号电子邮件</td>
+</tr>
+<tr>
+<td><bdi class="ui">系统分享</bdi></td>
+<td>不直接发送:PDF 交给操作系统,由您用喜欢的应用发送</td>
+</tr>
+</tbody>
+</table>
+<p>使用 Microsoft 登录时,应用会复制一个代码,并在应用内的窗口中打开登录页面:粘贴代码,登录后返回应用。</p>
+<p>密码会加密存储在设备上。<bdi class="ui">🔌 测试发送邮件</bdi> 会检查连接并发送一封测试邮件。</p>
+<p>在同一部分可以设置默认收件人。如果留空,每次发送时都会询问地址。</p>
+<h2 id="email-templates">主题和正文</h2>
+<p>在 <bdi class="ui">设置</bdi> › <bdi class="ui">邮件内容排版</bdi> 中有两个模板:一个用于发送单张收据,一个用于批量发送。按 <bdi class="ui">✏ 编辑</bdi> 进行修改。花括号中的标签会在发送邮件时被替换:</p>
+<table>
+<thead>
+<tr>
+<th>标签</th>
+<th>替换为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">收据日期</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">识别到的金额</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">商家名称</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">小票流水号</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">收据数量</bdi>,用于批量发送</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">总金额</bdi>,用于批量发送</td>
+</tr>
+</tbody>
+</table>
+<p>在编辑器中点按某个标签,即可将其插入光标所在位置。</p>
+<h2 id="send-email">发送</h2>
+<ul>
+<li><strong>单张收据</strong>:在详情中按 <bdi class="ui">发送邮件</bdi>。</li>
+<li><strong>多张收据</strong>:在列表中选择它们并按 <bdi class="ui">✉ 邮件</bdi>。</li>
+</ul>
+<p>批量发送时请选择 <bdi class="ui">批量发送方式</bdi>:<bdi class="ui">合并为 1 封汇总邮件（附带全部 PDF）</bdi>,或 <bdi class="ui">每张小票单独发送 1 封邮件</bdi>。PDF 遵循 <a href="#pdf">PDF</a> 章节中的设置。</p>
+<p>发送后,收据显示为 <bdi class="ui">邮件已发送</bdi>。如果发送失败,收据显示为 <bdi class="ui">邮件失败</bdi>,您可以重试;当部分收据为 <bdi class="ui">等待重试</bdi> 时,列表中会出现 🔄 按钮,用于再次发送它们。</p>
+<p>发送需要网络连接。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="privacy">数据与隐私</h1>
+<h2>保留在设备上的内容</h2>
+<p>收据、图像、识别的数据、设置和密码都保留在设备上。密码和密钥加密存储。LiveReceipt 没有自己的在线服务,应用中没有广告,开发者也不会收到关于您使用情况的自有统计。但内置的部分组件会发送技术数据:在设备上读取文字的 Google ML Kit 会向 Google 发送有关设备、应用、性能和诊断的信息;Microsoft ONNX Runtime 可能向 Microsoft 发送使用方面的技术数据。</p>
+<h2>离开设备的内容</h2>
+<table>
+<thead>
+<tr>
+<th>何时</th>
+<th>发送什么</th>
+<th>发送给谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使用云端提供商识别、<bdi class="ui">使用 AI 重试</bdi> 或使用 AI 重新扫描</td>
+<td>收据的图像</td>
+<td>您所选的 AI 提供商</td>
+</tr>
+<tr>
+<td>通过电子邮件发送</td>
+<td>PDF 和邮件正文</td>
+<td>您的邮件服务和收件人</td>
+</tr>
+<tr>
+<td>Microsoft 或 Google 登录</td>
+<td>您的登录信息,在提供商的页面上输入</td>
+<td>Microsoft 或 Google</td>
+</tr>
+</tbody>
+</table>
+<p>选择 <bdi class="ui">仅本地设备</bdi> 和 <bdi class="ui">系统分享</bdi> 时,应用本身不会通过网络发送收据或识别的数据;上述组件的技术数据仍可能被发送。</p>
+<h2 id="diagnostics">会话档案与诊断</h2>
+<p>每次扫描就是一个会话。在 <bdi class="ui">设置</bdi> › <bdi class="ui">存档与调试</bdi> 中可选择每个会话保留多少内容:</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>保存的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">仅收据与日志（默认，轻量）</bdi></td>
+<td><bdi class="ui">保留校正后的裁剪图、含修正的 session.json 快照和 diagnostics.jsonl 事件日志（每次会话约 1–3 MB）。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">包含识别中间阶段</bdi></td>
+<td><bdi class="ui">还会保存原始完整帧及每次拍摄的 6 张可视化图（反射率、文本种子、ONNX/RANSAC 候选、纠偏、OCR 字段），即使取消也会保存（约 5–15 MB）。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">调试实时帧（用于电脑端 SessionReplay）</bdi></td>
+<td><bdi class="ui">还会将所有实时相机帧记录到 frames/frames.jsonl，以便在电脑端使用 SessionReplay 回放整个会话（约 15–40 MB）。</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>较高级别仅用于分析识别问题,且会占用大量空间。</p>
+<p><bdi class="ui">📦 导出完整归档 (.zip)</bdi> 会创建包含所有会话的 .zip 档案,以便在需要协助分析问题时分享。其中包含收据图像:请仅分享给需要查看它们的人。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">故障排除</h1>
+<p><strong>取景框不变绿。</strong>
+收据与背景区分不明显,或者在移动。请将其放在深色、均匀的表面上,完整取景并保持设备稳定。光线不足时打开手电筒。</p>
+<p><strong>取景框裁掉了收据的一部分。</strong>
+将设备稍微拉远,使每条边周围都有背景。对于特别长的收据,请以 <bdi class="ui">高 (2560 px)</bdi> 拍摄。</p>
+<p><strong>金额或日期不正确。</strong>
+在检查或详情中更正。如果经常发生,请尝试 <bdi class="ui">使用 AI 重试</bdi>、选择云端提供商,或提高<a href="#capture-settings">分辨率</a>。</p>
+<p><strong>拍摄很慢。</strong>
+选择较低的<a href="#capture-settings">拍摄级别</a>或较低的分辨率。处理较少的收据可以稍后再识别。</p>
+<p><strong><bdi class="ui">使用 AI 重试</bdi> 按钮没有反应或报错。</strong>
+它需要网络连接以及带有有效密钥的云端提供商:请用 <bdi class="ui">🔌 测试识别器</bdi> 检查。选择 <bdi class="ui">仅本地设备</bdi> 时从不使用 AI。</p>
+<p><strong>电子邮件未发送。</strong>
+用 <bdi class="ui">🔌 测试发送邮件</bdi> 测试连接。对于 Gmail、iCloud、Yahoo 和许多其他提供商,需要使用应用专用密码,而不是平时的邮箱密码。同时也请检查网络。</p>
+<p><strong>商品合计与总额不一致。</strong>
+可能漏了一行,或折扣、价格识别错误:请在详情中更正<a href="#items">商品</a>。</p>
+<p><strong>相机无法启动。</strong>
+请在手机的系统设置中授予相机权限,然后重新打开应用。在此期间可以导入照片。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+<section class="chapter"><h1 id="platforms">智能手机与桌面版的差异</h1>
+<p>LiveReceipt 既有智能手机应用 (Android),也有适用于 Windows、macOS 和 Linux 的桌面应用。功能相同,差异如下:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>智能手机</th>
+<th>桌面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>导航</td>
+<td>底部三个标签页</td>
+<td>左侧边栏</td>
+</tr>
+<tr>
+<td>拍摄</td>
+<td>手机相机,带手电筒</td>
+<td>网络摄像头(如有)</td>
+</tr>
+<tr>
+<td>导入</td>
+<td>手机照片</td>
+<td>磁盘中的文件</td>
+</tr>
+<tr>
+<td>多选</td>
+<td>列表中的复选框:电子邮件、重新扫描、删除</td>
+<td><bdi class="ui">✉ 发送会话 / 列表</bdi> 发送列表中显示的收据</td>
+</tr>
+<tr>
+<td>使用自选识别器重新扫描</td>
+<td>是</td>
+<td>否:<bdi class="ui">🤖 使用 AI 重试</bdi></td>
+</tr>
+<tr>
+<td>图像缩放</td>
+<td>是,用手指</td>
+<td>否</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>手机分享面板</td>
+<td>在 PDF 阅读器中打开</td>
+</tr>
+<tr>
+<td>Microsoft 登录</td>
+<td>应用内窗口</td>
+<td>系统浏览器</td>
+</tr>
+<tr>
+<td>手册</td>
+<td>每个屏幕上的 <strong>?</strong> 按钮</td>
+<td>侧边栏中的 <bdi class="ui">使用手册</bdi> 和 <strong>F1</strong> 键</td>
+</tr>
+<tr>
+<td>会话导出</td>
+<td>整个档案打包为一个 .zip</td>
+<td>每次一个会话,另可打开文件夹</td>
+</tr>
+</tbody>
+</table>
+<p>收据不会在设备之间同步:每台设备都有各自的档案。</p>
+<p class="back"><a href="#contents">↑ 目录</a></p></section>
+</main>
+</body>
+</html>

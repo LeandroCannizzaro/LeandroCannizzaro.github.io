@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt · Informativa sulla privacy</title>
+<meta name="description" content="Acquisisci, ordina e invia gli scontrini dal telefono. Versione di test gratuita.">
+<meta property="og:title" content="LiveReceipt · Informativa sulla privacy">
+<meta property="og:description" content="Acquisisci, ordina e invia gli scontrini dal telefono. Versione di test gratuita.">
+<meta property="og:image" content="https://leandrocannizzaro.github.io/livereceipt/assets/share.jpg">
+<meta property="og:url" content="https://leandrocannizzaro.github.io/livereceipt/privacy/">
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+<link rel="stylesheet" href="/livereceipt/assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/livereceipt/"><img src="/livereceipt/assets/icon.webp" alt="">LiveReceipt</a>
+<nav><a href="/livereceipt/download/">Download</a><a href="/livereceipt/manuale/it/">Manuale</a><a href="/livereceipt/novita/">Novità</a><a href="/livereceipt/privacy/en.html" lang="en">English</a></nav>
+</div></header>
+<main>
+<section class="wrap narrow">
+<h1>Informativa sulla privacy di LiveReceipt</h1>
+<p>Ultimo aggiornamento: 1 dicembre 2026</p>
+<p>Questa informativa riguarda l'app Android LiveReceipt (<code>com.livereceipt.app</code>), distribuita in versione di test, gratuita.
+Titolare del trattamento: Leandro Cannizzaro. Contatto: leandro.cannizzaro@gmail.com.</p>
+<h2>Dati che restano sul dispositivo</h2>
+<p>L'app fotografa scontrini e ne ricava importo, data, esercente, partita IVA e, se richiesto, articoli e categorie.
+Immagini, dati letti, PDF, impostazioni e archivio delle sessioni sono salvati sul dispositivo. Password, chiavi API
+e token di accesso sono salvati cifrati. LiveReceipt non ha un proprio server e non ha account utente.</p>
+<p>Uno scontrino può contenere dati delicati, per esempio il codice fiscale o acquisti in farmacia.</p>
+<p>Se il backup di Android è attivo, il sistema può copiare i dati dell'app nel tuo account Google.</p>
+<h2>Permessi</h2>
+<ul>
+<li><strong>Fotocamera:</strong> per inquadrare e fotografare gli scontrini.</li>
+<li><strong>Rete:</strong> per il riconoscimento nel cloud, l'invio di e-mail, gli accessi e i dati tecnici descritti sotto.</li>
+</ul>
+<h2>Dati che possono uscire dal dispositivo</h2>
+<h3>Riconoscimento AI nel cloud</h3>
+<p>Il riconoscimento di base avviene sul dispositivo. L'immagine dello scontrino viene inviata a un provider AI quando
+chiedi di rileggerla con l'AI, quando provi la configurazione (con un'immagine di esempio) oppure in automatico se hai
+scelto una modalità che usa l'AI sugli scontrini incerti o sempre.</p>
+<p>I provider selezionabili sono DeepSeek, Google Gemini, Anthropic, OpenAI, xAI, Mistral, OpenRouter o un server
+indicato da te.</p>
+<p>L'app non contiene chiavi API: il riconoscimento nel cloud funziona solo con una chiave che inserisci tu (o con un tuo
+server). Se il provider selezionato non ha una chiave ma hai salvato una chiave Google Gemini, l'immagine va a Google
+Gemini. Alcuni provider, per esempio DeepSeek, possono trattare i dati fuori dallo Spazio economico europeo.</p>
+<p>Il provider tratta i dati secondo la propria informativa.</p>
+<h3>Invio per e-mail e condivisione</h3>
+<p>Quando invii o condividi uno scontrino, PDF, testo e indirizzi passano al servizio che scegli (il tuo server di posta,
+Microsoft, Google o un'altra app) e al destinatario.</p>
+<h3>Accesso Microsoft o Google</h3>
+<p>I dati di accesso si inseriscono nelle pagine di Microsoft o Google. L'app conserva sul dispositivo i token necessari.</p>
+<h3>Dati tecnici raccolti dai componenti inclusi</h3>
+<ul>
+<li><strong>Google ML Kit</strong> (lettura del testo): il testo viene riconosciuto sul dispositivo, ma il componente invia a Google
+informazioni sul dispositivo e sull'app, prestazioni e diagnostica
+(<a href="https://developers.google.com/ml-kit/android-data-disclosure">dettagli</a>).</li>
+<li><strong>Microsoft ONNX Runtime</strong> (modelli di riconoscimento): può inviare a Microsoft dati tecnici di utilizzo
+(telemetria).</li>
+</ul>
+<p>L'app non contiene pubblicità. Lo sviluppatore non vende i dati e non riceve statistiche proprie sul tuo utilizzo;
+Google Play può mostrargli dati aggregati su installazioni e arresti anomali.</p>
+<h2>Finalità</h2>
+<p>I dati servono solo al funzionamento delle funzioni descritte, che scegli tu di usare.</p>
+<h2>Conservazione e cancellazione</h2>
+<p>I dati sul dispositivo restano finché non li cancelli. Eliminando uno scontrino nell'app si cancellano le sue immagini,
+il suo PDF e le sue copie nell'archivio delle sessioni; con l'ultimo scontrino di una sessione già chiusa si cancella
+l'intera cartella della sessione. All'avvio l'app rimuove anche i file rimasti senza scontrino (per esempio dopo
+eliminazioni fatte con versioni precedenti o acquisizioni annullate), se non sono stati modificati da almeno un'ora.</p>
+<p><strong>Possono invece restare:</strong> i PDF che riuniscono più scontrini, i file .zip già esportati, i dati diagnostici di una
+sessione che ha ancora altri scontrini o che non ne ha mai salvato uno, e ciò che hai inviato o condiviso. Le versioni
+di test precedenti non cancellavano i file: aggiorna l'app.</p>
+<p>Per cancellare tutto ciò che l'app conserva sul dispositivo usa Impostazioni di Android › App › LiveReceipt ›
+Spazio di archiviazione › Cancella dati, oppure disinstalla l'app. Eventuali copie di backup si gestiscono dal tuo
+account Google; per le copie inviate a terzi rivolgiti a loro.</p>
+<h2>Sicurezza</h2>
+<p>Le connessioni ai provider AI, Microsoft e Google sono cifrate. La cifratura verso un server di posta dipende dalle
+impostazioni che scegli.</p>
+<h2>Minori</h2>
+<p>L'app è destinata a maggiorenni.</p>
+<h2>Questo sito</h2>
+<p>Il sito non usa cookie né statistiche. È ospitato su GitHub Pages: GitHub registra l'indirizzo IP di chi lo visita, per
+sicurezza.</p>
+<h2>I tuoi diritti</h2>
+<p>Puoi scrivere a leandro.cannizzaro@gmail.com per accesso, rettifica, cancellazione, limitazione od opposizione. Lo sviluppatore
+non possiede copie dei tuoi scontrini, salvo quelle che gli invii tu. Puoi rivolgerti al Garante per la protezione
+dei dati personali.</p>
+<h2>Modifiche</h2>
+<p>Le modifiche a questa informativa sono pubblicate in questa pagina, con la nuova data.</p>
+</section>
+
+</main>
+<footer><div class="wrap">
+<nav><a href="/livereceipt/">Presentazione</a><a href="/livereceipt/privacy/">Privacy</a><a href="/livereceipt/licenze/">Licenze</a><a href="mailto:leandro.cannizzaro@gmail.com">Contatto</a></nav>
+<p>© Leandro Cannizzaro</p>
+</div></footer>
+</body>
+</html>

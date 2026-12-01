@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="light mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; الدليل</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/en/">← LiveReceipt</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><strong lang="ar">العربية</strong> · <a lang="de" href="../de/">Deutsch</a> · <a lang="en" href="../en/">English</a> · <a lang="es" href="../es/">Espa&#241;ol</a> · <a lang="fr" href="../fr/">Fran&#231;ais</a> · <a lang="it" href="../it/">Italiano</a> · <a lang="ja" href="../ja/">日本語</a> · <a lang="ru" href="../ru/">Русский</a> · <a lang="zh" href="../zh/">中文</a></nav>
+<header><h1 class="manual-title">LiveReceipt · الدليل</h1><p class="notice">أُنجزت هذه الترجمة بالذكاء الاصطناعي ولم يراجعها متحدث أصلي باللغة.</p></header>
+<nav id="contents" class="toc"><h2>المحتويات</h2><ol><li><a href="#getting-started">البدء</a></li><li><a href="#capture">التقاط إيصال</a></li><li><a href="#capture-settings">إعدادات الالتقاط</a></li><li><a href="#review">التحقق والتصحيح</a></li><li><a href="#items">البنود والفئات</a></li><li><a href="#archive">أرشيف الإيصالات</a></li><li><a href="#recognition">التعرّف</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">الإرسال بالبريد الإلكتروني</a></li><li><a href="#privacy">البيانات والخصوصية</a></li><li><a href="#troubleshooting">استكشاف الأخطاء وإصلاحها</a></li><li><a href="#platforms">اختلافات الهاتف الذكي وسطح المكتب</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">البدء</h1>
+<p>LiveReceipt يلتقط صور الإيصالات، ويقتصها، ويقرأ المبلغ والتاريخ والتاجر، ويحفظها في أرشيف على الجهاز. ومن هناك يمكنك تصحيحها وتحويلها إلى PDF وإرسالها بالبريد الإلكتروني، على سبيل المثال لمطالبة مصروفات.</p>
+<p>كل ما يلزم لالتقاط الإيصالات وقراءتها موجود داخل التطبيق: الشبكة مطلوبة فقط إذا اخترت معرّف ذكاء اصطناعي سحابي أو أرسلت رسائل بريد إلكتروني.</p>
+<h2>الأقسام الثلاثة للتطبيق</h2>
+<p>في الأسفل توجد ثلاث علامات تبويب:</p>
+<table>
+<thead>
+<tr>
+<th>القسم</th>
+<th>الغرض منه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">التقاط</bdi></td>
+<td>تأطير الإيصالات بالكاميرا أو استيراد الصور</td>
+</tr>
+<tr>
+<td><bdi class="ui">الإيصالات</bdi></td>
+<td>البحث والتحقق والتصحيح والإرسال وحذف الإيصالات المحفوظة</td>
+</tr>
+<tr>
+<td><bdi class="ui">الإعدادات</bdi></td>
+<td>اختيار كيفية الالتقاط والتعرّف والإرسال واللغة المستخدمة</td>
+</tr>
+</tbody>
+</table>
+<h2>الأذونات</h2>
+<p>في المرة الأولى التي تبدأ فيها المسح، يطلب التطبيق إذن استخدام الكاميرا. إذا رفضت، يمكنك مع ذلك استيراد صور محفوظة بالفعل على الهاتف؛ لاستخدام الكاميرا، امنح الإذن من إعدادات النظام في الهاتف.</p>
+<h2 id="language">اللغة</h2>
+<p>التطبيق متاح بـ 9 لغات. لتغييرها، افتح <bdi class="ui">الإعدادات</bdi>، قسم <bdi class="ui">التوطين</bdi>، واختر اللغة ثم اضغط <bdi class="ui">✓ حفظ الإعدادات</bdi>. يتبع هذا الدليل أيضًا اللغة المختارة؛ وبالعربية يسير النص من اليمين إلى اليسار.</p>
+<h2>فتح هذا الدليل</h2>
+<p>اضغط زر <strong>؟</strong> في أعلى أي شاشة: يفتح الدليل عند وصف تلك الشاشة. ومن هناك يقودك <bdi class="ui">المحتويات</bdi> إلى كل الفصول الأخرى. للعودة إلى التطبيق اضغط <bdi class="ui">إغلاق</bdi> أو مفتاح الرجوع.</p>
+<p>يعمل الدليل أيضًا دون شبكة.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="capture">التقاط إيصال</h1>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjUyMCI+DQogIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIHJ4PSIzNiIgZmlsbD0iIzFlMWUyMiIvPg0KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNDUyIiByeD0iMjAiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMTgwIDIzMCkiPg0KICAgIDxyZWN0IHg9IjExOCIgeT0iMTEwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjE0MCIgeDI9IjIyNCIgeTI9IjE0MCIvPjxsaW5lIHgxPSIxMzYiIHkxPSIxNjUiIHgyPSIyMDAiIHkyPSIxNjUiLz4NCiAgICAgIDxsaW5lIHgxPSIxMzYiIHkxPSIxOTAiIHgyPSIyMjQiIHkyPSIxOTAiLz48bGluZSB4MT0iMTM2IiB5MT0iMjE1IiB4Mj0iMTkwIiB5Mj0iMjE1Ii8+DQogICAgICA8bGluZSB4MT0iMTM2IiB5MT0iMjQwIiB4Mj0iMjI0IiB5Mj0iMjQwIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjIyNCIgeTI9IjMwMCIvPg0KICAgIDwvZz4NCiAgICA8cmVjdCB4PSIxMTIiIHk9IjEwNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyNDIiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMTgpIiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8L2c+DQogIDxyZWN0IHg9IjUwIiB5PSI1MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuNjUiLz4NCiAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yNDkgNTMgTDIzOSA2OCBMMjQ2IDY4IEwyNDMgODAgTDI1NCA2NCBMMjQ3IDY0IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yODcgNjEgYTcgNyAwIDEgMSA5IDcgdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iNzciIHI9IjIiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iOTgiIGN5PSI0MzIiIHI9IjI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz4NCiAgPHBhdGggZD0iTTg2IDQyMiBoMjQgdjIwIGgtMjQgeiBNODYgNDM4IGw3IC03IGw2IDYgbDQgLTQgbDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSI0MzIiIHI9IjM2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDxwYXRoIGQ9Ik0xNzAgNDE2IEwxOTYgNDMyIEwxNzAgNDQ4IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDMyIiByPSIyOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC40IiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iMyIvPg0KICA8cGF0aCBkPSJNMjQ5IDQyNSBoNiBsMyAtNCBoOCBsMyA0IGg2IHYxOSBoLTI2IHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDM0IiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPg0KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMzg0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9Ijk4IiB5PSIzODkiPjE8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMzc4IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjE4MCIgeT0iMzgzIj4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjI2MiIgY3k9IjM4NCIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIyNjIiIHk9IjM4OSI+MzwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIxMDQiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iMjQ2IiB5PSIxMDkiPjQ8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjI5NCIgeT0iMTA5Ij41PC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTAwIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDUiPjY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="شاشة الالتقاط: 1 استيراد، 2 بدء أو إيقاف، 3 التقاط، 4 المصباح، 5 الدليل، 6 العداد" /></p>
+<table>
+<thead>
+<tr>
+<th>الرقم</th>
+<th>عنصر التحكم</th>
+<th>وظيفته</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>استيراد</td>
+<td>يحمّل صورة واحدة أو أكثر محفوظة بالفعل على الهاتف</td>
+</tr>
+<tr>
+<td>2</td>
+<td>▶ / ■</td>
+<td>يبدأ المسح بالكاميرا؛ ■ يوقفه</td>
+</tr>
+<tr>
+<td>3</td>
+<td>الكاميرا</td>
+<td>يلتقط الإيصال عندما يكون الإطار أخضر (وضع <bdi class="ui">سريع يدوي</bdi>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>المصباح</td>
+<td>يشغّل ضوء الهاتف أو يطفئه أثناء المسح</td>
+</tr>
+<tr>
+<td>5</td>
+<td>؟</td>
+<td>يفتح هذا الدليل</td>
+</tr>
+<tr>
+<td>6</td>
+<td>العداد</td>
+<td>عدد الإيصالات التي التقطتها في المسح الحالي</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>اضغط ▶ في الوسط.</li>
+<li>أطّر الإيصال بالكامل، على خلفية تتباين مع الورق.</li>
+<li>يكون الإطار حول الإيصال برتقاليًا بينما يحاذيه التطبيق ويصبح <strong>أخضر</strong> عندما يستقر.</li>
+<li>حسب <a href="#capture-modes">وضع الالتقاط</a>، يُلتقط الإيصال تلقائيًا، أو بعد المراجعة، أو عند الضغط على الكاميرا.</li>
+<li>أطّر الإيصال التالي. عند الانتهاء اضغط ■: إذا التقطت إيصالًا واحدًا على الأقل، تُفتح قائمة الإيصالات.</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="إطار برتقالي بينما يحاذي التطبيق الإيصال، وأخضر عندما يكون جاهزًا" /></p>
+<p>تظهر رسالة في الأعلى تخبرك بما يحدث، على سبيل المثال <bdi class="ui">قم بمحاذاة الإيصال وتثبيته...</bdi> أو <bdi class="ui">وجّه الإيصال على خلفية متباينة</bdi>.</p>
+<h2 id="capture-modes">أوضاع الالتقاط</h2>
+<p>يحدد الوضع ما يحدث عندما يتحول الإطار إلى أخضر. اختره في <bdi class="ui">الإعدادات</bdi> › <bdi class="ui">الالتقاط والذكاء</bdi> › <bdi class="ui">وضع الالتقاط</bdi>.</p>
+<table>
+<thead>
+<tr>
+<th>الوضع</th>
+<th>عندما يكون الإطار أخضر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">سريع تلقائي</bdi></td>
+<td>يُلتقط الإيصال ويُحفظ فورًا؛ ويستمر المسح</td>
+</tr>
+<tr>
+<td><bdi class="ui">سريع يدوي</bdi></td>
+<td>ينتظر التطبيق أن تضغط زر الالتقاط، ثم يحفظ مباشرة</td>
+</tr>
+<tr>
+<td><bdi class="ui">مع مراجعة</bdi></td>
+<td>تُفتح شاشة <a href="#review">المراجعة</a>: موافق يحفظ الإيصال، و<bdi class="ui">إلغاء</bdi> يتجاهله ويستأنف المسح</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">مع مراجعة</bdi> هو الوضع الافتراضي: وهو الأكثر أمانًا عندما يجب التحقق من البيانات المقروءة فورًا.</p>
+<h2>استيراد الصور</h2>
+<p>اضغط استيراد (1) واختر صورة واحدة أو أكثر. تُقتص كل صورة وتُقرأ مثل إيصال مُلتقط بالكاميرا. إذا استوردت صورة واحدة يُفتح تفصيلها، وإلا تُفتح القائمة.</p>
+<h2>نصائح لالتقاط جيد</h2>
+<ul>
+<li>ضع الإيصال على سطح داكن ومتساوٍ: يسهل التعرّف على حافة الورق.</li>
+<li>افرد الطيّات وتجنّب الوهج والظلال على النص؛ في الإضاءة الخافتة استخدم المصباح.</li>
+<li>أطّر الإيصال بالكامل، دون قطع الرأس أو المجموع.</li>
+<li>ثبّت الجهاز حتى يتحول الإطار إلى أخضر.</li>
+</ul>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="capture-settings">إعدادات الالتقاط</h1>
+<p>في <bdi class="ui">الإعدادات</bdi> › <bdi class="ui">الالتقاط والذكاء</bdi> تختار كيفية عمل المسح. بعد كل تغيير اضغط <bdi class="ui">✓ حفظ الإعدادات</bdi>.</p>
+<h2>الوضع</h2>
+<p>ما يحدث عندما يتحول الإطار إلى أخضر: انظر <a href="#capture-modes">أوضاع الالتقاط</a>.</p>
+<h2>مستوى الالتقاط</h2>
+<p>مقدار العمل الذي يقوم به التطبيق في كل لقطة. عمل أقل يعني التقاطًا أسرع.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="المستويات الأربعة: 1 الصورة فقط، 2 أيضًا الصورة المنظّفة، 3 أيضًا البيانات الأساسية، 4 أيضًا البنود" /></p>
+<table>
+<thead>
+<tr>
+<th>الرقم</th>
+<th>المستوى</th>
+<th>ما تحصل عليه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">الصورة الأصلية فقط</bdi></td>
+<td>الإيصال المقتص والمقوّم، دون قراءة البيانات. يظهر في القائمة كـ <bdi class="ui">صورة فقط</bdi></td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">الأصلية + الصورة المنقّاة</bdi></td>
+<td>أيضًا نسخة منظّفة على خلفية بيضاء، أسهل للقراءة ومناسبة لـ PDF</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">الصور + البيانات الأساسية</bdi></td>
+<td>أيضًا المبلغ والتاريخ والتاجر المقروءة من الإيصال (الافتراضي)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">الصور + البيانات الكاملة</bdi></td>
+<td>أيضًا <a href="#items">البنود المشتراة</a>، مع السعر والفئة</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن قراءة إيصال مُلتقط بمستوى منخفض لاحقًا عبر <a href="#rescan">إعادة المسح</a>.</p>
+<h2>دقة الصورة</h2>
+<table>
+<thead>
+<tr>
+<th>الدقة</th>
+<th>متى تختارها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">عالية (2560 px)</bdi></td>
+<td>طباعة صغيرة أو إيصالات طويلة (الافتراضي)</td>
+</tr>
+<tr>
+<td><bdi class="ui">متوسطة (1920 px)</bdi></td>
+<td>توازن جيد بين السرعة والوضوح</td>
+</tr>
+<tr>
+<td><bdi class="ui">منخفضة (1280 px)</bdi></td>
+<td>الأسرع والأخف؛ قد تُقرأ الطباعة الصغيرة بشكل أسوأ</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="review">التحقق والتصحيح</h1>
+<p>في وضع <bdi class="ui">مع مراجعة</bdi>، تُفتح شاشة <bdi class="ui">تأكيد الإيصال</bdi> بعد كل لقطة. في الأعلى ترى الصورة المصغّرة ورقم التسلسل ووقت الالتقاط والمعرّف المستخدم، مع النتيجة:</p>
+<ul>
+<li><bdi class="ui">تم التحقق</bdi>: قُرئت البيانات الرئيسية بثقة؛</li>
+<li><bdi class="ui">بحاجة للمراجعة</bdi>: ينبغي التحقق من قيمة واحدة على الأقل، عادة المبلغ أو التاريخ.</li>
+</ul>
+<h2>الحقول</h2>
+<table>
+<thead>
+<tr>
+<th>الحقل</th>
+<th>المحتوى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">السعر النهائي</bdi></td>
+<td>المجموع المدفوع. يمكن كتابة الكسور بفاصلة أو نقطة</td>
+</tr>
+<tr>
+<td><bdi class="ui">تاريخ الإيصال</bdi></td>
+<td>التاريخ المطبوع على الإيصال</td>
+</tr>
+<tr>
+<td><bdi class="ui">التاجر</bdi></td>
+<td>اسم المتجر أو الشركة</td>
+</tr>
+<tr>
+<td><bdi class="ui">الفئة</bdi></td>
+<td>في التفصيل فقط: تسمية حرّة للإيصال بأكمله، على سبيل المثال فئة مطالبة مصروفات</td>
+</tr>
+<tr>
+<td><bdi class="ui">ملاحظات</bdi></td>
+<td>ملاحظة حرّة، على سبيل المثال سبب المصروف</td>
+</tr>
+</tbody>
+</table>
+<p>صحّح ما يلزم، ثم اضغط <strong>موافق</strong> للحفظ أو <bdi class="ui">إلغاء</bdi> لتجاهل الإيصال واستئناف المسح.</p>
+<p>يمكن تغيير الحقول نفسها في أي وقت من <a href="#receipt-detail">تفصيل</a> الإيصال.</p>
+<h2>عندما لا تكفي القراءة</h2>
+<p>إذا كان الإيصال <bdi class="ui">بحاجة للمراجعة</bdi> وقد أعددت معرّف ذكاء اصطناعي سحابي، افتح التفصيل واضغط <bdi class="ui">إعادة المحاولة بالذكاء الاصطناعي</bdi>: تُرسل الصورة إلى المزوّد المختار وتُحدَّث الحقول. يلزم اتصال بالشبكة. انظر <a href="#recognition">التعرّف</a>.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="items">البنود والفئات</h1>
+<p>في مستوى <bdi class="ui">الصور + البيانات الكاملة</bdi> يقرأ التطبيق أيضًا أسطر الإيصال: لكل بند وصف وسعر وفئة. تجدها في قسم <bdi class="ui">المشتريات</bdi> في المراجعة وفي التفصيل.</p>
+<ul>
+<li>اضغط سطرًا لتصحيح وصفه أو سعره أو فئته.</li>
+<li><bdi class="ui">إضافة صنف</bdi> يضيف سطرًا فات القراءة.</li>
+<li>أسفل القائمة ترى مجموع البنود. إذا لم يطابق <bdi class="ui">السعر النهائي</bdi> يظهر تحذير: عادة ما يكون سطر ناقصًا أو سعرًا مقروءًا خطأ.</li>
+</ul>
+<h2>الفئات</h2>
+<p>قائمة الفئات ثابتة ومترجمة إلى لغة التطبيق:</p>
+<p><bdi class="ui">مواد غذائية</bdi> · <bdi class="ui">مشروبات</bdi> · <bdi class="ui">تنظيف ومنزل</bdi> · <bdi class="ui">عناية شخصية</bdi> · <bdi class="ui">صحة</bdi> · <bdi class="ui">ملابس</bdi> · <bdi class="ui">أثاث وديكور</bdi> · <bdi class="ui">إلكترونيات</bdi> · <bdi class="ui">نقل ووقود</bdi> · <bdi class="ui">مطاعم</bdi> · <bdi class="ui">أخرى</bdi></p>
+<p>يبقى بند لا تستطيع القراءة تصنيفه <bdi class="ui">بلا فئة</bdi>.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="archive">أرشيف الإيصالات</h1>
+<p>يعرض قسم <bdi class="ui">الإيصالات</bdi> جميع الإيصالات المحفوظة، الأحدث أولًا.</p>
+<h2>البحث والتصفية</h2>
+<ul>
+<li><p>مربع البحث يجد رقم التسلسل أو التاجر أو نص الملاحظات.</p>
+</li>
+<li><p>مُرشّح الحالة يعرض <bdi class="ui">الكل</bdi> أو <bdi class="ui">بحاجة للمراجعة</bdi> أو <bdi class="ui">تم التحقق</bdi> أو <bdi class="ui">تم إرسال البريد</bdi> أو <bdi class="ui">لم يُرسل البريد</bdi>.</p>
+</li>
+<li><p><bdi class="ui">📅 تصفية التاريخ</bdi> يفتح مرشّحات <bdi class="ui">تاريخ الإيصال</bdi> و<bdi class="ui">تاريخ الالتقاط</bdi>: علّم المربع بجانب كل تاريخ تريد استخدامه. <bdi class="ui">مسح تصفية التاريخ</bdi> يزيلها كلها.</p>
+</li>
+</ul>
+<h2>العمل على عدة إيصالات</h2>
+<p>حدّد الإيصالات بالمربع بجانب كل واحد، أو كلها بالمربع أعلى القائمة، ثم استخدم <bdi class="ui">✉ بريد</bdi> أو <bdi class="ui">↻ إعادة المسح</bdi> أو <bdi class="ui">🗑 حذف</bdi>.</p>
+<h2 id="receipt-detail">تفصيل الإيصال</h2>
+<p>اضغط إيصالًا لفتح تفصيله.</p>
+<ul>
+<li><strong>الصورة</strong>: الزر فوق الصورة يبدّل بين <bdi class="ui">✨ مُحسّنة</bdi> و<bdi class="ui">📷 الأصلية</bdi>. <bdi class="ui">🔍 تكبير</bdi> يفتحها بملء الشاشة: <bdi class="ui">قرّب بإصبعين للتكبير · انقر مرتين للتكبير السريع</bdi>.</li>
+<li><strong>البيانات</strong>: صحّح الحقول كما في <a href="#review">المراجعة</a> واضغط <bdi class="ui">حفظ</bdi>.</li>
+<li><strong>البنود</strong>: انظر <a href="#items">البنود والفئات</a>.</li>
+<li><strong>الإجراءات</strong>: <bdi class="ui">إعادة المحاولة بالذكاء الاصطناعي</bdi> و<bdi class="ui">مشاركة PDF</bdi> (<a href="#pdf">PDF</a>) و<bdi class="ui">إرسال بريد</bdi> (<a href="#send-email">البريد الإلكتروني</a>) و<bdi class="ui">حذف</bdi>.</li>
+</ul>
+<h2 id="rescan">إعادة المسح</h2>
+<p>يعيد قراءة الإيصالات المحددة بمعرّف من اختيارك، على سبيل المثال بعد الالتقاط بمستوى <bdi class="ui">الصورة الأصلية فقط</bdi> أو لتجربة مزوّد ذكاء اصطناعي. حدّد الإيصالات، واضغط <bdi class="ui">↻ إعادة المسح</bdi>، واختر <bdi class="ui">مزود التعرف</bdi> وأكّد بـ <bdi class="ui">إعادة المسح</bdi>. يُعرض التقدّم إيصالًا بإيصال ويمكنك الإيقاف بـ <bdi class="ui">إلغاء</bdi>: تبقى تلك التي عولجت محدَّثة.</p>
+<h2 id="delete">الحذف</h2>
+<p><bdi class="ui">🗑 حذف</bdi> يحذف الإيصالات المحددة، مع صورها، بعد تأكيد. من التفصيل، <bdi class="ui">حذف</bdi> يحذف الإيصال المفتوح فقط.</p>
+<p>مع الإيصال تُحذف صوره وملف PDF الخاص به ونسخه في أرشيف الجلسات؛ ومع آخر إيصال في جلسة منتهية يُحذف مجلد الجلسة بالكامل. أما ما يبقى فهو ملفات PDF التي تجمع عدة إيصالات، وملفات .zip المصدَّرة سابقًا، والبيانات التشخيصية لجلسة لا تزال تحتوي على إيصالات أخرى، وكل ما أرسلته أو شاركته من قبل.</p>
+<p>عند بدء التشغيل يحذف التطبيق أيضًا الملفات التي بقيت بلا إيصال، مثلًا بعد عمليات حذف أُجريت بإصدارات سابقة أو بعد عمليات التقاط ملغاة. ولا يمس إلا ما لم يتغير منذ ساعة على الأقل؛ أما ملفات PDF التي تجمع عدة إيصالات وملفات .zip المصدَّرة فتبقى.</p>
+<p>الحذف نهائي: لا توجد سلة محذوفات.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="recognition">التعرّف</h1>
+<p>يقرأ التعرّف المبلغ والتاريخ والتاجر، وإذا طُلب، البنود. أعدّه في <bdi class="ui">الإعدادات</bdi> › <bdi class="ui">التعرّف بالذكاء الاصطناعي</bdi>: اختر المزوّد في الأعلى واضبط معلماته أدناه. اضغط <bdi class="ui">✓ حفظ الإعدادات</bdi> للتأكيد.</p>
+<h2>على الجهاز أو في السحابة</h2>
+<table>
+<thead>
+<tr>
+<th>المزوّد</th>
+<th>أين يعمل</th>
+<th>الشبكة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">دون اتصال · نموذج تعلم آلي للإيصالات (موصى به)</bdi></td>
+<td>على الجهاز، بنماذج مدرَّبة على الإيصالات</td>
+<td>لا</td>
+</tr>
+<tr>
+<td><bdi class="ui">دون اتصال · OCR النظام + محلل</bdi></td>
+<td>على الجهاز، بقراءة نص نظام التشغيل</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>في سحابة المزوّد</td>
+<td>نعم</td>
+</tr>
+<tr>
+<td><bdi class="ui">نقطة نهاية مخصصة (متوافقة مع OpenAI)</bdi></td>
+<td>على خادم متوافق خاص بك، HTTPS فقط</td>
+<td>نعم</td>
+</tr>
+</tbody>
+</table>
+<p>تستلم المزوّدات السحابية صورة الإيصال وعادةً تقرأ الإيصالات المطوية أو الباهتة بشكل أفضل. تحتاج مفتاح API: <bdi class="ui">احصل على مفتاح API من موقع المزود</bdi> يفتح صفحة المزوّد حيث تحصل عليه، في المتصفح. يمكن أن يبقى حقل النموذج فارغًا لاستخدام الموصى به.</p>
+<p><bdi class="ui">🔌 اختبار أداة التعرف</bdi> يتحقق من عمل المفتاح والنموذج.</p>
+<h2 id="ai-mode">متى تستخدم الذكاء الاصطناعي</h2>
+<p>يقرر <bdi class="ui">وضع التتابع: دون اتصال ↔ ذكاء سحابي</bdi> كيف يعمل الجهاز والسحابة معًا:</p>
+<table>
+<thead>
+<tr>
+<th>الاختيار</th>
+<th>السلوك</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">على الجهاز، والذكاء عند الطلب</bdi></td>
+<td><bdi class="ui">يتعرف على الجهاز (ONNX ML / OCR)؛ وللإيصالات غير المؤكدة يمكنك الضغط على «إعادة المحاولة بالذكاء الاصطناعي».</bdi> (الافتراضي)</td>
+</tr>
+<tr>
+<td><bdi class="ui">على الجهاز فقط</bdi></td>
+<td><bdi class="ui">لا تغادر أي صورة إيصال هاتفك أو حاسوبك أبدًا.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">ذكاء تلقائي لغير المؤكد (تتابع)</bdi></td>
+<td><bdi class="ui">يحلل على الجهاز أولاً؛ فقط الإيصالات ذات السعر أو التاريخ غير المؤكد تنتقل فورًا إلى الذكاء السحابي.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">الذكاء دائمًا، والجهاز احتياطيًا (أساسي)</bdi></td>
+<td><bdi class="ui">يُرسل كل إيصال مقصوص مباشرة إلى الذكاء السحابي المكوّن؛ ويُستخدم الجهاز فقط عند انقطاع الشبكة.</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>مع <bdi class="ui">على الجهاز فقط</bdi> لا تغادر أي صورة الجهاز أبدًا، حتى عند الضغط على <bdi class="ui">إعادة المحاولة بالذكاء الاصطناعي</bdi>.</p>
+<h2 id="offline-parameters">معلمات التعرّف على الجهاز</h2>
+<p>مع مزوّد على الجهاز تظهر هذه المعلمات. <bdi class="ui">استعادة الإعدادات الافتراضية</bdi> يعيدها كلها إلى قيمها الأولية.</p>
+<table>
+<thead>
+<tr>
+<th>المعلمة</th>
+<th>التأثير</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>عتبة عدم اليقين</td>
+<td>دون هذه الثقة يكون الإيصال <bdi class="ui">بحاجة للمراجعة</bdi>، ومع الذكاء الاصطناعي التلقائي على الإيصالات غير المؤكدة يُرسل إلى السحابة</td>
+</tr>
+<tr>
+<td><bdi class="ui">قص الإيصال تلقائياً</bdi></td>
+<td>يقتص الإيصال من الخلفية؛ إذا أوقفته تُحفظ الصورة بالكامل</td>
+</tr>
+<tr>
+<td>الحد الأدنى للثقة للاقتصاص</td>
+<td>مدى التأكد المطلوب لتطبيق الاقتصاص</td>
+</tr>
+<tr>
+<td><bdi class="ui">التعرّف الضوئي على الصورة المنقّاة</bdi></td>
+<td>يقرأ النص على الصورة المنظّفة بدلًا من الأصلية</td>
+</tr>
+<tr>
+<td><bdi class="ui">تذكّر المتاجر المؤكدة</bdi></td>
+<td>يتعرّف على التجار الذين تحققت منهم بالفعل بسهولة أكبر</td>
+</tr>
+<tr>
+<td><bdi class="ui">استخدام نماذج التعلّم الآلي عند نقص البيانات</bdi></td>
+<td>يستخدم نماذج ML للبحث عن بيانات لم تجدها قراءة النص</td>
+</tr>
+<tr>
+<td>الحد الأدنى لثقة حقول ML</td>
+<td>مدى التأكد المطلوب لاستخدام قيمة وجدتها نماذج ML</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>من تفصيل إيصال، <bdi class="ui">مشاركة PDF</bdi> ينشئ PDF ويفتح ورقة المشاركة في الهاتف: يمكنك حفظه أو طباعته أو إرساله بتطبيق آخر.</p>
+<p>تتبع ملفات PDF المرفقة بالبريد الإلكتروني الإعدادات في <bdi class="ui">الإعدادات</bdi> › <bdi class="ui">تكوين PDF</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>الإعداد</th>
+<th>الخيارات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">تنسيق PDF للإرسال عبر البريد</bdi></td>
+<td><bdi class="ui">ملف PDF واحد لكل إيصال</bdi>، أو <bdi class="ui">صفحة واحدة لكل إيصال (ملف PDF واحد)</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">تضمين السمات المكتشفة في PDF</bdi></td>
+<td><bdi class="ui">عند التعطيل، تحتوي صفحة PDF على صورة الإيصال فقط.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">صورة الإيصال في ملف PDF للبريد</bdi></td>
+<td><bdi class="ui">الصورة المحسّنة فقط (خلفية بيضاء)</bdi> (الافتراضي)، <bdi class="ui">الصورة الأصلية فقط</bdi>، <bdi class="ui">كلتا الصورتين (المحسّنة + الأصلية)</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>توجد الصورة المنظّفة فقط للإيصالات المُلتقطة بمستوى <bdi class="ui">الأصلية + الصورة المنقّاة</bdi> أو أعلى؛ وإلا تُوضع الأصلية في PDF.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="email">الإرسال بالبريد الإلكتروني</h1>
+<p>يرسل LiveReceipt الإيصالات كملفات PDF مرفقة، مباشرة من صندوق بريدك. قبل الإرسال، اختر اتصالًا؛ ثم، إن شئت، خصّص الموضوع والنص.</p>
+<h2 id="email-connection">الاتصال</h2>
+<p>في <bdi class="ui">الإعدادات</bdi> › <bdi class="ui">الإرسال</bdi> اختر <bdi class="ui">طريقة إرسال البريد الإلكتروني</bdi> في الأعلى:</p>
+<table>
+<thead>
+<tr>
+<th>الطريقة</th>
+<th>كيف تعمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>سجّل الدخول بحساب Microsoft: لا تُحفظ أي كلمة مرور</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>سجّل الدخول بحساب Google: لا تُحفظ أي كلمة مرور</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi> وiCloud وYahoo وOutlook والمزوّدون الآخرون في القائمة</td>
+<td>خوادم مملوءة مسبقًا: أدخل اسم المستخدم وكلمة مرور للتطبيقات يولّدها مزوّدك</td>
+</tr>
+<tr>
+<td><bdi class="ui">SMTP مخصص</bdi></td>
+<td>تدخل الخادم والمنفذ والأمان بنفسك، على سبيل المثال لبريد الشركة أو البريد الموثّق</td>
+</tr>
+<tr>
+<td><bdi class="ui">مشاركة النظام</bdi></td>
+<td>لا إرسال مباشر: يمرّ PDF إلى نظام التشغيل وترسله بالتطبيق الذي تفضّله</td>
+</tr>
+</tbody>
+</table>
+<p>مع تسجيل الدخول عبر Microsoft ينسخ التطبيق رمزًا ويفتح صفحة تسجيل الدخول في نافذة داخل التطبيق: الصق الرمز، وسجّل الدخول، وعد إلى التطبيق.</p>
+<p>تُحفظ كلمات المرور مشفّرة على الجهاز. <bdi class="ui">🔌 اختبار إرسال البريد</bdi> يتحقق من الاتصال ويرسل رسالة اختبار.</p>
+<p>في القسم نفسه تضبط المستلم الافتراضي. إذا تركته فارغًا، يُطلب العنوان عند كل إرسال.</p>
+<h2 id="email-templates">الموضوع والنص</h2>
+<p>في <bdi class="ui">الإعدادات</bdi> › <bdi class="ui">تكوين البريد الإلكتروني</bdi> يوجد نموذجان: واحد لإرسال إيصال واحد، وآخر للإرسالات المتعددة. اضغط <bdi class="ui">✏ تعديل</bdi> لتغييرهما. تُستبدل العلامات بين أقواس معقوفة عند إرسال الرسالة:</p>
+<table>
+<thead>
+<tr>
+<th>العلامة</th>
+<th>تصبح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">تاريخ الإيصال</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">المبلغ المكتشف</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">اسم التاجر</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">الرقم التسلسلي للإيصال</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">عدد الإيصالات</bdi>، في الإرسالات المتعددة</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">المبلغ الإجمالي</bdi>، في الإرسالات المتعددة</td>
+</tr>
+</tbody>
+</table>
+<p>في المحرّر اضغط علامة لإدراجها حيث يوجد المؤشر.</p>
+<h2 id="send-email">الإرسال</h2>
+<ul>
+<li><strong>إيصال واحد</strong>: في التفصيل اضغط <bdi class="ui">إرسال بريد</bdi>.</li>
+<li><strong>عدة إيصالات</strong>: حدّدها في القائمة واضغط <bdi class="ui">✉ بريد</bdi>.</li>
+</ul>
+<p>للإرسالات المتعددة اختر <bdi class="ui">وضع الإرسال الجماعي</bdi>: <bdi class="ui">بريد ملخص واحد مرفق به جميع ملفات PDF</bdi>، أو <bdi class="ui">بريد منفصل لكل إيصال</bdi>. تتبع ملفات PDF الإعدادات في فصل <a href="#pdf">PDF</a>.</p>
+<p>بعد الإرسال يظهر الإيصال كـ <bdi class="ui">تم إرسال البريد</bdi>. إذا فشل الإرسال يظهر كـ <bdi class="ui">فشل البريد</bdi> ويمكنك المحاولة مجددًا؛ عندما تكون بعض الإيصالات <bdi class="ui">في قائمة الانتظار</bdi>، يظهر زر 🔄 في القائمة لإرسالها مجددًا.</p>
+<p>يتطلب الإرسال اتصالًا بالشبكة.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="privacy">البيانات والخصوصية</h1>
+<h2>ما يبقى على الجهاز</h2>
+<p>تبقى الإيصالات والصور والبيانات المقروءة والإعدادات وكلمات المرور على الجهاز. تُحفظ كلمات المرور والمفاتيح مشفّرة. ليس لدى LiveReceipt خدمة عبر الإنترنت خاصة به. لا يحتوي على إعلانات، ولا يتلقى المطوّر إحصاءات خاصة به عن استخدامك. غير أن بعض المكوّنات المضمّنة ترسل بيانات تقنية: يرسل Google ML Kit، الذي يقرأ النص على الجهاز، إلى Google معلومات عن الجهاز والتطبيق والأداء والتشخيص، وقد يرسل Microsoft ONNX Runtime إلى Microsoft بيانات استخدام تقنية.</p>
+<h2>ما يغادر الجهاز</h2>
+<table>
+<thead>
+<tr>
+<th>متى</th>
+<th>ما يُرسل</th>
+<th>إلى من</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التعرّف بمزوّد سحابي، أو <bdi class="ui">إعادة المحاولة بالذكاء الاصطناعي</bdi>، أو إعادة مسح بالذكاء الاصطناعي</td>
+<td>صورة الإيصال</td>
+<td>مزوّد الذكاء الاصطناعي الذي اخترته</td>
+</tr>
+<tr>
+<td>الإرسال بالبريد الإلكتروني</td>
+<td>ملفات PDF ونص الرسالة</td>
+<td>خدمة بريدك والمستلم</td>
+</tr>
+<tr>
+<td>تسجيل الدخول عبر Microsoft أو Google</td>
+<td>تفاصيل تسجيل الدخول، المدخلة في صفحة المزوّد</td>
+<td>Microsoft أو Google</td>
+</tr>
+</tbody>
+</table>
+<p>مع <bdi class="ui">على الجهاز فقط</bdi> و<bdi class="ui">مشاركة النظام</bdi> لا يرسل التطبيق نفسه الإيصالات ولا البيانات المقروءة عبر الشبكة، وتبقى البيانات التقنية للمكوّنات المذكورة أعلاه ممكنة.</p>
+<h2 id="diagnostics">أرشيف الجلسات والتشخيص</h2>
+<p>كل مسح هو جلسة. في <bdi class="ui">الإعدادات</bdi> › <bdi class="ui">الأرشيف والتصحيح</bdi> تختار مقدار ما يُحفظ من كل واحدة:</p>
+<table>
+<thead>
+<tr>
+<th>المستوى</th>
+<th>ما يُحفظ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">الإيصالات والسجل (افتراضي، خفيف)</bdi></td>
+<td><bdi class="ui">يحتفظ بالقصاصات المصححة ولقطة session.json مع التصحيحات وسجل الأحداث diagnostics.jsonl (~1–3 ميجابايت لكل جلسة).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">مع المراحل الوسيطة للتعرف</bdi></td>
+<td><bdi class="ui">يحفظ أيضًا الإطار الكامل الأصلي و6 خرائط مرئية لكل لقطة حتى عند الإلغاء (~5–15 ميجابايت).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">إطارات التصحيح المباشرة (لـ SessionReplay على الكمبيوتر)</bdi></td>
+<td><bdi class="ui">يسجل أيضًا جميع إطارات الكاميرا المباشرة في frames/frames.jsonl لإعادة تشغيل الجلسة بالكامل على سطح المكتب باستخدام SessionReplay (~15–40 ميجابايت).</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>المستويات الأعلى مخصّصة فقط لتحليل مشكلة تعرّف وتستهلك مساحة كبيرة.</p>
+<p><bdi class="ui">📦 تصدير الأرشيف بالكامل (.zip)</bdi> ينشئ أرشيف .zip لجميع الجلسات، لمشاركته إذا طُلب منك المساعدة في تحليل مشكلة. يحتوي على صور الإيصالات: شاركه فقط مع من يحتاج رؤيتها.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">استكشاف الأخطاء وإصلاحها</h1>
+<p><strong>الإطار لا يتحول إلى أخضر.</strong>
+الإيصال لا يبرز عن الخلفية أو يتحرك. ضعه على سطح داكن ومتساوٍ، وأطّره بالكامل وثبّت الجهاز. في الإضاءة الخافتة شغّل المصباح.</p>
+<p><strong>الإطار يقطع جزءًا من الإيصال.</strong>
+حرّك الجهاز قليلًا إلى الخلف، بحيث تكون هناك خلفية حول كل حافة. للإيصالات الطويلة جدًا التقط بدقة <bdi class="ui">عالية (2560 px)</bdi>.</p>
+<p><strong>المبلغ أو التاريخ خاطئ.</strong>
+صحّحه في المراجعة أو في التفصيل. إذا تكرر ذلك كثيرًا، جرّب <bdi class="ui">إعادة المحاولة بالذكاء الاصطناعي</bdi>، أو اختر مزوّدًا سحابيًا، أو ارفع <a href="#capture-settings">الدقة</a>.</p>
+<p><strong>الالتقاط بطيء.</strong>
+اختر <a href="#capture-settings">مستوى التقاط</a> أدنى أو دقة أدنى. يمكن قراءة الإيصالات المُلتقطة بعمل قليل لاحقًا.</p>
+<p><strong>زر <bdi class="ui">إعادة المحاولة بالذكاء الاصطناعي</bdi> لا يفعل شيئًا أو يعطي خطأ.</strong>
+يحتاج اتصالًا بالشبكة ومزوّدًا سحابيًا بمفتاح صالح: تحقّق منه بـ <bdi class="ui">🔌 اختبار أداة التعرف</bdi>. مع <bdi class="ui">على الجهاز فقط</bdi> لا يُستخدم الذكاء الاصطناعي أبدًا.</p>
+<p><strong>البريد الإلكتروني لا يُرسل.</strong>
+اختبر الاتصال بـ <bdi class="ui">🔌 اختبار إرسال البريد</bdi>. مع Gmail وiCloud وYahoo وكثير من المزوّدين الآخرين تحتاج كلمة مرور للتطبيقات، وليس كلمة مرور صندوق البريد المعتادة. تحقّق من الشبكة أيضًا.</p>
+<p><strong>مجموع البنود لا يطابق الإجمالي.</strong>
+سطر ناقص، أو خُصم أو سعر قُرئ خطأ: صحّح <a href="#items">البنود</a> في التفصيل.</p>
+<p><strong>الكاميرا لا تبدأ.</strong>
+امنح إذن الكاميرا في إعدادات نظام الهاتف وأعد فتح التطبيق. في الأثناء يمكنك استيراد الصور.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+<section class="chapter"><h1 id="platforms">اختلافات الهاتف الذكي وسطح المكتب</h1>
+<p>يتوفر LiveReceipt كتطبيق هاتف ذكي (Android) وكتطبيق سطح مكتب لـ Windows وmacOS وLinux. الميزات متماثلة، مع هذه الاختلافات:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>الهاتف الذكي</th>
+<th>سطح المكتب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التنقل</td>
+<td>ثلاث علامات تبويب في الأسفل</td>
+<td>شريط جانبي على اليسار</td>
+</tr>
+<tr>
+<td>الالتقاط</td>
+<td>كاميرا الهاتف، مع المصباح</td>
+<td>كاميرا ويب، إن وُجدت</td>
+</tr>
+<tr>
+<td>الاستيراد</td>
+<td>صور الهاتف</td>
+<td>ملفات من القرص</td>
+</tr>
+<tr>
+<td>التحديد المتعدد</td>
+<td>مربعات في القائمة: بريد، إعادة مسح، حذف</td>
+<td><bdi class="ui">✉ إرسال الجلسة / القائمة</bdi> يرسل القائمة المعروضة</td>
+</tr>
+<tr>
+<td>إعادة المسح بمعرّف من اختيارك</td>
+<td>نعم</td>
+<td>لا: <bdi class="ui">🤖 إعادة المحاولة بالذكاء الاصطناعي</bdi></td>
+</tr>
+<tr>
+<td>تكبير الصورة</td>
+<td>نعم، بأصابعك</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>ورقة مشاركة الهاتف</td>
+<td>يُفتح في قارئ PDF</td>
+</tr>
+<tr>
+<td>تسجيل الدخول عبر Microsoft</td>
+<td>نافذة داخل التطبيق</td>
+<td>متصفح النظام</td>
+</tr>
+<tr>
+<td>الدليل</td>
+<td>زر <strong>؟</strong> في كل شاشة</td>
+<td><bdi class="ui">الدليل</bdi> في الشريط الجانبي ومفتاح <strong>F1</strong></td>
+</tr>
+<tr>
+<td>تصدير الجلسة</td>
+<td>الأرشيف كله في .zip واحد</td>
+<td>جلسة واحدة في كل مرة، إضافة إلى المجلد</td>
+</tr>
+</tbody>
+</table>
+<p>لا تُزامَن الإيصالات بين الأجهزة: لكل جهاز أرشيفه الخاص.</p>
+<p class="back"><a href="#contents">↑ المحتويات</a></p></section>
+</main>
+</body>
+</html>

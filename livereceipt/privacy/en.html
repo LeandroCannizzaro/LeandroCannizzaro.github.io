@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt · Privacy policy</title>
+<meta name="description" content="Capture, organise and send receipts from your phone. Free test version.">
+<meta property="og:title" content="LiveReceipt · Privacy policy">
+<meta property="og:description" content="Capture, organise and send receipts from your phone. Free test version.">
+<meta property="og:image" content="https://leandrocannizzaro.github.io/livereceipt/assets/share.jpg">
+<meta property="og:url" content="https://leandrocannizzaro.github.io/livereceipt/privacy/en.html">
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+<link rel="stylesheet" href="/livereceipt/assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/livereceipt/en/"><img src="/livereceipt/assets/icon.webp" alt="">LiveReceipt</a>
+<nav><a href="/livereceipt/en/download/">Download</a><a href="/livereceipt/manuale/en/">Manual</a><a href="/livereceipt/en/news/">What's new</a><a href="/livereceipt/privacy/" lang="it">Italiano</a></nav>
+</div></header>
+<main>
+<section class="wrap narrow">
+<h1>LiveReceipt Privacy Policy</h1>
+<p>Last updated: 1 December 2026</p>
+<p>This policy covers the LiveReceipt Android app (<code>com.livereceipt.app</code>), distributed free of charge as a test version.
+Data controller: Leandro Cannizzaro. Contact: leandro.cannizzaro@gmail.com.</p>
+<h2>Data kept on your device</h2>
+<p>The app photographs receipts and reads amount, date, merchant, VAT number and, if requested, items and categories.
+Images, extracted data, PDFs, settings and the session archive are stored on your device. Passwords, API keys and
+sign-in tokens are stored encrypted. LiveReceipt has no server of its own and no user accounts.</p>
+<p>A receipt can contain sensitive data, such as a tax identification code or pharmacy purchases.</p>
+<p>If Android backup is enabled, the system may copy the app's data to your Google account.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Camera:</strong> to frame and photograph receipts.</li>
+<li><strong>Network:</strong> for cloud recognition, email, sign-in and the technical data described below.</li>
+</ul>
+<h2>Data that may leave your device</h2>
+<h3>Cloud AI recognition</h3>
+<p>Basic recognition runs on the device. The receipt image is sent to an AI provider when you ask for it to be read again
+with AI, when you test the configuration (with a sample image), or automatically if you chose a mode that uses AI for
+uncertain receipts or always.</p>
+<p>Selectable providers are DeepSeek, Google Gemini, Anthropic, OpenAI, xAI, Mistral, OpenRouter, or a server you specify.</p>
+<p>The app contains no API keys: cloud recognition works only with a key you enter yourself (or with your own server).
+If the selected provider has no key but you have saved a Google Gemini key, the image goes to Google Gemini. Some
+providers, for example DeepSeek, may process data outside the European Economic Area.</p>
+<p>Each provider processes data under its own privacy policy.</p>
+<h3>Email and sharing</h3>
+<p>When you send or share a receipt, the PDF, text and addresses go to the service you choose (your mail server,
+Microsoft, Google or another app) and to the recipient.</p>
+<h3>Microsoft or Google sign-in</h3>
+<p>Credentials are entered on Microsoft's or Google's pages. The app keeps the required tokens on your device.</p>
+<h3>Technical data collected by included components</h3>
+<ul>
+<li><strong>Google ML Kit</strong> (text reading): text is recognised on the device, but the component sends Google device and app
+information, performance and diagnostic data
+(<a href="https://developers.google.com/ml-kit/android-data-disclosure">details</a>).</li>
+<li><strong>Microsoft ONNX Runtime</strong> (recognition models): may send Microsoft technical usage data (telemetry).</li>
+</ul>
+<p>The app contains no advertising. The developer does not sell data and does not receive usage statistics of their own;
+Google Play may show the developer aggregated data about installs and crashes.</p>
+<h2>Purpose</h2>
+<p>Data is used only to provide the features described, which you choose to use.</p>
+<h2>Retention and deletion</h2>
+<p>Data on your device is kept until you delete it. Deleting a receipt in the app deletes its images, its PDF and its
+copies in the session archive; with the last receipt of a closed session the whole session folder is deleted. At startup
+the app also removes files left without a receipt (for example after deletions made with earlier versions or after
+cancelled captures), if they have not changed for at least an hour.</p>
+<p><strong>These may remain:</strong> PDFs that collect several receipts, .zip files already exported, the diagnostic data of a session
+that still has other receipts or never saved one, and anything you have sent or shared. Earlier test versions did not
+delete the files: please update the app.</p>
+<p>To delete everything the app keeps on the device, use Android Settings › Apps › LiveReceipt › Storage › Clear data, or
+uninstall the app. Backups are managed from your Google account; for copies sent to third parties, ask them.</p>
+<h2>Security</h2>
+<p>Connections to AI providers, Microsoft and Google are encrypted. Encryption towards a mail server depends on the
+settings you choose.</p>
+<h2>Children</h2>
+<p>The app is intended for adults.</p>
+<h2>This website</h2>
+<p>The site uses no cookies and no statistics. It is hosted on GitHub Pages: GitHub logs the IP address of visitors for
+security purposes.</p>
+<h2>Your rights</h2>
+<p>You can write to leandro.cannizzaro@gmail.com to request access, rectification, erasure, restriction or to object. The developer
+holds no copy of your receipts unless you send one. You may lodge a complaint with your data protection authority.</p>
+<h2>Changes</h2>
+<p>Changes to this policy are published on this page with a new date.</p>
+</section>
+
+</main>
+<footer><div class="wrap">
+<nav><a href="/livereceipt/en/">Overview</a><a href="/livereceipt/privacy/en.html">Privacy</a><a href="/livereceipt/en/licenses/">Licences</a><a href="mailto:leandro.cannizzaro@gmail.com">Contact</a></nav>
+<p>© Leandro Cannizzaro</p>
+</div></footer>
+</body>
+</html>

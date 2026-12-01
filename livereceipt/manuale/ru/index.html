@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ru" dir="ltr" class="light mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; Руководство</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/en/">← LiveReceipt</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><a lang="ar" href="../ar/">العربية</a> · <a lang="de" href="../de/">Deutsch</a> · <a lang="en" href="../en/">English</a> · <a lang="es" href="../es/">Espa&#241;ol</a> · <a lang="fr" href="../fr/">Fran&#231;ais</a> · <a lang="it" href="../it/">Italiano</a> · <a lang="ja" href="../ja/">日本語</a> · <strong lang="ru">Русский</strong> · <a lang="zh" href="../zh/">中文</a></nav>
+<header><h1 class="manual-title">LiveReceipt · Руководство</h1><p class="notice">Этот перевод выполнен искусственным интеллектом и не проверен носителем языка.</p></header>
+<nav id="contents" class="toc"><h2>Содержание</h2><ol><li><a href="#getting-started">Начало работы</a></li><li><a href="#capture">Съёмка чека</a></li><li><a href="#capture-settings">Настройки съёмки</a></li><li><a href="#review">Проверка и исправление</a></li><li><a href="#items">Позиции и категории</a></li><li><a href="#archive">Архив чеков</a></li><li><a href="#recognition">Распознавание</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Отправка по e-mail</a></li><li><a href="#privacy">Данные и конфиденциальность</a></li><li><a href="#troubleshooting">Решение проблем</a></li><li><a href="#platforms">Различия между смартфоном и компьютером</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">Начало работы</h1>
+<p>LiveReceipt фотографирует чеки, обрезает их, считывает сумму, дату и продавца и хранит их в архиве на устройстве. Затем чеки можно исправить, превратить в PDF и отправить по электронной почте, например для возмещения расходов.</p>
+<p>Всё необходимое для съёмки и распознавания чеков находится внутри приложения: сеть нужна, только если вы выбрали облачный ИИ-распознаватель или отправляете письма.</p>
+<h2>Три раздела приложения</h2>
+<p>Внизу расположены три вкладки:</p>
+<table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Для чего нужен</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Сканер</bdi></td>
+<td>Съёмка чеков камерой или импорт изображений</td>
+</tr>
+<tr>
+<td><bdi class="ui">Чеки</bdi></td>
+<td>Поиск, проверка, исправление, отправка и удаление сохранённых чеков</td>
+</tr>
+<tr>
+<td><bdi class="ui">Настройки</bdi></td>
+<td>Выбор способа съёмки, распознавания и отправки, а также языка</td>
+</tr>
+</tbody>
+</table>
+<h2>Разрешения</h2>
+<p>При первом запуске сканирования приложение запрашивает разрешение на использование камеры. Если вы откажете, вы по-прежнему сможете импортировать изображения, уже сохранённые на телефоне; чтобы пользоваться камерой, предоставьте разрешение в системных настройках телефона.</p>
+<h2 id="language">Язык</h2>
+<p>Приложение доступно на 9 языках. Чтобы сменить язык, откройте <bdi class="ui">Настройки</bdi>, раздел <bdi class="ui">Локализация</bdi>, выберите язык и нажмите <bdi class="ui">✓ Сохранить настройки</bdi>. Это руководство тоже переключается на выбранный язык; на арабском текст идёт справа налево.</p>
+<h2>Как открыть это руководство</h2>
+<p>Нажмите кнопку <strong>?</strong> вверху любого экрана: руководство откроется на странице, где описан этот экран. Оттуда <bdi class="ui">Содержание</bdi> ведёт ко всем остальным главам. Чтобы вернуться в приложение, нажмите <bdi class="ui">Закрыть</bdi> или клавишу «Назад».</p>
+<p>Руководство работает и без сети.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="capture">Съёмка чека</h1>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjUyMCI+DQogIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIHJ4PSIzNiIgZmlsbD0iIzFlMWUyMiIvPg0KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNDUyIiByeD0iMjAiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMTgwIDIzMCkiPg0KICAgIDxyZWN0IHg9IjExOCIgeT0iMTEwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjE0MCIgeDI9IjIyNCIgeTI9IjE0MCIvPjxsaW5lIHgxPSIxMzYiIHkxPSIxNjUiIHgyPSIyMDAiIHkyPSIxNjUiLz4NCiAgICAgIDxsaW5lIHgxPSIxMzYiIHkxPSIxOTAiIHgyPSIyMjQiIHkyPSIxOTAiLz48bGluZSB4MT0iMTM2IiB5MT0iMjE1IiB4Mj0iMTkwIiB5Mj0iMjE1Ii8+DQogICAgICA8bGluZSB4MT0iMTM2IiB5MT0iMjQwIiB4Mj0iMjI0IiB5Mj0iMjQwIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjIyNCIgeTI9IjMwMCIvPg0KICAgIDwvZz4NCiAgICA8cmVjdCB4PSIxMTIiIHk9IjEwNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyNDIiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMTgpIiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8L2c+DQogIDxyZWN0IHg9IjUwIiB5PSI1MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuNjUiLz4NCiAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yNDkgNTMgTDIzOSA2OCBMMjQ2IDY4IEwyNDMgODAgTDI1NCA2NCBMMjQ3IDY0IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yODcgNjEgYTcgNyAwIDEgMSA5IDcgdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iNzciIHI9IjIiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iOTgiIGN5PSI0MzIiIHI9IjI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz4NCiAgPHBhdGggZD0iTTg2IDQyMiBoMjQgdjIwIGgtMjQgeiBNODYgNDM4IGw3IC03IGw2IDYgbDQgLTQgbDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSI0MzIiIHI9IjM2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDxwYXRoIGQ9Ik0xNzAgNDE2IEwxOTYgNDMyIEwxNzAgNDQ4IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDMyIiByPSIyOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC40IiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iMyIvPg0KICA8cGF0aCBkPSJNMjQ5IDQyNSBoNiBsMyAtNCBoOCBsMyA0IGg2IHYxOSBoLTI2IHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDM0IiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPg0KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMzg0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9Ijk4IiB5PSIzODkiPjE8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMzc4IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjE4MCIgeT0iMzgzIj4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjI2MiIgY3k9IjM4NCIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIyNjIiIHk9IjM4OSI+MzwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIxMDQiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iMjQ2IiB5PSIxMDkiPjQ8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjI5NCIgeT0iMTA5Ij41PC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTAwIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDUiPjY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Экран съёмки: 1 импорт, 2 запуск или остановка, 3 съёмка, 4 фонарик, 5 руководство, 6 счётчик" /></p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Элемент</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Импорт</td>
+<td>Загружает одно или несколько изображений, уже сохранённых на телефоне</td>
+</tr>
+<tr>
+<td>2</td>
+<td>▶ / ■</td>
+<td>Запускает сканирование камерой; ■ останавливает его</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Камера</td>
+<td>Снимает чек, когда рамка зелёная (режим <bdi class="ui">Быстрый ручной</bdi>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Фонарик</td>
+<td>Включает или выключает подсветку телефона во время сканирования</td>
+</tr>
+<tr>
+<td>5</td>
+<td>?</td>
+<td>Открывает это руководство</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Счётчик</td>
+<td>Сколько чеков снято в текущем сеансе сканирования</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Нажмите ▶ посередине.</li>
+<li>Наведите камеру на весь чек на фоне, контрастном по отношению к бумаге.</li>
+<li>Рамка вокруг чека оранжевая, пока приложение выравнивает его, и становится <strong>зелёной</strong>, когда чек неподвижен.</li>
+<li>В зависимости от <a href="#capture-modes">режима съёмки</a> чек снимается автоматически, после проверки или при нажатии кнопки «Камера».</li>
+<li>Наведите камеру на следующий чек. Закончив, нажмите ■: если снят хотя бы один чек, откроется список чеков.</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Оранжевая рамка, пока приложение выравнивает чек, зелёная — когда он готов" /></p>
+<p>Сообщение вверху сообщает, что происходит, например <bdi class="ui">Выровняйте чек и держите неподвижно...</bdi> или <bdi class="ui">Наведите на чек на контрастном фоне</bdi>.</p>
+<h2 id="capture-modes">Режимы съёмки</h2>
+<p>Режим определяет, что происходит, когда рамка становится зелёной. Выберите его в <bdi class="ui">Настройки</bdi> › <bdi class="ui">Съёмка и ИИ</bdi> › <bdi class="ui">Режим съёмки</bdi>.</p>
+<table>
+<thead>
+<tr>
+<th>Режим</th>
+<th>Когда рамка зелёная</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Быстрый авто</bdi></td>
+<td>Чек сразу снимается и сохраняется; сканирование продолжается</td>
+</tr>
+<tr>
+<td><bdi class="ui">Быстрый ручной</bdi></td>
+<td>Приложение ждёт, пока вы нажмёте кнопку съёмки, затем сразу сохраняет чек</td>
+</tr>
+<tr>
+<td><bdi class="ui">С проверкой</bdi></td>
+<td>Открывается экран <a href="#review">проверки</a>: OK сохраняет чек, <bdi class="ui">Отмена</bdi> отменяет его, и сканирование возобновляется</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">С проверкой</bdi> — режим по умолчанию: он самый надёжный, когда считанные данные нужно проверить сразу.</p>
+<h2>Импорт изображений</h2>
+<p>Нажмите «Импорт» (1) и выберите одну или несколько фотографий. Каждое изображение обрезается и считывается так же, как чек, снятый камерой. Если вы импортируете одно изображение, откроется его карточка, иначе — список.</p>
+<h2>Советы для хорошего снимка</h2>
+<ul>
+<li>Положите чек на тёмную ровную поверхность: край бумаги так распознаётся легче.</li>
+<li>Разгладьте сгибы и избегайте бликов и теней на тексте; при слабом освещении используйте фонарик.</li>
+<li>Снимайте чек целиком, не обрезая заголовок и итоговую сумму.</li>
+<li>Держите устройство неподвижно, пока рамка не станет зелёной.</li>
+</ul>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="capture-settings">Настройки съёмки</h1>
+<p>В <bdi class="ui">Настройки</bdi> › <bdi class="ui">Съёмка и ИИ</bdi> вы выбираете, как работает сканирование. После каждого изменения нажимайте <bdi class="ui">✓ Сохранить настройки</bdi>.</p>
+<h2>Режим</h2>
+<p>Что происходит, когда рамка становится зелёной: см. <a href="#capture-modes">Режимы съёмки</a>.</p>
+<h2>Уровень съёмки</h2>
+<p>Сколько работы выполняет приложение при каждом снимке. Меньше работы — быстрее съёмка.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="Четыре уровня: 1 только изображение, 2 ещё и очищенное изображение, 3 ещё и основные данные, 4 ещё и позиции" /></p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Уровень</th>
+<th>Что вы получаете</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">Только исходное изображение</bdi></td>
+<td>Обрезанный, выровненный чек без считывания данных. В списке отображается как <bdi class="ui">Только изображение</bdi></td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">Исходное + очищенное изображение</bdi></td>
+<td>Ещё и очищенная версия на белом фоне: её легче читать, она подходит для PDF</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">Изображения + основные данные</bdi></td>
+<td>Ещё и сумма, дата и продавец, считанные с чека (по умолчанию)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">Изображения + все данные</bdi></td>
+<td>Ещё и <a href="#items">купленные позиции</a> с ценой и категорией</td>
+</tr>
+</tbody>
+</table>
+<p>Чек, снятый на низком уровне, можно считать позже с помощью <a href="#rescan">повторного сканирования</a>.</p>
+<h2>Разрешение изображения</h2>
+<table>
+<thead>
+<tr>
+<th>Разрешение</th>
+<th>Когда выбирать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Высокое (2560 px)</bdi></td>
+<td>Мелкий шрифт или длинные чеки (по умолчанию)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Среднее (1920 px)</bdi></td>
+<td>Хороший баланс между скоростью и разборчивостью</td>
+</tr>
+<tr>
+<td><bdi class="ui">Низкое (1280 px)</bdi></td>
+<td>Самое быстрое и лёгкое; мелкий шрифт может читаться хуже</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="review">Проверка и исправление</h1>
+<p>В режиме <bdi class="ui">С проверкой</bdi> после каждого снимка открывается экран <bdi class="ui">Подтвердить чек</bdi>. Вверху вы видите миниатюру, порядковый номер, время съёмки и использованный распознаватель, а также результат:</p>
+<ul>
+<li><bdi class="ui">Проверено</bdi>: основные данные считаны уверенно;</li>
+<li><bdi class="ui">Проверить</bdi>: хотя бы одно значение, обычно сумму или дату, нужно проверить.</li>
+</ul>
+<h2>Поля</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Итоговая сумма</bdi></td>
+<td>Уплаченная итоговая сумма. Десятичную часть можно писать через запятую или точку</td>
+</tr>
+<tr>
+<td><bdi class="ui">Дата чека</bdi></td>
+<td>Дата, напечатанная на чеке</td>
+</tr>
+<tr>
+<td><bdi class="ui">Продавец</bdi></td>
+<td>Название магазина или компании</td>
+</tr>
+<tr>
+<td><bdi class="ui">Категория</bdi></td>
+<td>Только в карточке: произвольная метка для всего чека, например категория расходов</td>
+</tr>
+<tr>
+<td><bdi class="ui">Заметки</bdi></td>
+<td>Произвольная заметка, например причина расхода</td>
+</tr>
+</tbody>
+</table>
+<p>Исправьте нужное, затем нажмите <strong>OK</strong>, чтобы сохранить, или <bdi class="ui">Отмена</bdi>, чтобы отменить чек и возобновить сканирование.</p>
+<p>Те же поля можно изменить в любой момент в <a href="#receipt-detail">карточке</a> чека.</p>
+<h2>Когда считывания недостаточно</h2>
+<p>Если чек имеет статус <bdi class="ui">Проверить</bdi> и вы настроили облачный ИИ-распознаватель, откройте карточку и нажмите <bdi class="ui">Повторить с ИИ</bdi>: изображение будет отправлено выбранному провайдеру, а поля обновятся. Нужно подключение к сети. См. <a href="#recognition">Распознавание</a>.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="items">Позиции и категории</h1>
+<p>На уровне <bdi class="ui">Изображения + все данные</bdi> приложение считывает и строки чека: для каждой позиции — описание, цену и категорию. Они находятся в разделе <bdi class="ui">Купленные товары</bdi> на экране проверки и в карточке.</p>
+<ul>
+<li>Нажмите на строку, чтобы исправить описание, цену или категорию.</li>
+<li><bdi class="ui">Добавить товар</bdi> добавляет строку, которую считывание пропустило.</li>
+<li>Под списком показана сумма позиций. Если она не совпадает с полем <bdi class="ui">Итоговая сумма</bdi>, появляется предупреждение: обычно не хватает строки или неверно считана цена.</li>
+</ul>
+<h2>Категории</h2>
+<p>Список категорий фиксирован и переведён на язык приложения:</p>
+<p><bdi class="ui">Продукты</bdi> · <bdi class="ui">Напитки</bdi> · <bdi class="ui">Бытовая химия</bdi> · <bdi class="ui">Личная гигиена</bdi> · <bdi class="ui">Здоровье</bdi> · <bdi class="ui">Одежда</bdi> · <bdi class="ui">Дом и интерьер</bdi> · <bdi class="ui">Электроника</bdi> · <bdi class="ui">Транспорт и топливо</bdi> · <bdi class="ui">Общественное питание</bdi> · <bdi class="ui">Прочее</bdi></p>
+<p>Позиция, которую не удалось классифицировать, остаётся <bdi class="ui">Без категории</bdi>.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="archive">Архив чеков</h1>
+<p>В разделе <bdi class="ui">Чеки</bdi> перечислены все сохранённые чеки, самые свежие — первыми.</p>
+<h2>Поиск и фильтры</h2>
+<ul>
+<li><p>Поле поиска находит порядковый номер, продавца или текст заметок.</p>
+</li>
+<li><p>Фильтр по статусу показывает <bdi class="ui">Все</bdi>, <bdi class="ui">Проверить</bdi>, <bdi class="ui">Проверено</bdi>, <bdi class="ui">E-mail отправлен</bdi> или <bdi class="ui">E-mail не отправлен</bdi>.</p>
+</li>
+<li><p><bdi class="ui">📅 Фильтры дат</bdi> открывает фильтры <bdi class="ui">Дата чека</bdi> и <bdi class="ui">Дата съёмки</bdi>: отметьте флажок рядом с каждой датой, которую хотите использовать. <bdi class="ui">Сбросить фильтры дат</bdi> снимает их все.</p>
+</li>
+</ul>
+<h2>Работа с несколькими чеками</h2>
+<p>Выберите чеки флажком рядом с каждым или все сразу флажком вверху списка, затем используйте <bdi class="ui">✉ E-mail</bdi>, <bdi class="ui">↻ Повторить</bdi> или <bdi class="ui">🗑 Удалить</bdi>.</p>
+<h2 id="receipt-detail">Карточка чека</h2>
+<p>Нажмите на чек, чтобы открыть его карточку.</p>
+<ul>
+<li><strong>Изображение</strong>: кнопка над изображением переключает между <bdi class="ui">✨ Очищенное</bdi> и <bdi class="ui">📷 Оригинал</bdi>. <bdi class="ui">🔍 Масштаб</bdi> открывает его на весь экран: <bdi class="ui">Сведите/разведите пальцы для масштаба · Двойное касание для быстрого зума</bdi>.</li>
+<li><strong>Данные</strong>: исправьте поля, как при <a href="#review">проверке</a>, и нажмите <bdi class="ui">Сохранить</bdi>.</li>
+<li><strong>Позиции</strong>: см. <a href="#items">Позиции и категории</a>.</li>
+<li><strong>Действия</strong>: <bdi class="ui">Повторить с ИИ</bdi>, <bdi class="ui">Поделиться PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">Отправить e-mail</bdi> (<a href="#send-email">e-mail</a>) и <bdi class="ui">Удалить</bdi>.</li>
+</ul>
+<h2 id="rescan">Повторное сканирование</h2>
+<p>Заново считывает выбранные чеки выбранным вами распознавателем, например после съёмки на уровне <bdi class="ui">Только исходное изображение</bdi> или чтобы попробовать ИИ-провайдера. Выберите чеки, нажмите <bdi class="ui">↻ Повторить</bdi>, выберите <bdi class="ui">Провайдер распознавания</bdi> и подтвердите с помощью <bdi class="ui">Распознать</bdi>. Ход выполнения показывается по каждому чеку, остановить можно кнопкой <bdi class="ui">Отмена</bdi>: уже обработанные чеки остаются обновлёнными.</p>
+<h2 id="delete">Удаление</h2>
+<p><bdi class="ui">🗑 Удалить</bdi> удаляет выбранные чеки вместе с изображениями после подтверждения. В карточке <bdi class="ui">Удалить</bdi> удаляет только открытый чек.</p>
+<p>Вместе с чеком удаляются его изображения, его PDF-файл и копии в архиве сеансов; вместе с последним чеком завершённого сеанса удаляется вся папка сеанса. Остаются PDF-файлы с несколькими чеками, уже экспортированные .zip-файлы, диагностические данные сеанса, в котором есть другие чеки, и всё, что вы уже отправили или которым поделились.</p>
+<p>При запуске приложение также удаляет файлы, оставшиеся без чека, например после удалений в предыдущих версиях или отменённых съёмок. Затрагивается только то, что не изменялось не менее часа; PDF-файлы с несколькими чеками и экспортированные .zip-файлы сохраняются.</p>
+<p>Удаление необратимо: корзины нет.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="recognition">Распознавание</h1>
+<p>Распознавание считывает сумму, дату, продавца и, при необходимости, позиции. Настройте его в <bdi class="ui">Настройки</bdi> › <bdi class="ui">Распознавание ИИ</bdi>: вверху выберите провайдера, ниже задайте его параметры. Нажмите <bdi class="ui">✓ Сохранить настройки</bdi>, чтобы подтвердить.</p>
+<h2>На устройстве или в облаке</h2>
+<table>
+<thead>
+<tr>
+<th>Провайдер</th>
+<th>Где работает</th>
+<th>Сеть</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Офлайн · ML-модель чеков (рекомендуется)</bdi></td>
+<td>На устройстве, с моделями, обученными на чеках</td>
+<td>Нет</td>
+</tr>
+<tr>
+<td><bdi class="ui">Офлайн · Системный OCR + парсер</bdi></td>
+<td>На устройстве, с помощью считывания текста средствами операционной системы</td>
+<td>Нет</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>В облаке провайдера</td>
+<td>Да</td>
+</tr>
+<tr>
+<td><bdi class="ui">Пользовательский эндпоинт (OpenAI-совместимый)</bdi></td>
+<td>На вашем совместимом сервере, только HTTPS</td>
+<td>Да</td>
+</tr>
+</tbody>
+</table>
+<p>Облачные провайдеры получают изображение чека и обычно лучше читают мятые или выцветшие чеки. Им нужен API-ключ: <bdi class="ui">Получить API-ключ на сайте провайдера</bdi> открывает в браузере страницу провайдера, где его можно получить. Поле модели можно оставить пустым, чтобы использовать рекомендованную.</p>
+<p><bdi class="ui">🔌 Проверить распознаватель</bdi> проверяет, что ключ и модель работают.</p>
+<h2 id="ai-mode">Когда использовать ИИ</h2>
+<p><bdi class="ui">Режим каскада Офлайн ↔ Облачный ИИ</bdi> определяет, как взаимодействуют устройство и облако:</p>
+<table>
+<thead>
+<tr>
+<th>Выбор</th>
+<th>Поведение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">На устройстве, ИИ по запросу</bdi></td>
+<td><bdi class="ui">Распознаёт локально (ONNX ML / OCR); для сомнительных чеков можно нажать «Повторить с ИИ».</bdi> (по умолчанию)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Только на устройстве</bdi></td>
+<td><bdi class="ui">Ни одно изображение чека не покидает телефон или ПК.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Авто-ИИ для сомнительных (Каскад)</bdi></td>
+<td><bdi class="ui">Сначала анализирует локально; только чеки с неточной суммой или датой сразу передаются в облачный ИИ.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Всегда ИИ, локально при недоступности (Основной)</bdi></td>
+<td><bdi class="ui">Каждый обрезанный чек сразу отправляется в облачный ИИ; локальный режим только без сети.</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>При <bdi class="ui">Только на устройстве</bdi> ни одно изображение не покидает устройство, даже если вы нажмёте <bdi class="ui">Повторить с ИИ</bdi>.</p>
+<h2 id="offline-parameters">Параметры распознавания на устройстве</h2>
+<p>При выборе провайдера на устройстве появляются эти параметры. <bdi class="ui">Сбросить настройки</bdi> возвращает им всем исходные значения.</p>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Порог неуверенности</td>
+<td>Ниже этой достоверности чек считается <bdi class="ui">проверить</bdi> и, при автоматическом ИИ для неуверенных чеков, отправляется в облако</td>
+</tr>
+<tr>
+<td><bdi class="ui">Автоматически обрезать чек</bdi></td>
+<td>Вырезает чек из фона; если отключить, сохраняется всё изображение</td>
+</tr>
+<tr>
+<td>Минимальная достоверность для обрезки</td>
+<td>Насколько надёжной должна быть обрезка, чтобы её применили</td>
+</tr>
+<tr>
+<td><bdi class="ui">OCR по очищенному изображению</bdi></td>
+<td>Считывает текст с очищенного изображения вместо оригинала</td>
+</tr>
+<tr>
+<td><bdi class="ui">Запоминать проверенных продавцов</bdi></td>
+<td>Легче распознаёт продавцов, которых вы уже подтвердили</td>
+</tr>
+<tr>
+<td><bdi class="ui">Использовать ML-модели, если данных не хватает</bdi></td>
+<td>Использует ML-модели для поиска данных, которые не нашло считывание текста</td>
+</tr>
+<tr>
+<td>Минимальная достоверность ML-полей</td>
+<td>Насколько надёжным должно быть значение, найденное ML-моделями, чтобы его использовали</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>В карточке чека <bdi class="ui">Поделиться PDF</bdi> создаёт PDF и открывает системное меню «Поделиться» телефона: файл можно сохранить, распечатать или отправить через другое приложение.</p>
+<p>PDF-файлы, прикрепляемые к письмам, следуют настройкам в <bdi class="ui">Настройки</bdi> › <bdi class="ui">Создание PDF</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Настройка</th>
+<th>Варианты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Формат PDF для отправки по e-mail</bdi></td>
+<td><bdi class="ui">Один PDF на чек</bdi> или <bdi class="ui">Одна страница на чек (единый PDF)</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Включать распознанные поля в PDF</bdi></td>
+<td><bdi class="ui">Если отключено, страница PDF будет содержать только изображение чека.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Изображение чека в PDF для e-mail</bdi></td>
+<td><bdi class="ui">Только очищенное изображение (белый фон)</bdi> (по умолчанию), <bdi class="ui">Только оригинал</bdi>, <bdi class="ui">Оба изображения (очищенное + оригинал)</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Очищенное изображение есть только у чеков, снятых на уровне <bdi class="ui">Исходное + очищенное изображение</bdi> или выше; в остальных случаях в PDF попадает оригинал.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="email">Отправка по e-mail</h1>
+<p>LiveReceipt отправляет чеки в виде PDF-вложений прямо из вашего почтового ящика. Перед отправкой выберите подключение, а затем, при желании, настройте тему и текст.</p>
+<h2 id="email-connection">Подключение</h2>
+<p>В <bdi class="ui">Настройки</bdi> › <bdi class="ui">Отправка</bdi> вверху выберите <bdi class="ui">Способ отправки писем</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>Как работает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>Вход с учётной записью Microsoft: пароль не сохраняется</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>Вход с аккаунтом Google: пароль не сохраняется</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi>, iCloud, Yahoo, Outlook и другие провайдеры из списка</td>
+<td>Серверы уже заполнены: введите имя пользователя и пароль приложения, созданный вашим провайдером</td>
+</tr>
+<tr>
+<td><bdi class="ui">Другой SMTP</bdi></td>
+<td>Сервер, порт и защиту вы вводите сами, например для корпоративной или сертифицированной почты</td>
+</tr>
+<tr>
+<td><bdi class="ui">Отправка ОС</bdi></td>
+<td>Прямой отправки нет: PDF передаётся операционной системе, а отправляете вы его в удобном приложении</td>
+</tr>
+</tbody>
+</table>
+<p>При входе через Microsoft приложение копирует код и открывает страницу входа в окне внутри приложения: вставьте код, войдите и вернитесь в приложение.</p>
+<p>Пароли хранятся на устройстве в зашифрованном виде. <bdi class="ui">🔌 Проверить отправку почты</bdi> проверяет подключение и отправляет тестовое сообщение.</p>
+<p>В этом же разделе задаётся получатель по умолчанию. Если оставить поле пустым, адрес запрашивается при каждой отправке.</p>
+<h2 id="email-templates">Тема и текст</h2>
+<p>В <bdi class="ui">Настройки</bdi> › <bdi class="ui">Составление писем</bdi> есть два шаблона: для отправки одного чека и для групповой отправки. Нажмите <bdi class="ui">✏ Изменить</bdi>, чтобы изменить их. Теги в фигурных скобках заменяются при отправке сообщения:</p>
+<table>
+<thead>
+<tr>
+<th>Тег</th>
+<th>Заменяется на</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">Дата чека</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">Распознанная сумма</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">Название продавца</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">Порядковый номер чека</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">Количество чеков</bdi>, при групповой отправке</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">Общая сумма</bdi>, при групповой отправке</td>
+</tr>
+</tbody>
+</table>
+<p>В редакторе нажмите на тег, чтобы вставить его в место, где находится курсор.</p>
+<h2 id="send-email">Отправка</h2>
+<ul>
+<li><strong>Один чек</strong>: в карточке нажмите <bdi class="ui">Отправить e-mail</bdi>.</li>
+<li><strong>Несколько чеков</strong>: выберите их в списке и нажмите <bdi class="ui">✉ E-mail</bdi>.</li>
+</ul>
+<p>Для групповой отправки выберите <bdi class="ui">Режим пакетной отправки</bdi>: <bdi class="ui">1 общее письмо со всеми PDF-вложениями</bdi> или <bdi class="ui">Отдельное письмо для каждого чека</bdi>. PDF-файлы следуют настройкам из главы <a href="#pdf">PDF</a>.</p>
+<p>После отправки чек отображается как <bdi class="ui">E-mail отправлен</bdi>. Если отправка не удалась, чек отображается как <bdi class="ui">Ошибка отправки</bdi>, и можно повторить попытку; когда некоторые чеки <bdi class="ui">В очереди</bdi>, в списке появляется кнопка 🔄 для их повторной отправки.</p>
+<p>Для отправки нужно подключение к сети.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="privacy">Данные и конфиденциальность</h1>
+<h2>Что остаётся на устройстве</h2>
+<p>Чеки, изображения, считанные данные, настройки и пароли остаются на устройстве. Пароли и ключи хранятся в зашифрованном виде. У LiveReceipt нет собственного онлайн-сервиса. В приложении нет рекламы, и разработчик не получает собственной статистики о вашем использовании. Однако некоторые встроенные компоненты отправляют технические данные: Google ML Kit, распознающий текст на устройстве, передаёт Google сведения об устройстве, приложении, производительности и диагностике; Microsoft ONNX Runtime может передавать Microsoft технические данные об использовании.</p>
+<h2>Что покидает устройство</h2>
+<table>
+<thead>
+<tr>
+<th>Когда</th>
+<th>Что отправляется</th>
+<th>Кому</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Распознавание облачным провайдером, <bdi class="ui">Повторить с ИИ</bdi> или повторное сканирование с ИИ</td>
+<td>Изображение чека</td>
+<td>Выбранному вами ИИ-провайдеру</td>
+</tr>
+<tr>
+<td>Отправка по e-mail</td>
+<td>PDF-файлы и текст сообщения</td>
+<td>Вашей почтовой службе и получателю</td>
+</tr>
+<tr>
+<td>Вход через Microsoft или Google</td>
+<td>Ваши данные для входа, вводимые на странице провайдера</td>
+<td>Microsoft или Google</td>
+</tr>
+</tbody>
+</table>
+<p>При <bdi class="ui">Только на устройстве</bdi> и <bdi class="ui">Отправка ОС</bdi> само приложение не отправляет по сети ни чеки, ни считанные данные; описанные выше технические данные компонентов по-прежнему возможны.</p>
+<h2 id="diagnostics">Архив сеансов и диагностика</h2>
+<p>Каждое сканирование — это сеанс. В <bdi class="ui">Настройки</bdi> › <bdi class="ui">Архив и отладка</bdi> вы выбираете, сколько данных каждого сеанса сохранять:</p>
+<table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Что сохраняется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Чеки и журнал (по умолчанию, лёгкий)</bdi></td>
+<td><bdi class="ui">Сохраняет выровненные фрагменты, снимок session.json с правками и журнал событий diagnostics.jsonl (~1–3 МБ на сессию).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">С промежуточными этапами распознавания</bdi></td>
+<td><bdi class="ui">Также сохраняет исходный полный кадр и 6 визуальных карт каждого снимка даже при отмене (~5–15 МБ).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Кадры отладки (для SessionReplay на ПК)</bdi></td>
+<td><bdi class="ui">Дополнительно записывает все живые кадры камеры в frames/frames.jsonl для воспроизведения сессии на ПК через SessionReplay (~15–40 МБ).</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Более высокие уровни нужны только для анализа проблем распознавания и занимают много места.</p>
+<p><bdi class="ui">📦 Экспортировать весь архив (.zip)</bdi> создаёт .zip-архив всех сеансов, которым можно поделиться, если вас попросят помочь проанализировать проблему. Он содержит изображения чеков: передавайте его только тем, кому нужно их видеть.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">Решение проблем</h1>
+<p><strong>Рамка не становится зелёной.</strong>
+Чек не выделяется на фоне или движется. Положите его на тёмную ровную поверхность, снимайте целиком и держите устройство неподвижно. При слабом освещении включите фонарик.</p>
+<p><strong>Рамка обрезает часть чека.</strong>
+Немного отодвиньте устройство, чтобы вокруг каждого края был фон. Для очень длинных чеков снимайте с разрешением <bdi class="ui">Высокое (2560 px)</bdi>.</p>
+<p><strong>Сумма или дата неверны.</strong>
+Исправьте их при проверке или в карточке. Если это случается часто, попробуйте <bdi class="ui">Повторить с ИИ</bdi>, выберите облачного провайдера или увеличьте <a href="#capture-settings">разрешение</a>.</p>
+<p><strong>Съёмка идёт медленно.</strong>
+Выберите более низкий <a href="#capture-settings">уровень съёмки</a> или более низкое разрешение. Чеки, снятые с минимальной обработкой, можно считать позже.</p>
+<p><strong>Кнопка <bdi class="ui">Повторить с ИИ</bdi> ничего не делает или выдаёт ошибку.</strong>
+Нужны подключение к сети и облачный провайдер с действующим ключом: проверьте его с помощью <bdi class="ui">🔌 Проверить распознаватель</bdi>. При <bdi class="ui">Только на устройстве</bdi> ИИ никогда не используется.</p>
+<p><strong>Письмо не отправляется.</strong>
+Проверьте подключение с помощью <bdi class="ui">🔌 Проверить отправку почты</bdi>. Для Gmail, iCloud, Yahoo и многих других провайдеров нужен пароль приложения, а не обычный пароль от почтового ящика. Проверьте также сеть.</p>
+<p><strong>Сумма позиций не совпадает с итогом.</strong>
+Не хватает строки либо неверно считаны скидка или цена: исправьте <a href="#items">позиции</a> в карточке.</p>
+<p><strong>Камера не запускается.</strong>
+Предоставьте разрешение на камеру в системных настройках телефона и снова откройте приложение. Тем временем можно импортировать фотографии.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+<section class="chapter"><h1 id="platforms">Различия между смартфоном и компьютером</h1>
+<p>LiveReceipt существует в виде приложения для смартфона (Android) и настольного приложения для Windows, macOS и Linux. Функции одинаковы, со следующими различиями:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Смартфон</th>
+<th>Компьютер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Навигация</td>
+<td>Три вкладки внизу</td>
+<td>Боковая панель слева</td>
+</tr>
+<tr>
+<td>Съёмка</td>
+<td>Камера телефона, с фонариком</td>
+<td>Веб-камера, если есть</td>
+</tr>
+<tr>
+<td>Импорт</td>
+<td>Фотографии с телефона</td>
+<td>Файлы с диска</td>
+</tr>
+<tr>
+<td>Множественный выбор</td>
+<td>Флажки в списке: e-mail, повторное сканирование, удаление</td>
+<td><bdi class="ui">✉ Отправить сессию / список</bdi> отправляет показанный список</td>
+</tr>
+<tr>
+<td>Повторное сканирование выбранным распознавателем</td>
+<td>Да</td>
+<td>Нет: <bdi class="ui">🤖 Повторить с ИИ</bdi></td>
+</tr>
+<tr>
+<td>Масштабирование изображения</td>
+<td>Да, пальцами</td>
+<td>Нет</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Системное меню «Поделиться» телефона</td>
+<td>Открывается в программе просмотра PDF</td>
+</tr>
+<tr>
+<td>Вход через Microsoft</td>
+<td>Окно внутри приложения</td>
+<td>Системный браузер</td>
+</tr>
+<tr>
+<td>Руководство</td>
+<td>Кнопка <strong>?</strong> на каждом экране</td>
+<td><bdi class="ui">Руководство</bdi> на боковой панели и клавиша <strong>F1</strong></td>
+</tr>
+<tr>
+<td>Экспорт сеансов</td>
+<td>Весь архив одним .zip</td>
+<td>По одному сеансу, плюс папка</td>
+</tr>
+</tbody>
+</table>
+<p>Чеки не синхронизируются между устройствами: у каждого свой архив.</p>
+<p class="back"><a href="#contents">↑ Содержание</a></p></section>
+</main>
+</body>
+</html>

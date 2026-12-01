@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ja" dir="ltr" class="light desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; マニュアル</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/en/">← LiveReceipt</a> · <a href="./">Android</a> · <strong>Desktop</strong><br><a lang="ar" href="../ar/desktop.html">العربية</a> · <a lang="de" href="../de/desktop.html">Deutsch</a> · <a lang="en" href="../en/desktop.html">English</a> · <a lang="es" href="../es/desktop.html">Espa&#241;ol</a> · <a lang="fr" href="../fr/desktop.html">Fran&#231;ais</a> · <a lang="it" href="../it/desktop.html">Italiano</a> · <strong lang="ja">日本語</strong> · <a lang="ru" href="../ru/desktop.html">Русский</a> · <a lang="zh" href="../zh/desktop.html">中文</a></nav>
+<header><h1 class="manual-title">LiveReceipt · マニュアル</h1><p class="notice">この翻訳は人工知能によって作成されたもので、ネイティブスピーカーによる確認は受けていません。</p></header>
+<nav id="contents" class="toc"><h2>目次</h2><ol><li><a href="#getting-started">はじめに</a></li><li><a href="#capture">レシートを撮影する</a></li><li><a href="#capture-settings">撮影の設定</a></li><li><a href="#review">確認と修正</a></li><li><a href="#items">明細とカテゴリー</a></li><li><a href="#archive">レシートのアーカイブ</a></li><li><a href="#recognition">認識</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">メールで送信する</a></li><li><a href="#privacy">データとプライバシー</a></li><li><a href="#troubleshooting">トラブルシューティング</a></li><li><a href="#platforms">スマートフォンとデスクトップの違い</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">はじめに</h1>
+<p>LiveReceipt はレシートを撮影して切り抜き、金額・日付・店名を読み取って、端末内のアーカイブに保存します。保存したレシートは修正したり、PDF にして経費精算などのためにメールで送信したりできます。</p>
+<p>レシートの撮影と読み取りに必要なものはすべてアプリ内にあります。ネットワークが必要なのは、クラウド AI 認識エンジンを選んだ場合とメールを送信する場合だけです。</p>
+<h2>アプリの 3 つのセクション</h2>
+<p>左側のサイドバーに 3 つの項目があります。</p>
+<table>
+<thead>
+<tr>
+<th>セクション</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">スキャン</bdi></td>
+<td>カメラでレシートを撮影する、または画像を取り込む</td>
+</tr>
+<tr>
+<td><bdi class="ui">レシート</bdi></td>
+<td>保存したレシートの検索、確認、修正、送信、削除</td>
+</tr>
+<tr>
+<td><bdi class="ui">設定</bdi></td>
+<td>撮影方法、認識方法、送信方法、使用言語の設定</td>
+</tr>
+</tbody>
+</table>
+<h2>権限</h2>
+<p>デスクトップではウェブカメラは必須ではありません。ない場合は、ファイルからレシートを取り込みます。カメラを初めて起動するとき、オペレーティングシステムがウェブカメラの使用許可を求めることがあります。</p>
+<h2 id="language">言語</h2>
+<p>アプリは 9 つの言語に対応しています。変更するには、<bdi class="ui">設定</bdi> の <bdi class="ui">ローカライズ</bdi> セクションで言語を選び、<bdi class="ui">✓ 設定を保存</bdi> を押します。このマニュアルも選択した言語に従い、アラビア語では文章が右から左へ表示されます。</p>
+<h2>このマニュアルを開く</h2>
+<p>サイドバーの <bdi class="ui">マニュアル</bdi> または <strong>F1</strong> キーを押すと、現在のセクションの説明の位置でマニュアルが開きます。<bdi class="ui">ブラウザーで開く</bdi> を押すとブラウザーで開き、テキストの検索や印刷ができます。</p>
+<p>このマニュアルはネットワークがなくても利用できます。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="capture">レシートを撮影する</h1>
+<p>下部に 3 つのボタンがあります。</p>
+<table>
+<thead>
+<tr>
+<th>ボタン</th>
+<th>機能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">🖼 ファイル読込</bdi></td>
+<td>ディスクからレシート画像を 1 枚以上読み込みます</td>
+</tr>
+<tr>
+<td><bdi class="ui">▶ カメラ開始</bdi></td>
+<td>ウェブカメラを起動します。<bdi class="ui">■ カメラ停止</bdi> で停止します</td>
+</tr>
+<tr>
+<td><bdi class="ui">📷 撮影</bdi></td>
+<td>枠が緑色のときにレシートを撮影します</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><bdi class="ui">▶ カメラ開始</bdi> を押します。</li>
+<li>紙と対照的な色の背景の上で、レシート全体をウェブカメラに見せます。</li>
+<li>レシートが安定すると、枠が<strong>緑色</strong>になります。</li>
+<li><a href="#capture-modes">撮影モード</a>に応じて、レシートは自動で、確認の後に、または <bdi class="ui">📷 撮影</bdi> を押したときに撮影されます。</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="アプリがレシートの位置を合わせている間はオレンジ色の枠、準備ができると緑色の枠" /></p>
+<p>上部のメッセージで状況が分かります。例：<bdi class="ui">レシートを合わせて動かさないでください...</bdi>、<bdi class="ui">コントラストのある背景の上でレシートを枠に合わせてください</bdi>。</p>
+<h2 id="capture-modes">撮影モード</h2>
+<p>モードは、枠が緑色になったときの動作を決めます。<bdi class="ui">設定</bdi> › <bdi class="ui">撮影と認識</bdi> › <bdi class="ui">撮影モード</bdi> で選びます。</p>
+<table>
+<thead>
+<tr>
+<th>モード</th>
+<th>枠が緑色のとき</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">クイック自動</bdi></td>
+<td>レシートは撮影されてすぐに保存され、スキャンは続行されます</td>
+</tr>
+<tr>
+<td><bdi class="ui">クイック手動</bdi></td>
+<td>アプリは撮影ボタンが押されるのを待ち、そのまま保存します</td>
+</tr>
+<tr>
+<td><bdi class="ui">確認付き</bdi></td>
+<td><a href="#review">確認</a>画面が開きます。OK でレシートを保存、<bdi class="ui">キャンセル</bdi> で破棄してスキャンを再開します</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">確認付き</bdi> が既定のモードです。読み取ったデータをすぐに確認する必要がある場合に最も安全です。</p>
+<h2>画像を取り込む</h2>
+<p><bdi class="ui">🖼 ファイル読込</bdi> を押して、ファイルを 1 つ以上選びます。各画像はウェブカメラで撮影したレシートと同様に切り抜かれ、読み取られます。</p>
+<h2>きれいに撮影するコツ</h2>
+<ul>
+<li>レシートは暗く均一な面の上に置きます。紙の縁が認識されやすくなります。</li>
+<li>折り目を伸ばし、文字への光の反射や影を避けます。暗い場所ではライトを使います。</li>
+<li>ヘッダーや合計が切れないように、レシート全体を枠に収めます。</li>
+<li>枠が緑色になるまで、端末を動かさずに持ちます。</li>
+</ul>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="capture-settings">撮影の設定</h1>
+<p><bdi class="ui">設定</bdi> › <bdi class="ui">撮影と認識</bdi> で、スキャンの動作を選びます。変更するたびに <bdi class="ui">✓ 設定を保存</bdi> を押してください。</p>
+<h2>モード</h2>
+<p>枠が緑色になったときの動作については、<a href="#capture-modes">撮影モード</a>を参照してください。</p>
+<h2>撮影レベル</h2>
+<p>撮影のたびにアプリが行う処理の量です。処理が少ないほど、撮影は速くなります。</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="4 つのレベル：1 画像のみ、2 クリーン画像も、3 基本データも、4 明細も" /></p>
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>レベル</th>
+<th>得られるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">元の画像のみ</bdi></td>
+<td>切り抜いて補正したレシート。データは読み取りません。一覧では <bdi class="ui">画像のみ</bdi> と表示されます</td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">元の画像 + 補正画像</bdi></td>
+<td>白い背景のクリーンなバージョンも作成します。読みやすく、PDF に適しています</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">画像 + 基本データ</bdi></td>
+<td>レシートから読み取った金額、日付、店名も得られます（既定）</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">画像 + 全データ</bdi></td>
+<td>価格とカテゴリー付きの<a href="#items">購入明細</a>も得られます</td>
+</tr>
+</tbody>
+</table>
+<p>低いレベルで撮影したレシートは、後で<a href="#rescan">再スキャン</a>して読み取ることができます。</p>
+<h2>画像の解像度</h2>
+<table>
+<thead>
+<tr>
+<th>解像度</th>
+<th>選ぶ場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">高 (2560 px)</bdi></td>
+<td>小さい文字や長いレシート（既定）</td>
+</tr>
+<tr>
+<td><bdi class="ui">中 (1920 px)</bdi></td>
+<td>速度と読みやすさのバランスが良い設定</td>
+</tr>
+<tr>
+<td><bdi class="ui">低 (1280 px)</bdi></td>
+<td>最も速くて軽い設定。小さい文字は読み取りにくくなることがあります</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="review">確認と修正</h1>
+<p><bdi class="ui">確認付き</bdi> モードでは、撮影のたびに <bdi class="ui">レシートを確認</bdi> 画面が開きます。上部にサムネイル、連番、撮影時刻、使用した認識エンジンと、その結果が表示されます。</p>
+<ul>
+<li><bdi class="ui">確認済み</bdi>：主要なデータを確信を持って読み取れた状態</li>
+<li><bdi class="ui">要確認</bdi>：少なくとも 1 つの値（通常は金額か日付）の確認が必要な状態</li>
+</ul>
+<h2>各フィールド</h2>
+<table>
+<thead>
+<tr>
+<th>フィールド</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">合計金額</bdi></td>
+<td>支払った合計金額。小数はカンマでもドットでも入力できます</td>
+</tr>
+<tr>
+<td><bdi class="ui">レシート日付</bdi></td>
+<td>レシートに印字されている日付</td>
+</tr>
+<tr>
+<td><bdi class="ui">店舗名</bdi></td>
+<td>店または会社の名前</td>
+</tr>
+<tr>
+<td><bdi class="ui">カテゴリ</bdi></td>
+<td>詳細画面のみ。レシート全体に付ける自由なラベル（例：経費精算のカテゴリー）</td>
+</tr>
+<tr>
+<td><bdi class="ui">メモ</bdi></td>
+<td>自由なメモ（例：支出の理由）</td>
+</tr>
+</tbody>
+</table>
+<p>必要な箇所を修正してから、<strong>OK</strong> で保存するか、<bdi class="ui">キャンセル</bdi> でレシートを破棄してスキャンを再開します。</p>
+<p>同じフィールドは、レシートの<a href="#receipt-detail">詳細</a>からいつでも変更できます。</p>
+<h2>読み取りだけでは不十分なとき</h2>
+<p>レシートが <bdi class="ui">要確認</bdi> で、クラウド AI 認識エンジンを設定している場合は、詳細を開いて <bdi class="ui">AIで再試行</bdi> を押してください。画像が選択したプロバイダーに送信され、フィールドが更新されます。ネットワーク接続が必要です。<a href="#recognition">認識</a>を参照してください。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="items">明細とカテゴリー</h1>
+<p><bdi class="ui">画像 + 全データ</bdi> レベルでは、アプリはレシートの各行も読み取ります。明細ごとに説明、価格、カテゴリーが得られます。確認画面と詳細画面の <bdi class="ui">購入品</bdi> セクションで確認できます。</p>
+<ul>
+<li>行をタップすると、説明、価格、カテゴリーを修正できます。</li>
+<li><bdi class="ui">品目を追加</bdi> で、読み取りで漏れた行を追加できます。</li>
+<li>一覧の下に明細の合計が表示されます。<bdi class="ui">合計金額</bdi> と一致しない場合は警告が表示されます。たいていは行が欠けているか、価格を読み誤っています。</li>
+</ul>
+<h2>カテゴリー</h2>
+<p>カテゴリーの一覧は固定で、アプリの言語に翻訳されています。</p>
+<p><bdi class="ui">食料品</bdi> · <bdi class="ui">飲料</bdi> · <bdi class="ui">日用品・掃除</bdi> · <bdi class="ui">衛生・ケア</bdi> · <bdi class="ui">健康</bdi> · <bdi class="ui">衣類</bdi> · <bdi class="ui">家具・インテリア</bdi> · <bdi class="ui">電子機器</bdi> · <bdi class="ui">交通・燃料</bdi> · <bdi class="ui">外食</bdi> · <bdi class="ui">その他</bdi></p>
+<p>読み取りで分類できなかった明細は <bdi class="ui">カテゴリーなし</bdi> のままになります。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="archive">レシートのアーカイブ</h1>
+<p><bdi class="ui">レシート</bdi> セクションには、保存したすべてのレシートが新しい順に表示されます。</p>
+<h2>検索と絞り込み</h2>
+<ul>
+<li><p>検索ボックスでは、連番、店名、メモのテキストを検索できます。</p>
+</li>
+<li><p><bdi class="ui">すべて</bdi> と <bdi class="ui">要確認</bdi> のボタンで、すべてのレシートまたは確認が必要なものだけを表示します。</p>
+</li>
+</ul>
+<h2>複数のレシートを操作する</h2>
+<ul>
+<li><bdi class="ui">✉ セッション / 一覧を送信</bdi> は、一覧に表示されているレシートをメールで送信します。検索とフィルターで対象を選んでください。<a href="#send-email">送信</a>を参照してください。</li>
+<li><bdi class="ui">要確認</bdi> のレシートがある場合は、その数を示すボタンですべてをクラウド AI で再読み取りします。</li>
+</ul>
+<h2 id="receipt-detail">レシートの詳細</h2>
+<p>一覧でレシートを選ぶと、右側に詳細が表示されます。</p>
+<ul>
+<li><strong>データ</strong>：<a href="#review">確認</a>と同様にフィールドを修正し、<bdi class="ui">✓ 保存</bdi> を押します。日付は年-月-日の形式で入力します（例：2026-03-14）。</li>
+<li><strong>明細</strong>：<a href="#items">明細とカテゴリー</a>を参照してください。</li>
+<li><strong>操作</strong>：<bdi class="ui">🤖 AIで再試行</bdi>、<bdi class="ui">📄 PDFを作成して開く</bdi>（<a href="#pdf">PDF</a>）、<bdi class="ui">✉ PDFをメール送信</bdi>（<a href="#send-email">メール</a>）、<bdi class="ui">🗑 削除</bdi>。</li>
+</ul>
+<h2 id="rescan">再スキャン</h2>
+<p>デスクトップには、任意の認識エンジンによる再スキャンはありません。レシートを読み直すには、詳細画面の <bdi class="ui">🤖 AIで再試行</bdi>、または確認が必要なレシートをすべて読み直すボタンを使います。</p>
+<h2 id="delete">削除</h2>
+<p>詳細画面の <bdi class="ui">🗑 削除</bdi> は、開いているレシートを画像とともに、確認なしですぐに削除します。</p>
+<p>レシートを削除すると、その画像、PDF、セッションアーカイブ内のコピーも削除されます。終了したセッションの最後のレシートを削除すると、セッションのフォルダー全体が削除されます。複数のレシートをまとめた PDF、書き出し済みの .zip ファイル、ほかのレシートが残るセッションの診断データ、すでに送信または共有した内容は残ります。</p>
+<p>アプリは起動時に、レシートのなくなったファイルも削除します。たとえば以前のバージョンで削除した後や、撮影をキャンセルした後に残ったファイルです。対象は少なくとも1時間変更されていないものだけです。複数のレシートをまとめた PDF と書き出した .zip ファイルは残ります。</p>
+<p>削除は元に戻せません。ごみ箱はありません。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="recognition">認識</h1>
+<p>認識は、金額、日付、店名、そして必要に応じて明細を読み取ります。<bdi class="ui">設定</bdi> › <bdi class="ui">AI 認識エンジン</bdi> で設定します。上部でプロバイダーを選び、下でそのパラメーターを設定します。<bdi class="ui">✓ 設定を保存</bdi> を押して確定します。</p>
+<h2>端末内かクラウドか</h2>
+<table>
+<thead>
+<tr>
+<th>プロバイダー</th>
+<th>動作する場所</th>
+<th>ネットワーク</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">オフライン · レシートMLモデル（推奨）</bdi></td>
+<td>端末内。レシート向けに学習したモデルを使用</td>
+<td>不要</td>
+</tr>
+<tr>
+<td><bdi class="ui">オフライン · システムOCR + パーサー</bdi></td>
+<td>端末内。オペレーティングシステムのテキスト読み取りを使用</td>
+<td>不要</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>プロバイダーのクラウド</td>
+<td>必要</td>
+</tr>
+<tr>
+<td><bdi class="ui">カスタムエンドポイント（OpenAI互換）</bdi></td>
+<td>互換性のある自分のサーバー（HTTPS のみ）</td>
+<td>必要</td>
+</tr>
+</tbody>
+</table>
+<p>クラウドプロバイダーにはレシートの画像が送信され、折れたレシートや色あせたレシートを通常はより正確に読み取れます。API キーが必要です。<bdi class="ui">プロバイダーのサイトでAPIキーを取得</bdi> を押すと、キーを取得するプロバイダーのページがブラウザーで開きます。モデル欄は空のままにすると、推奨モデルが使用されます。</p>
+<p><bdi class="ui">🔌 認識テスト</bdi> で、キーとモデルが機能するかを確認できます。</p>
+<h2 id="ai-mode">AI を使うタイミング</h2>
+<p><bdi class="ui">オフライン ↔ クラウドAI カスケードモード</bdi> は、端末とクラウドの連携方法を決めます。</p>
+<table>
+<thead>
+<tr>
+<th>選択肢</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">端末内処理、必要時のみAI</bdi></td>
+<td><bdi class="ui">端末内（ONNX ML / OCR）で認識します。不確実なレシートは「AIで再試行」を押せます。</bdi>（既定）</td>
+</tr>
+<tr>
+<td><bdi class="ui">端末内のみ</bdi></td>
+<td><bdi class="ui">レシート画像がスマートフォンやPCの外部に送信されることはありません。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">不確実な場合のみ自動AI（カスケード）</bdi></td>
+<td><bdi class="ui">まず端末内で解析し、金額や日付が不確実なレシートのみ即座にクラウドAIへ連携します。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">常にAI、不可時は端末内（プライマリ）</bdi></td>
+<td><bdi class="ui">切り抜いたすべてのレシートを設定済みのクラウドAIへ送信し、オフライン時のみ端末内処理を使います。</bdi></td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">端末内のみ</bdi> では、<bdi class="ui">AIで再試行</bdi> を押しても、画像が端末の外に出ることはありません。</p>
+<h2 id="offline-parameters">端末内認識のパラメーター</h2>
+<p>端末内プロバイダーを選ぶと、これらのパラメーターが表示されます。<bdi class="ui">既定値に戻す</bdi> で、すべて初期値に戻ります。</p>
+<table>
+<thead>
+<tr>
+<th>パラメーター</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不確実性のしきい値</td>
+<td>この信頼度を下回ると、レシートは <bdi class="ui">要確認</bdi> になり、不確実なレシートに対する自動 AI が有効な場合はクラウドに送られます</td>
+</tr>
+<tr>
+<td><bdi class="ui">レシートを自動で切り抜く</bdi></td>
+<td>背景からレシートを切り抜きます。オフにすると画像全体が保持されます</td>
+</tr>
+<tr>
+<td>切り抜きの最小信頼度</td>
+<td>切り抜きを適用するために必要な確実さ</td>
+</tr>
+<tr>
+<td><bdi class="ui">補正後の画像で OCR</bdi></td>
+<td>元の画像ではなく、クリーン画像上のテキストを読み取ります</td>
+</tr>
+<tr>
+<td><bdi class="ui">確認済みの店舗を記憶する</bdi></td>
+<td>確認済みの店名を認識しやすくなります</td>
+</tr>
+<tr>
+<td><bdi class="ui">データ不足時は ML モデルで補完</bdi></td>
+<td>テキスト読み取りで見つからなかったデータを、ML モデルで探します</td>
+</tr>
+<tr>
+<td>ML フィールドの最小信頼度</td>
+<td>ML モデルが見つけた値を採用するために必要な確実さ</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>レシートの詳細から、<bdi class="ui">📄 PDFを作成して開く</bdi> で PDF を作成し、システムの PDF リーダーで開きます。</p>
+<p>メールに添付される PDF は、<bdi class="ui">設定</bdi> › <bdi class="ui">PDF構成</bdi> の設定に従います。</p>
+<table>
+<thead>
+<tr>
+<th>設定</th>
+<th>選択肢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">メール送信用のPDF形式</bdi></td>
+<td><bdi class="ui">レシートごとに1つのPDF</bdi>、または <bdi class="ui">1ページに1レシート（単一PDF）</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">認識した項目をPDFに含める</bdi></td>
+<td><bdi class="ui">無効にすると、PDFページにはレシート画像のみが含まれます。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">メールPDF内のレシート画像</bdi></td>
+<td><bdi class="ui">補正済み画像のみ（白背景）</bdi>（既定）、<bdi class="ui">オリジナル画像のみ</bdi>、<bdi class="ui">両方の画像（補正済み＋オリジナル）</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>クリーン画像は、<bdi class="ui">元の画像 + 補正画像</bdi> 以上のレベルで撮影したレシートにのみ存在します。それ以外では、元の画像が PDF に入ります。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="email">メールで送信する</h1>
+<p>LiveReceipt は、レシートを PDF 添付として、ご自身のメールボックスから直接送信します。送信前に接続を選び、必要なら件名と本文をカスタマイズします。</p>
+<h2 id="email-connection">接続</h2>
+<p><bdi class="ui">設定</bdi> › <bdi class="ui">送信</bdi> の上部で <bdi class="ui">メール送信方式</bdi> を選びます。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>仕組み</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>Microsoft アカウントでサインインします。パスワードは保存されません</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>Google アカウントでサインインします。パスワードは保存されません</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi>、iCloud、Yahoo、Outlook、および一覧のその他のプロバイダー</td>
+<td>サーバーはあらかじめ入力済みです。ユーザー名と、プロバイダーが生成したアプリパスワードを入力します</td>
+</tr>
+<tr>
+<td><bdi class="ui">カスタム SMTP</bdi></td>
+<td>サーバー、ポート、セキュリティを自分で入力します。会社メールや電子内容証明など向けです</td>
+</tr>
+<tr>
+<td><bdi class="ui">OS 共有</bdi></td>
+<td>直接送信しません。PDF をオペレーティングシステムに渡し、好みのアプリで送信します</td>
+</tr>
+</tbody>
+</table>
+<p>Microsoft サインインでは、アプリがコードをコピーし、ブラウザーでサインインページを開きます。コードを貼り付けてサインインします。</p>
+<p>パスワードは端末内に暗号化して保存されます。<bdi class="ui">🔌 メール送信テスト</bdi> で接続を確認し、テストメッセージを送信します。</p>
+<p>同じセクションで既定の宛先を設定します。空のままにすると、送信のたびにアドレスが求められます。</p>
+<h2 id="email-templates">件名と本文</h2>
+<p><bdi class="ui">設定</bdi> › <bdi class="ui">メール作成</bdi> には、単一レシート用と複数送信用の 2 つのテンプレートがあります。<bdi class="ui">✏ 編集</bdi> を押して編集します。中括弧内のタグは、メッセージ送信時に置き換えられます。</p>
+<table>
+<thead>
+<tr>
+<th>タグ</th>
+<th>置き換え後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">レシート日付</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">認識された金額</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">店舗名</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">レシート通し番号</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">レシート枚数</bdi>（複数送信時）</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">合計金額</bdi>（複数送信時）</td>
+</tr>
+</tbody>
+</table>
+<p>エディターでタグをタップすると、カーソル位置に挿入されます。</p>
+<h2 id="send-email">送信</h2>
+<ul>
+<li><strong>単一のレシート</strong>：詳細で <bdi class="ui">✉ PDFをメール送信</bdi> を押します。</li>
+<li><strong>複数のレシート</strong>：<bdi class="ui">✉ セッション / 一覧を送信</bdi> を押し、一覧に表示されているものを送信します。</li>
+</ul>
+<p>複数送信では <bdi class="ui">一括送信モード</bdi> を選びます。<bdi class="ui">すべての PDF を 1 通のまとめメールで送信</bdi>、または <bdi class="ui">レシートごとに 1 通ずつ個別送信</bdi>。<a href="#pdf">PDF</a> の章の設定に従います。</p>
+<p>送信後、レシートは <bdi class="ui">メール送信済み</bdi> と表示されます。失敗した場合は <bdi class="ui">メールエラー</bdi> と表示され、再試行できます。一部が <bdi class="ui">送信待ち</bdi> のときは、一覧に 🔄 ボタンが現れ、再送信できます。</p>
+<p>送信にはネットワーク接続が必要です。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="privacy">データとプライバシー</h1>
+<h2>端末に残るもの</h2>
+<p>レシート、画像、読み取ったデータ、設定、パスワードは端末に残ります。パスワードとキーは暗号化して保存されます。LiveReceipt に独自のオンラインサービスはなく、広告はなく、開発者が独自の利用統計を受け取ることもありません。ただし、組み込まれた一部のコンポーネントは技術データを送信します。端末上でテキストを読み取る Google ML Kit は、端末、アプリ、性能、診断に関する情報を Google に送信し、Microsoft ONNX Runtime は利用に関する技術データを Microsoft に送信することがあります。</p>
+<h2>端末から出るもの</h2>
+<table>
+<thead>
+<tr>
+<th>いつ</th>
+<th>送信されるもの</th>
+<th>送信先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>クラウドプロバイダーでの認識、<bdi class="ui">AIで再試行</bdi>、または AI による再スキャン</td>
+<td>レシートの画像</td>
+<td>選んだ AI プロバイダー</td>
+</tr>
+<tr>
+<td>メール送信</td>
+<td>PDF とメッセージ本文</td>
+<td>ご利用のメールサービスと宛先</td>
+</tr>
+<tr>
+<td>Microsoft または Google のサインイン</td>
+<td>プロバイダーのページで入力するサインイン情報</td>
+<td>Microsoft または Google</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">端末内のみ</bdi> と <bdi class="ui">OS 共有</bdi> では、アプリ自体はレシートも読み取ったデータもネットワークに送信しません。上記のコンポーネントの技術データは送信される可能性があります。</p>
+<h2 id="diagnostics">セッションアーカイブと診断</h2>
+<p>各スキャンが 1 つのセッションです。<bdi class="ui">設定</bdi> › <bdi class="ui">アーカイブとデバッグ</bdi> で、それぞれどの程度保持するかを選びます。</p>
+<table>
+<thead>
+<tr>
+<th>レベル</th>
+<th>保存される内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">レシートとログ（既定・軽量）</bdi></td>
+<td><bdi class="ui">補正済み切り抜き画像、修正を含む session.json、および diagnostics.jsonl イベントログを保存します（1セッション約1〜3 MB）。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">認識の中間ステージを含む</bdi></td>
+<td><bdi class="ui">キャンセルした場合でも、元のフルフレームと各撮影の6つの視覚マップ（反射率、テキストシード、ONNX/RANSAC候補、傾き補正、OCRフィールド）を保存します（約5〜15 MB）。</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">デバッグライブフレーム（PC用 SessionReplay向け）</bdi></td>
+<td><bdi class="ui">さらに、デスクトップの SessionReplay でセッション全体を再生できるよう、すべてのライブカメラフレームを frames/frames.jsonl に記録します（約15〜40 MB）。</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>高いレベルは認識の問題を分析するためだけのもので、多くの容量を使います。</p>
+<p><bdi class="ui">📦 セッションをエクスポート (.zip)</bdi> は選んだセッションの .zip アーカイブを作成し、<bdi class="ui">📂 セッションフォルダーを開く</bdi> はセッションが保存されているフォルダーを開きます。アーカイブにはレシート画像が含まれるため、見る必要がある相手にだけ共有してください。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">トラブルシューティング</h1>
+<p><strong>枠が緑色にならない。</strong>
+レシートが背景から目立たないか、動いています。暗い均一な面に置き、全体を枠に入れ、端末を静止させてください。暗い場所ではライトを点灯してください。</p>
+<p><strong>枠がレシートの一部を切っている。</strong>
+端末を少し遠ざけ、すべての辺の周囲に背景が入るようにします。非常に長いレシートは <bdi class="ui">高 (2560 px)</bdi> で撮影してください。</p>
+<p><strong>金額または日付が間違っている。</strong>
+確認または詳細で修正します。頻繁に起きる場合は、<bdi class="ui">AIで再試行</bdi> を試すか、クラウドプロバイダーを選ぶか、<a href="#capture-settings">解像度</a>を上げてください。</p>
+<p><strong>撮影が遅い。</strong>
+より低い<a href="#capture-settings">撮影レベル</a>またはより低い解像度を選びます。処理の少ない撮影のレシートは、後から読み取れます。</p>
+<p><strong><bdi class="ui">AIで再試行</bdi> ボタンが何もしない、またはエラーになる。</strong>
+ネットワーク接続と、有効なキーを持つクラウドプロバイダーが必要です。<bdi class="ui">🔌 認識テスト</bdi> で確認してください。<bdi class="ui">端末内のみ</bdi> では AI は使われません。</p>
+<p><strong>メールが送信されない。</strong>
+<bdi class="ui">🔌 メール送信テスト</bdi> で接続をテストします。Gmail、iCloud、Yahoo、および多くの他のプロバイダーでは、通常のメールボックスパスワードではなくアプリパスワードが必要です。ネットワークも確認してください。</p>
+<p><strong>明細の合計が総額と一致しない。</strong>
+行が欠けているか、割引や価格の読み取りミスです。詳細で<a href="#items">明細</a>を修正してください。</p>
+<p><strong>ウェブカメラが起動しない。</strong>
+他のアプリケーションが使用していないか、オペレーティングシステムが使用を許可しているかを確認してください。その間はファイルから画像を取り込めます。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+<section class="chapter"><h1 id="platforms">スマートフォンとデスクトップの違い</h1>
+<p>LiveReceipt はスマートフォンアプリ（Android）と、Windows、macOS、Linux 向けのデスクトップアプリケーションとして提供されています。機能は同じで、次の違いがあります。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>スマートフォン</th>
+<th>デスクトップ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ナビゲーション</td>
+<td>下部の 3 つのタブ</td>
+<td>左側のサイドバー</td>
+</tr>
+<tr>
+<td>撮影</td>
+<td>スマートフォンのカメラ（ライト付き）</td>
+<td>ウェブカメラ（ある場合）</td>
+</tr>
+<tr>
+<td>取り込み</td>
+<td>スマートフォンの写真</td>
+<td>ディスク上のファイル</td>
+</tr>
+<tr>
+<td>複数選択</td>
+<td>一覧のボックス：メール、再スキャン、削除</td>
+<td><bdi class="ui">✉ セッション / 一覧を送信</bdi> が表示中の一覧を送信</td>
+</tr>
+<tr>
+<td>任意の認識エンジンでの再スキャン</td>
+<td>あり</td>
+<td>なし：<bdi class="ui">🤖 AIで再試行</bdi></td>
+</tr>
+<tr>
+<td>画像のズーム</td>
+<td>あり（指で操作）</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>スマートフォンの共有シート</td>
+<td>PDF リーダーで開く</td>
+</tr>
+<tr>
+<td>Microsoft サインイン</td>
+<td>アプリ内ウィンドウ</td>
+<td>システムブラウザー</td>
+</tr>
+<tr>
+<td>マニュアル</td>
+<td>各画面の <strong>?</strong> ボタン</td>
+<td>サイドバーの <bdi class="ui">マニュアル</bdi> と <strong>F1</strong> キー</td>
+</tr>
+<tr>
+<td>セッションのエクスポート</td>
+<td>アーカイブ全体を 1 つの .zip に</td>
+<td>セッション単位、加えてフォルダー</td>
+</tr>
+</tbody>
+</table>
+<p>レシートは端末間で同期されません。それぞれ独自のアーカイブを持ちます。</p>
+<p class="back"><a href="#contents">↑ 目次</a></p></section>
+</main>
+</body>
+</html>

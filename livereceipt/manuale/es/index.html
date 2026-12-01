@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es" dir="ltr" class="light mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; Manual</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/en/">← LiveReceipt</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><a lang="ar" href="../ar/">العربية</a> · <a lang="de" href="../de/">Deutsch</a> · <a lang="en" href="../en/">English</a> · <strong lang="es">Espa&#241;ol</strong> · <a lang="fr" href="../fr/">Fran&#231;ais</a> · <a lang="it" href="../it/">Italiano</a> · <a lang="ja" href="../ja/">日本語</a> · <a lang="ru" href="../ru/">Русский</a> · <a lang="zh" href="../zh/">中文</a></nav>
+<header><h1 class="manual-title">LiveReceipt · Manual</h1><p class="notice">Esta traducci&#243;n se ha hecho con inteligencia artificial y no la ha revisado un hablante nativo.</p></header>
+<nav id="contents" class="toc"><h2>&#205;ndice</h2><ol><li><a href="#getting-started">Primeros pasos</a></li><li><a href="#capture">Capturar un ticket</a></li><li><a href="#capture-settings">Ajustes de captura</a></li><li><a href="#review">Comprobar y corregir</a></li><li><a href="#items">Art&#237;culos y categor&#237;as</a></li><li><a href="#archive">El archivo de tickets</a></li><li><a href="#recognition">Reconocimiento</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Env&#237;o por correo electr&#243;nico</a></li><li><a href="#privacy">Datos y privacidad</a></li><li><a href="#troubleshooting">Soluci&#243;n de problemas</a></li><li><a href="#platforms">Diferencias entre smartphone y escritorio</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">Primeros pasos</h1>
+<p>LiveReceipt fotografía los tickets, los recorta, lee el importe, la fecha y el comercio, y los guarda en un archivo en el dispositivo. Desde ahí puedes corregirlos, convertirlos en PDF y enviarlos por correo electrónico, por ejemplo para un reembolso de gastos.</p>
+<p>Todo lo necesario para capturar y leer tickets está dentro de la app: solo se necesita red si eliges un reconocedor de IA en la nube o envías correos.</p>
+<h2>Las tres secciones de la app</h2>
+<p>En la parte inferior hay tres pestañas:</p>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Capturar</bdi></td>
+<td>Encuadrar tickets con la cámara o importar imágenes</td>
+</tr>
+<tr>
+<td><bdi class="ui">Recibos</bdi></td>
+<td>Buscar, comprobar, corregir, enviar y eliminar los tickets guardados</td>
+</tr>
+<tr>
+<td><bdi class="ui">Ajustes</bdi></td>
+<td>Elegir cómo capturar, cómo reconocer, cómo enviar y qué idioma usar</td>
+</tr>
+</tbody>
+</table>
+<h2>Permisos</h2>
+<p>La primera vez que empiezas a escanear, la app pide permiso para usar la cámara. Si lo rechazas, aún puedes importar imágenes ya guardadas en el teléfono; para usar la cámara, concede el permiso en los ajustes del sistema del teléfono.</p>
+<h2 id="language">Idioma</h2>
+<p>La app está disponible en 9 idiomas. Para cambiarlo, abre <bdi class="ui">Ajustes</bdi>, sección <bdi class="ui">Localización</bdi>, elige el idioma y pulsa <bdi class="ui">✓ Guardar ajustes</bdi>. Este manual también sigue el idioma elegido; en árabe el texto se lee de derecha a izquierda.</p>
+<h2>Abrir este manual</h2>
+<p>Pulsa el botón <strong>?</strong> en la parte superior de cualquier pantalla: el manual se abre en el punto donde se describe esa pantalla. Desde allí, <bdi class="ui">Índice</bdi> lleva a todos los demás capítulos. Para volver a la app pulsa <bdi class="ui">Cerrar</bdi> o la tecla Atrás.</p>
+<p>El manual también funciona sin red.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="capture">Capturar un ticket</h1>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjUyMCI+DQogIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIHJ4PSIzNiIgZmlsbD0iIzFlMWUyMiIvPg0KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNDUyIiByeD0iMjAiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMTgwIDIzMCkiPg0KICAgIDxyZWN0IHg9IjExOCIgeT0iMTEwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjE0MCIgeDI9IjIyNCIgeTI9IjE0MCIvPjxsaW5lIHgxPSIxMzYiIHkxPSIxNjUiIHgyPSIyMDAiIHkyPSIxNjUiLz4NCiAgICAgIDxsaW5lIHgxPSIxMzYiIHkxPSIxOTAiIHgyPSIyMjQiIHkyPSIxOTAiLz48bGluZSB4MT0iMTM2IiB5MT0iMjE1IiB4Mj0iMTkwIiB5Mj0iMjE1Ii8+DQogICAgICA8bGluZSB4MT0iMTM2IiB5MT0iMjQwIiB4Mj0iMjI0IiB5Mj0iMjQwIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjIyNCIgeTI9IjMwMCIvPg0KICAgIDwvZz4NCiAgICA8cmVjdCB4PSIxMTIiIHk9IjEwNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyNDIiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMTgpIiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8L2c+DQogIDxyZWN0IHg9IjUwIiB5PSI1MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuNjUiLz4NCiAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yNDkgNTMgTDIzOSA2OCBMMjQ2IDY4IEwyNDMgODAgTDI1NCA2NCBMMjQ3IDY0IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yODcgNjEgYTcgNyAwIDEgMSA5IDcgdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iNzciIHI9IjIiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iOTgiIGN5PSI0MzIiIHI9IjI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz4NCiAgPHBhdGggZD0iTTg2IDQyMiBoMjQgdjIwIGgtMjQgeiBNODYgNDM4IGw3IC03IGw2IDYgbDQgLTQgbDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSI0MzIiIHI9IjM2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDxwYXRoIGQ9Ik0xNzAgNDE2IEwxOTYgNDMyIEwxNzAgNDQ4IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDMyIiByPSIyOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC40IiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iMyIvPg0KICA8cGF0aCBkPSJNMjQ5IDQyNSBoNiBsMyAtNCBoOCBsMyA0IGg2IHYxOSBoLTI2IHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDM0IiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPg0KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMzg0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9Ijk4IiB5PSIzODkiPjE8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMzc4IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjE4MCIgeT0iMzgzIj4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjI2MiIgY3k9IjM4NCIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIyNjIiIHk9IjM4OSI+MzwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIxMDQiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iMjQ2IiB5PSIxMDkiPjQ8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjI5NCIgeT0iMTA5Ij41PC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTAwIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDUiPjY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Pantalla de captura: 1 importar, 2 iniciar o detener, 3 capturar, 4 linterna, 5 manual, 6 contador" /></p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Control</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Importar</td>
+<td>Carga una o más imágenes ya guardadas en el teléfono</td>
+</tr>
+<tr>
+<td>2</td>
+<td>▶ / ■</td>
+<td>Inicia el escaneo con la cámara; ■ lo detiene</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cámara</td>
+<td>Captura el ticket cuando el marco está verde (modo <bdi class="ui">Rápida manual</bdi>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Linterna</td>
+<td>Enciende o apaga la luz del teléfono durante el escaneo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>?</td>
+<td>Abre este manual</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Contador</td>
+<td>Cuántos tickets has capturado en el escaneo actual</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Pulsa ▶ en el centro.</li>
+<li>Encuadra el ticket completo, sobre un fondo que contraste con el papel.</li>
+<li>El marco alrededor del ticket es naranja mientras la app lo alinea y se vuelve <strong>verde</strong> cuando está estable.</li>
+<li>Según el <a href="#capture-modes">modo de captura</a>, el ticket se captura solo, tras la revisión o cuando pulsas Cámara.</li>
+<li>Encuadra el siguiente. Cuando termines, pulsa ■: si has capturado al menos un ticket, se abre la lista de tickets.</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Marco naranja mientras la app alinea el ticket, verde cuando está listo" /></p>
+<p>Un mensaje en la parte superior te indica lo que está pasando, por ejemplo <bdi class="ui">Alinea y mantén quieto el recibo...</bdi> o <bdi class="ui">Encuadra el recibo sobre un fondo con contraste</bdi>.</p>
+<h2 id="capture-modes">Modos de captura</h2>
+<p>El modo decide qué ocurre cuando el marco se vuelve verde. Elígelo en <bdi class="ui">Ajustes</bdi> › <bdi class="ui">Captura e IA</bdi> › <bdi class="ui">Modo de Captura</bdi>.</p>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Cuando el marco está verde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Rápida automática</bdi></td>
+<td>El ticket se captura y se guarda de inmediato; el escaneo continúa</td>
+</tr>
+<tr>
+<td><bdi class="ui">Rápida manual</bdi></td>
+<td>La app espera a que pulses el botón de captura y luego guarda directamente</td>
+</tr>
+<tr>
+<td><bdi class="ui">Con verificación</bdi></td>
+<td>Se abre la pantalla de <a href="#review">revisión</a>: OK guarda el ticket, <bdi class="ui">Cancelar</bdi> lo descarta y el escaneo se reanuda</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">Con verificación</bdi> es el modo predeterminado: es el más seguro cuando hay que comprobar los datos leídos de inmediato.</p>
+<h2>Importar imágenes</h2>
+<p>Pulsa Importar (1) y elige una o más fotos. Cada imagen se recorta y se lee como un ticket capturado con la cámara. Si importas una sola imagen se abre su detalle; si son varias, la lista.</p>
+<h2>Consejos para una buena captura</h2>
+<ul>
+<li>Coloca el ticket sobre una superficie oscura y uniforme: el borde del papel se reconoce con más facilidad.</li>
+<li>Alisa los pliegues y evita reflejos y sombras sobre el texto; con poca luz usa la linterna.</li>
+<li>Encuadra el ticket completo, sin cortar el encabezado ni el total.</li>
+<li>Mantén el dispositivo quieto hasta que el marco se vuelva verde.</li>
+</ul>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="capture-settings">Ajustes de captura</h1>
+<p>En <bdi class="ui">Ajustes</bdi> › <bdi class="ui">Captura e IA</bdi> eliges cómo funciona el escaneo. Tras cada cambio pulsa <bdi class="ui">✓ Guardar ajustes</bdi>.</p>
+<h2>Modo</h2>
+<p>Qué ocurre cuando el marco se vuelve verde: consulta <a href="#capture-modes">Modos de captura</a>.</p>
+<h2>Nivel de captura</h2>
+<p>Cuánto trabajo hace la app en cada toma. Menos trabajo significa una captura más rápida.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="Los cuatro niveles: 1 solo imagen, 2 también la imagen limpia, 3 también los datos básicos, 4 también los artículos" /></p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Nivel</th>
+<th>Qué obtienes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">Solo imagen original</bdi></td>
+<td>El ticket recortado y enderezado, sin leer los datos. En la lista aparece como <bdi class="ui">Solo imagen</bdi></td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">Original + imagen limpia</bdi></td>
+<td>Además una versión limpia sobre fondo blanco, más fácil de leer y adecuada para el PDF</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">Imágenes + datos básicos</bdi></td>
+<td>Además el importe, la fecha y el comercio leídos del ticket (predeterminado)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">Imágenes + datos completos</bdi></td>
+<td>Además los <a href="#items">artículos comprados</a>, con precio y categoría</td>
+</tr>
+</tbody>
+</table>
+<p>Un ticket capturado con un nivel bajo puede leerse más tarde con una <a href="#rescan">relectura</a>.</p>
+<h2>Resolución de imagen</h2>
+<table>
+<thead>
+<tr>
+<th>Resolución</th>
+<th>Cuándo elegirla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Alta (2560 px)</bdi></td>
+<td>Letra pequeña o tickets largos (predeterminado)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Media (1920 px)</bdi></td>
+<td>Un buen equilibrio entre velocidad y legibilidad</td>
+</tr>
+<tr>
+<td><bdi class="ui">Baja (1280 px)</bdi></td>
+<td>La más rápida y ligera; la letra pequeña puede leerse peor</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="review">Comprobar y corregir</h1>
+<p>En modo <bdi class="ui">Con verificación</bdi>, la pantalla <bdi class="ui">Confirmar Recibo</bdi> se abre después de cada toma. En la parte superior ves la miniatura, el número de secuencia, la hora de captura y el reconocedor usado, con el resultado:</p>
+<ul>
+<li><bdi class="ui">Verificado</bdi>: los datos principales se leyeron con confianza;</li>
+<li><bdi class="ui">Por verificar</bdi>: conviene comprobar al menos un valor, normalmente el importe o la fecha.</li>
+</ul>
+<h2>Los campos</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Precio final</bdi></td>
+<td>El total pagado. Los decimales pueden escribirse con coma o con punto</td>
+</tr>
+<tr>
+<td><bdi class="ui">Fecha del recibo</bdi></td>
+<td>La fecha impresa en el ticket</td>
+</tr>
+<tr>
+<td><bdi class="ui">Comercio</bdi></td>
+<td>El nombre de la tienda o empresa</td>
+</tr>
+<tr>
+<td><bdi class="ui">Categoría</bdi></td>
+<td>Solo en el detalle: una etiqueta libre para todo el ticket, por ejemplo una categoría de reembolso de gastos</td>
+</tr>
+<tr>
+<td><bdi class="ui">Notas</bdi></td>
+<td>Una nota libre, por ejemplo el motivo del gasto</td>
+</tr>
+</tbody>
+</table>
+<p>Corrige lo necesario y pulsa <strong>OK</strong> para guardar o <bdi class="ui">Cancelar</bdi> para descartar el ticket y reanudar el escaneo.</p>
+<p>Los mismos campos pueden modificarse en cualquier momento desde el <a href="#receipt-detail">detalle</a> del ticket.</p>
+<h2>Cuando la lectura no basta</h2>
+<p>Si el ticket está <bdi class="ui">Por verificar</bdi> y has configurado un reconocedor de IA en la nube, abre el detalle y pulsa <bdi class="ui">Reintentar con IA</bdi>: la imagen se envía al proveedor elegido y los campos se actualizan. Se necesita conexión de red. Consulta <a href="#recognition">Reconocimiento</a>.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="items">Artículos y categorías</h1>
+<p>En el nivel <bdi class="ui">Imágenes + datos completos</bdi> la app también lee las líneas del ticket: para cada artículo una descripción, un precio y una categoría. Los encuentras en la sección <bdi class="ui">Artículos comprados</bdi> de la revisión y del detalle.</p>
+<ul>
+<li>Toca una línea para corregir su descripción, precio o categoría.</li>
+<li><bdi class="ui">Añadir artículo</bdi> añade una línea que la lectura no detectó.</li>
+<li>Debajo de la lista ves la suma de los artículos. Si no coincide con <bdi class="ui">Precio final</bdi> aparece un aviso: normalmente falta una línea o se leyó mal un precio.</li>
+</ul>
+<h2>Categorías</h2>
+<p>La lista de categorías es fija y está traducida al idioma de la app:</p>
+<p><bdi class="ui">Alimentación</bdi> · <bdi class="ui">Bebidas</bdi> · <bdi class="ui">Hogar y limpieza</bdi> · <bdi class="ui">Higiene y cuidado</bdi> · <bdi class="ui">Salud</bdi> · <bdi class="ui">Ropa</bdi> · <bdi class="ui">Hogar y decoración</bdi> · <bdi class="ui">Electrónica</bdi> · <bdi class="ui">Transporte y combustible</bdi> · <bdi class="ui">Restauración</bdi> · <bdi class="ui">Otros</bdi></p>
+<p>Un artículo que la lectura no logra clasificar queda como <bdi class="ui">Sin categoría</bdi>.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="archive">El archivo de tickets</h1>
+<p>La sección <bdi class="ui">Recibos</bdi> lista todos los tickets guardados, los más recientes primero.</p>
+<h2>Buscar y filtrar</h2>
+<ul>
+<li><p>El cuadro de búsqueda encuentra el número de secuencia, el comercio o el texto de las notas.</p>
+</li>
+<li><p>El filtro de estado muestra <bdi class="ui">Todos</bdi>, <bdi class="ui">Por verificar</bdi>, <bdi class="ui">Verificado</bdi>, <bdi class="ui">Correo enviado</bdi> o <bdi class="ui">Correo no enviado</bdi>.</p>
+</li>
+<li><p><bdi class="ui">📅 Filtros de fecha</bdi> abre los filtros de <bdi class="ui">Fecha del recibo</bdi> y <bdi class="ui">Fecha de captura</bdi>: marca la casilla junto a cada fecha que quieras usar. <bdi class="ui">Borrar filtros de fecha</bdi> las quita todas.</p>
+</li>
+</ul>
+<h2>Trabajar con varios tickets</h2>
+<p>Selecciona los tickets con la casilla junto a cada uno, o todos con la casilla en la parte superior de la lista, y luego usa <bdi class="ui">✉ Correo</bdi>, <bdi class="ui">↻ Re-escanear</bdi> o <bdi class="ui">🗑 Eliminar</bdi>.</p>
+<h2 id="receipt-detail">Detalle del ticket</h2>
+<p>Toca un ticket para abrir su detalle.</p>
+<ul>
+<li><strong>Imagen</strong>: el botón situado sobre la imagen alterna entre <bdi class="ui">✨ Limpia</bdi> y <bdi class="ui">📷 Original</bdi>. <bdi class="ui">🔍 Zoom</bdi> la abre a pantalla completa: <bdi class="ui">Pellizca con dos dedos para ampliar · Doble toque para zoom rápido</bdi>.</li>
+<li><strong>Datos</strong>: corrige los campos como en la <a href="#review">revisión</a> y pulsa <bdi class="ui">Guardar</bdi>.</li>
+<li><strong>Artículos</strong>: consulta <a href="#items">Artículos y categorías</a>.</li>
+<li><strong>Acciones</strong>: <bdi class="ui">Reintentar con IA</bdi>, <bdi class="ui">Compartir PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">Enviar correo</bdi> (<a href="#send-email">correo</a>) y <bdi class="ui">Eliminar</bdi>.</li>
+</ul>
+<h2 id="rescan">Relectura</h2>
+<p>Lee de nuevo los tickets seleccionados con un reconocedor de tu elección, por ejemplo después de capturar en el nivel <bdi class="ui">Solo imagen original</bdi> o para probar un proveedor de IA. Selecciona los tickets, pulsa <bdi class="ui">↻ Re-escanear</bdi>, elige el <bdi class="ui">Proveedor de reconocimiento</bdi> y confirma con <bdi class="ui">Re-escanear</bdi>. El progreso se muestra ticket por ticket y puedes detenerlo con <bdi class="ui">Cancelar</bdi>: los ya procesados quedan actualizados.</p>
+<h2 id="delete">Eliminar</h2>
+<p><bdi class="ui">🗑 Eliminar</bdi> elimina los tickets seleccionados, con sus imágenes, tras una confirmación. Desde el detalle, <bdi class="ui">Eliminar</bdi> elimina solo el ticket abierto.</p>
+<p>Con el ticket se eliminan sus imágenes, su PDF y sus copias en el archivo de sesiones; con el último ticket de una sesión ya cerrada se elimina toda la carpeta de la sesión. En cambio, se conservan los PDF que reúnen varios tickets, los archivos .zip ya exportados, los datos de diagnóstico de una sesión que aún tiene otros tickets y lo que ya hayas enviado o compartido.</p>
+<p>Al arrancar, la aplicación elimina además los archivos que se han quedado sin ticket, por ejemplo tras eliminaciones hechas con versiones anteriores o capturas canceladas. Solo toca lo que lleva al menos una hora sin cambios; los PDF que reúnen varios tickets y los archivos .zip exportados se conservan.</p>
+<p>La eliminación es permanente: no hay papelera de reciclaje.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="recognition">Reconocimiento</h1>
+<p>El reconocimiento lee el importe, la fecha, el comercio y, si se solicita, los artículos. Configúralo en <bdi class="ui">Ajustes</bdi> › <bdi class="ui">Reconocedor IA</bdi>: elige el proveedor en la parte superior y ajusta sus parámetros debajo. Pulsa <bdi class="ui">✓ Guardar ajustes</bdi> para confirmar.</p>
+<h2>En el dispositivo o en la nube</h2>
+<table>
+<thead>
+<tr>
+<th>Proveedor</th>
+<th>Dónde funciona</th>
+<th>Red</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Offline · Modelo ML de Recibos (recomendado)</bdi></td>
+<td>En el dispositivo, con modelos entrenados para tickets</td>
+<td>No</td>
+</tr>
+<tr>
+<td><bdi class="ui">Offline · OCR del sistema + Analizador</bdi></td>
+<td>En el dispositivo, con la lectura de texto del sistema operativo</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>En la nube del proveedor</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><bdi class="ui">Endpoint personalizado (compatible con OpenAI)</bdi></td>
+<td>En un servidor compatible tuyo, solo HTTPS</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<p>Los proveedores en la nube reciben la imagen del ticket y suelen leer mejor los tickets arrugados o descoloridos. Necesitan una clave de API: <bdi class="ui">Obtener clave API en el sitio del proveedor</bdi> abre en el navegador la página del proveedor donde obtenerla. El campo del modelo puede quedar vacío para usar el recomendado.</p>
+<p><bdi class="ui">🔌 Probar reconocedor</bdi> comprueba que la clave y el modelo funcionan.</p>
+<h2 id="ai-mode">Cuándo usar la IA</h2>
+<p><bdi class="ui">Modo cascada Offline ↔ IA en red</bdi> decide cómo colaboran el dispositivo y la nube:</p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Comportamiento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">En el dispositivo, IA bajo demanda</bdi></td>
+<td><bdi class="ui">Reconoce en el dispositivo (ML ONNX / OCR); para recibos inciertos puedes pulsar «Reintentar con IA».</bdi> (predeterminado)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Solo en el dispositivo</bdi></td>
+<td><bdi class="ui">Ninguna imagen de recibo sale nunca del teléfono o PC.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">IA automática en inciertos (Cascada)</bdi></td>
+<td><bdi class="ui">Analiza primero en el dispositivo; solo los recibos con precio o fecha inciertos pasan en cascada a la IA en la nube.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">IA siempre, dispositivo si no disponible (Principal)</bdi></td>
+<td><bdi class="ui">Cada recibo recortado va directo a la IA en la nube configurada; usa el dispositivo solo sin red.</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Con <bdi class="ui">Solo en el dispositivo</bdi> ninguna imagen sale nunca del dispositivo, ni siquiera cuando pulsas <bdi class="ui">Reintentar con IA</bdi>.</p>
+<h2 id="offline-parameters">Parámetros del reconocimiento en el dispositivo</h2>
+<p>Con un proveedor en el dispositivo aparecen estos parámetros. <bdi class="ui">Restaurar valores</bdi> los devuelve todos a sus valores iniciales.</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Umbral de incertidumbre</td>
+<td>Por debajo de esta confianza el ticket queda <bdi class="ui">por verificar</bdi> y, con la IA automática en tickets inciertos, pasa a la nube</td>
+</tr>
+<tr>
+<td><bdi class="ui">Recortar el recibo automáticamente</bdi></td>
+<td>Recorta el ticket del fondo; si lo desactivas se conserva la imagen completa</td>
+</tr>
+<tr>
+<td>Confianza mínima para recortar</td>
+<td>Qué tan seguro debe estar el recorte para aplicarse</td>
+</tr>
+<tr>
+<td><bdi class="ui">OCR sobre la imagen limpia</bdi></td>
+<td>Lee el texto en la imagen limpia en lugar de la original</td>
+</tr>
+<tr>
+<td><bdi class="ui">Recordar comercios verificados</bdi></td>
+<td>Reconoce con más facilidad los comercios que ya has verificado</td>
+</tr>
+<tr>
+<td><bdi class="ui">Usar los modelos ML cuando faltan datos</bdi></td>
+<td>Usa los modelos de ML para buscar datos que la lectura de texto no encontró</td>
+</tr>
+<tr>
+<td>Confianza mínima de los campos ML</td>
+<td>Qué tan seguro debe estar un valor encontrado por los modelos de ML para usarse</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>Desde el detalle de un ticket, <bdi class="ui">Compartir PDF</bdi> crea el PDF y abre el menú de compartir del teléfono: puedes guardarlo, imprimirlo o enviarlo con otra app.</p>
+<p>Los PDF adjuntos a los correos siguen los ajustes de <bdi class="ui">Ajustes</bdi> › <bdi class="ui">Composición PDF</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Opciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Formato PDF para envíos por correo</bdi></td>
+<td><bdi class="ui">Un PDF por recibo</bdi>, o <bdi class="ui">Una página por recibo (PDF único)</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Incluir atributos detectados en el PDF</bdi></td>
+<td><bdi class="ui">Si está desactivado, la página PDF solo contendrá la imagen del recibo.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Imagen del recibo en el PDF del correo</bdi></td>
+<td><bdi class="ui">Solo imagen limpia (fondo blanco)</bdi> (predeterminado), <bdi class="ui">Solo imagen original</bdi>, <bdi class="ui">Ambas imágenes (limpia + original)</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>La imagen limpia existe solo para los tickets capturados con el nivel <bdi class="ui">Original + imagen limpia</bdi> o superior; en caso contrario, en el PDF va la original.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="email">Envío por correo electrónico</h1>
+<p>LiveReceipt envía los tickets como PDF adjuntos, directamente desde tu buzón. Antes de enviar, elige una conexión; después, si quieres, personaliza el asunto y el texto.</p>
+<h2 id="email-connection">Conexión</h2>
+<p>En <bdi class="ui">Ajustes</bdi> › <bdi class="ui">Envío</bdi> elige el <bdi class="ui">Método de envío de correo</bdi> en la parte superior:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Cómo funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>Inicia sesión con la cuenta de Microsoft: no se guarda ninguna contraseña</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>Inicia sesión con la cuenta de Google: no se guarda ninguna contraseña</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi>, iCloud, Yahoo, Outlook y los demás proveedores de la lista</td>
+<td>Servidores ya rellenados: introduce el nombre de usuario y una contraseña de aplicación generada por tu proveedor</td>
+</tr>
+<tr>
+<td><bdi class="ui">SMTP Personalizado</bdi></td>
+<td>Introduces tú mismo el servidor, el puerto y la seguridad, por ejemplo para el correo de empresa o el correo certificado</td>
+</tr>
+<tr>
+<td><bdi class="ui">Compartir SO</bdi></td>
+<td>Sin envío directo: el PDF pasa al sistema operativo y lo envías con la app que prefieras</td>
+</tr>
+</tbody>
+</table>
+<p>Con el inicio de sesión de Microsoft, la app copia un código y abre la página de inicio de sesión en una ventana dentro de la app: pega el código, inicia sesión y vuelve a la app.</p>
+<p>Las contraseñas se guardan cifradas en el dispositivo. <bdi class="ui">🔌 Probar envío de correo</bdi> comprueba la conexión y envía un mensaje de prueba.</p>
+<p>En la misma sección defines el destinatario predeterminado. Si lo dejas vacío, la dirección se pide en cada envío.</p>
+<h2 id="email-templates">Asunto y texto</h2>
+<p>En <bdi class="ui">Ajustes</bdi> › <bdi class="ui">Composición de correo</bdi> hay dos plantillas: una para el envío de un solo ticket y otra para los envíos múltiples. Pulsa <bdi class="ui">✏ Editar</bdi> para modificarlas. Las etiquetas entre llaves se sustituyen al enviar el mensaje:</p>
+<table>
+<thead>
+<tr>
+<th>Etiqueta</th>
+<th>Se convierte en</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">Fecha del recibo</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">Importe detectado</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">Nombre del comercio</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">Número correlativo del recibo</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">Número de recibos</bdi>, en los envíos múltiples</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">Importe total</bdi>, en los envíos múltiples</td>
+</tr>
+</tbody>
+</table>
+<p>En el editor toca una etiqueta para insertarla donde está el cursor.</p>
+<h2 id="send-email">Envío</h2>
+<ul>
+<li><strong>Un solo ticket</strong>: en el detalle pulsa <bdi class="ui">Enviar correo</bdi>.</li>
+<li><strong>Varios tickets</strong>: selecciónalos en la lista y pulsa <bdi class="ui">✉ Correo</bdi>.</li>
+</ul>
+<p>Para los envíos múltiples elige el <bdi class="ui">Modo de envío múltiple</bdi>: <bdi class="ui">1 correo único con todos los PDF adjuntos</bdi>, o <bdi class="ui">1 correo separado por cada recibo</bdi>. Los PDF siguen los ajustes del capítulo <a href="#pdf">PDF</a>.</p>
+<p>Tras el envío, el ticket aparece como <bdi class="ui">Correo enviado</bdi>. Si el envío falla, el ticket aparece como <bdi class="ui">Error de correo</bdi> y puedes volver a intentarlo; cuando algunos tickets están <bdi class="ui">En cola</bdi>, aparece en la lista un botón 🔄 para enviarlos de nuevo.</p>
+<p>El envío necesita conexión de red.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="privacy">Datos y privacidad</h1>
+<h2>Qué se queda en el dispositivo</h2>
+<p>Los tickets, las imágenes, los datos leídos, los ajustes y las contraseñas se quedan en el dispositivo. Las contraseñas y las claves se guardan cifradas. LiveReceipt no tiene un servicio en línea propio. La aplicación no contiene publicidad y el desarrollador no recibe estadísticas propias sobre tu uso. No obstante, algunos componentes incluidos envían datos técnicos: Google ML Kit, que lee el texto en el dispositivo, envía a Google información sobre el dispositivo, la aplicación, el rendimiento y el diagnóstico; Microsoft ONNX Runtime puede enviar a Microsoft datos técnicos de uso.</p>
+<h2>Qué sale del dispositivo</h2>
+<table>
+<thead>
+<tr>
+<th>Cuándo</th>
+<th>Qué se envía</th>
+<th>A quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reconocimiento con un proveedor en la nube, <bdi class="ui">Reintentar con IA</bdi> o una relectura con IA</td>
+<td>La imagen del ticket</td>
+<td>El proveedor de IA que elegiste</td>
+</tr>
+<tr>
+<td>Envío por correo electrónico</td>
+<td>Los PDF y el texto del mensaje</td>
+<td>Tu servicio de correo y el destinatario</td>
+</tr>
+<tr>
+<td>Inicio de sesión de Microsoft o Google</td>
+<td>Tus datos de inicio de sesión, introducidos en la página del proveedor</td>
+<td>Microsoft o Google</td>
+</tr>
+</tbody>
+</table>
+<p>Con <bdi class="ui">Solo en el dispositivo</bdi> y <bdi class="ui">Compartir SO</bdi> la aplicación no envía por la red ni tickets ni datos leídos; siguen siendo posibles los datos técnicos de los componentes descritos arriba.</p>
+<h2 id="diagnostics">Archivo de sesiones y diagnóstico</h2>
+<p>Cada escaneo es una sesión. En <bdi class="ui">Ajustes</bdi> › <bdi class="ui">Archivo y depuración</bdi> eliges cuánto conservar de cada una:</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué se guarda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Recibos y registro (predeterminado, ligero)</bdi></td>
+<td><bdi class="ui">Conserva los recortes enderezados, la instantánea session.json con correcciones y el registro diagnostics.jsonl (~1–3 MB por sesión).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Con etapas intermedias de reconocimiento</bdi></td>
+<td><bdi class="ui">Guarda también el fotograma completo original y los 6 mapas visuales de cada toma incluso si se cancela (~5–15 MB).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Fotogramas de depuración (para SessionReplay en PC)</bdi></td>
+<td><bdi class="ui">Además graba todos los fotogramas en vivo en frames/frames.jsonl para reproducir toda la sesión en escritorio con SessionReplay (~15–40 MB por sesión).</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Los niveles superiores sirven solo para analizar un problema de reconocimiento y ocupan mucho espacio.</p>
+<p><bdi class="ui">📦 Exportar todo el archivo (.zip)</bdi> crea un archivo .zip con todas las sesiones, para compartirlo si te piden ayuda para analizar un problema. Contiene las imágenes de los tickets: compártelo solo con quien necesite verlas.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">Solución de problemas</h1>
+<p><strong>El marco no se vuelve verde.</strong>
+El ticket no destaca del fondo o se está moviendo. Colócalo sobre una superficie oscura y uniforme, encuádralo completo y mantén el dispositivo quieto. Con poca luz enciende la linterna.</p>
+<p><strong>El marco corta parte del ticket.</strong>
+Aleja un poco el dispositivo, de modo que haya fondo alrededor de todos los bordes. Para tickets muy largos captura con <bdi class="ui">Alta (2560 px)</bdi>.</p>
+<p><strong>El importe o la fecha son incorrectos.</strong>
+Corrígelos en la revisión o en el detalle. Si ocurre a menudo, prueba <bdi class="ui">Reintentar con IA</bdi>, elige un proveedor en la nube o aumenta la <a href="#capture-settings">resolución</a>.</p>
+<p><strong>La captura es lenta.</strong>
+Elige un <a href="#capture-settings">nivel de captura</a> más bajo o una resolución menor. Los tickets capturados con poco trabajo pueden leerse más tarde.</p>
+<p><strong>El botón <bdi class="ui">Reintentar con IA</bdi> no hace nada o da un error.</strong>
+Necesita conexión de red y un proveedor en la nube con una clave válida: compruébalo con <bdi class="ui">🔌 Probar reconocedor</bdi>. Con <bdi class="ui">Solo en el dispositivo</bdi> nunca se usa la IA.</p>
+<p><strong>El correo no se envía.</strong>
+Prueba la conexión con <bdi class="ui">🔌 Probar envío de correo</bdi>. Con Gmail, iCloud, Yahoo y muchos otros proveedores necesitas una contraseña de aplicación, no la contraseña habitual del buzón. Comprueba también la red.</p>
+<p><strong>La suma de los artículos no coincide con el total.</strong>
+Falta una línea, o se leyó mal un descuento o un precio: corrige los <a href="#items">artículos</a> en el detalle.</p>
+<p><strong>La cámara no se inicia.</strong>
+Concede el permiso de cámara en los ajustes del sistema del teléfono y vuelve a abrir la app. Mientras tanto puedes importar fotos.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+<section class="chapter"><h1 id="platforms">Diferencias entre smartphone y escritorio</h1>
+<p>LiveReceipt existe como app para smartphone (Android) y como aplicación de escritorio para Windows, macOS y Linux. Las funciones son las mismas, con estas diferencias:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Smartphone</th>
+<th>Escritorio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navegación</td>
+<td>Tres pestañas en la parte inferior</td>
+<td>Barra lateral izquierda</td>
+</tr>
+<tr>
+<td>Captura</td>
+<td>Cámara del teléfono, con linterna</td>
+<td>Cámara web, si la hay</td>
+</tr>
+<tr>
+<td>Importación</td>
+<td>Fotos del teléfono</td>
+<td>Archivos del disco</td>
+</tr>
+<tr>
+<td>Selección múltiple</td>
+<td>Casillas en la lista: correo, relectura, eliminar</td>
+<td><bdi class="ui">✉ Enviar sesión / lista</bdi> envía la lista mostrada</td>
+</tr>
+<tr>
+<td>Relectura con un reconocedor a elección</td>
+<td>Sí</td>
+<td>No: <bdi class="ui">🤖 Reintentar con IA</bdi></td>
+</tr>
+<tr>
+<td>Zoom de la imagen</td>
+<td>Sí, con los dedos</td>
+<td>No</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Menú de compartir del teléfono</td>
+<td>Se abre en el lector de PDF</td>
+</tr>
+<tr>
+<td>Inicio de sesión de Microsoft</td>
+<td>Ventana dentro de la app</td>
+<td>Navegador del sistema</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td>Botón <strong>?</strong> en cada pantalla</td>
+<td><bdi class="ui">Manual</bdi> en la barra lateral y la tecla <strong>F1</strong></td>
+</tr>
+<tr>
+<td>Exportación de sesiones</td>
+<td>Todo el archivo en un .zip</td>
+<td>Una sesión cada vez, más la carpeta</td>
+</tr>
+</tbody>
+</table>
+<p>Los tickets no se sincronizan entre dispositivos: cada uno tiene su propio archivo.</p>
+<p class="back"><a href="#contents">↑ &#205;ndice</a></p></section>
+</main>
+</body>
+</html>

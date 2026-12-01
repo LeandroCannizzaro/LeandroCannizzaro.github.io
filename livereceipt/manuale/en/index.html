@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="light mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; Manual</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/en/">← LiveReceipt</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><a lang="ar" href="../ar/">العربية</a> · <a lang="de" href="../de/">Deutsch</a> · <strong lang="en">English</strong> · <a lang="es" href="../es/">Espa&#241;ol</a> · <a lang="fr" href="../fr/">Fran&#231;ais</a> · <a lang="it" href="../it/">Italiano</a> · <a lang="ja" href="../ja/">日本語</a> · <a lang="ru" href="../ru/">Русский</a> · <a lang="zh" href="../zh/">中文</a></nav>
+<header><h1 class="manual-title">LiveReceipt · Manual</h1></header>
+<nav id="contents" class="toc"><h2>Contents</h2><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#capture">Capturing a receipt</a></li><li><a href="#capture-settings">Capture settings</a></li><li><a href="#review">Checking and correcting</a></li><li><a href="#items">Items and categories</a></li><li><a href="#archive">The receipt archive</a></li><li><a href="#recognition">Recognition</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Sending by e-mail</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#platforms">Smartphone and Desktop differences</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">Getting started</h1>
+<p>LiveReceipt photographs receipts, crops them, reads the amount, date and merchant, and keeps them in an archive on the device. From there you can correct them, turn them into a PDF and send them by e-mail, for example for an expense claim.</p>
+<p>Everything needed to capture and read receipts is inside the app: the network is needed only if you choose a cloud AI recognizer or send e-mails.</p>
+<h2>The three sections of the app</h2>
+<p>At the bottom there are three tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Capture</bdi></td>
+<td>Framing receipts with the camera or importing images</td>
+</tr>
+<tr>
+<td><bdi class="ui">Receipts</bdi></td>
+<td>Searching, checking, correcting, sending and deleting saved receipts</td>
+</tr>
+<tr>
+<td><bdi class="ui">Settings</bdi></td>
+<td>Choosing how to capture, how to recognize, how to send and which language to use</td>
+</tr>
+</tbody>
+</table>
+<h2>Permissions</h2>
+<p>The first time you start scanning, the app asks for permission to use the camera. If you refuse, you can still import images already saved on the phone; to use the camera, grant the permission in the phone's system settings.</p>
+<h2 id="language">Language</h2>
+<p>The app is available in 9 languages. To change it, open <bdi class="ui">Settings</bdi>, section <bdi class="ui">Localization</bdi>, choose the language and press <bdi class="ui">✓ Save settings</bdi>. This manual follows the chosen language too; in Arabic the text runs from right to left.</p>
+<h2>Opening this manual</h2>
+<p>Press the <strong>?</strong> button at the top of any screen: the manual opens where that screen is described. From there the <bdi class="ui">Contents</bdi> leads to every other chapter. To go back to the app press <bdi class="ui">Close</bdi> or the Back key.</p>
+<p>The manual also works without a network.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="capture">Capturing a receipt</h1>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjUyMCI+DQogIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIHJ4PSIzNiIgZmlsbD0iIzFlMWUyMiIvPg0KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNDUyIiByeD0iMjAiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMTgwIDIzMCkiPg0KICAgIDxyZWN0IHg9IjExOCIgeT0iMTEwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjE0MCIgeDI9IjIyNCIgeTI9IjE0MCIvPjxsaW5lIHgxPSIxMzYiIHkxPSIxNjUiIHgyPSIyMDAiIHkyPSIxNjUiLz4NCiAgICAgIDxsaW5lIHgxPSIxMzYiIHkxPSIxOTAiIHgyPSIyMjQiIHkyPSIxOTAiLz48bGluZSB4MT0iMTM2IiB5MT0iMjE1IiB4Mj0iMTkwIiB5Mj0iMjE1Ii8+DQogICAgICA8bGluZSB4MT0iMTM2IiB5MT0iMjQwIiB4Mj0iMjI0IiB5Mj0iMjQwIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjIyNCIgeTI9IjMwMCIvPg0KICAgIDwvZz4NCiAgICA8cmVjdCB4PSIxMTIiIHk9IjEwNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyNDIiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMTgpIiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8L2c+DQogIDxyZWN0IHg9IjUwIiB5PSI1MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuNjUiLz4NCiAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yNDkgNTMgTDIzOSA2OCBMMjQ2IDY4IEwyNDMgODAgTDI1NCA2NCBMMjQ3IDY0IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yODcgNjEgYTcgNyAwIDEgMSA5IDcgdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iNzciIHI9IjIiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iOTgiIGN5PSI0MzIiIHI9IjI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz4NCiAgPHBhdGggZD0iTTg2IDQyMiBoMjQgdjIwIGgtMjQgeiBNODYgNDM4IGw3IC03IGw2IDYgbDQgLTQgbDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSI0MzIiIHI9IjM2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDxwYXRoIGQ9Ik0xNzAgNDE2IEwxOTYgNDMyIEwxNzAgNDQ4IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDMyIiByPSIyOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC40IiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iMyIvPg0KICA8cGF0aCBkPSJNMjQ5IDQyNSBoNiBsMyAtNCBoOCBsMyA0IGg2IHYxOSBoLTI2IHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDM0IiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPg0KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMzg0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9Ijk4IiB5PSIzODkiPjE8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMzc4IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjE4MCIgeT0iMzgzIj4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjI2MiIgY3k9IjM4NCIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIyNjIiIHk9IjM4OSI+MzwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIxMDQiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iMjQ2IiB5PSIxMDkiPjQ8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjI5NCIgeT0iMTA5Ij41PC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTAwIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDUiPjY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Capture screen: 1 import, 2 start or stop, 3 capture, 4 torch, 5 manual, 6 counter" /></p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Import</td>
+<td>Loads one or more images already saved on the phone</td>
+</tr>
+<tr>
+<td>2</td>
+<td>▶ / ■</td>
+<td>Starts scanning with the camera; ■ stops it</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Camera</td>
+<td>Captures the receipt when the frame is green (<bdi class="ui">Quick manual</bdi> mode)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Torch</td>
+<td>Turns the phone light on or off while scanning</td>
+</tr>
+<tr>
+<td>5</td>
+<td>?</td>
+<td>Opens this manual</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Counter</td>
+<td>How many receipts you have captured in the current scan</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Press ▶ in the middle.</li>
+<li>Frame the whole receipt, on a background that contrasts with the paper.</li>
+<li>The frame around the receipt is orange while the app aligns it and turns <strong>green</strong> when it is steady.</li>
+<li>Depending on the <a href="#capture-modes">capture mode</a>, the receipt is captured by itself, after the review, or when you press Camera.</li>
+<li>Frame the next one. When you are done press ■: if you captured at least one receipt, the list of receipts opens.</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Orange frame while the app aligns the receipt, green when it is ready" /></p>
+<p>A message at the top tells you what is happening, for example <bdi class="ui">Align and hold the receipt steady...</bdi> or <bdi class="ui">Frame the receipt against a contrasting background</bdi>.</p>
+<h2 id="capture-modes">Capture modes</h2>
+<p>The mode decides what happens when the frame turns green. Choose it in <bdi class="ui">Settings</bdi> › <bdi class="ui">Capture &amp; AI</bdi> › <bdi class="ui">Capture Mode</bdi>.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>When the frame is green</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Quick auto</bdi></td>
+<td>The receipt is captured and saved at once; scanning goes on</td>
+</tr>
+<tr>
+<td><bdi class="ui">Quick manual</bdi></td>
+<td>The app waits for you to press the capture button, then saves directly</td>
+</tr>
+<tr>
+<td><bdi class="ui">With review</bdi></td>
+<td>The <a href="#review">review</a> screen opens: OK saves the receipt, <bdi class="ui">Cancel</bdi> discards it and scanning resumes</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">With review</bdi> is the default mode: it is the safest when the data read must be checked straight away.</p>
+<h2>Importing images</h2>
+<p>Press Import (1) and choose one or more photos. Each image is cropped and read like a receipt captured with the camera. If you import a single image its detail opens, otherwise the list.</p>
+<h2>Tips for a good capture</h2>
+<ul>
+<li>Lay the receipt on a dark, even surface: the edge of the paper is recognized more easily.</li>
+<li>Flatten the folds and avoid glare and shadows on the text; in low light use the torch.</li>
+<li>Frame the whole receipt, without cutting off the header or the total.</li>
+<li>Hold the device still until the frame turns green.</li>
+</ul>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="capture-settings">Capture settings</h1>
+<p>In <bdi class="ui">Settings</bdi> › <bdi class="ui">Capture &amp; AI</bdi> you choose how scanning works. After each change press <bdi class="ui">✓ Save settings</bdi>.</p>
+<h2>Mode</h2>
+<p>What happens when the frame turns green: see <a href="#capture-modes">Capture modes</a>.</p>
+<h2>Capture level</h2>
+<p>How much work the app does at each shot. Less work means a faster capture.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="The four levels: 1 image only, 2 also the cleaned image, 3 also the basic data, 4 also the items" /></p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Level</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">Original image only</bdi></td>
+<td>The cropped, straightened receipt, without reading the data. In the list it shows as <bdi class="ui">Image only</bdi></td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">Original + cleaned image</bdi></td>
+<td>Also a cleaned version on a white background, easier to read and suited to the PDF</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">Images + basic data</bdi></td>
+<td>Also the amount, date and merchant read from the receipt (default)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">Images + full data</bdi></td>
+<td>Also the <a href="#items">purchased items</a>, with price and category</td>
+</tr>
+</tbody>
+</table>
+<p>A receipt captured at a low level can be read later with a <a href="#rescan">rescan</a>.</p>
+<h2>Image resolution</h2>
+<table>
+<thead>
+<tr>
+<th>Resolution</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">High (2560 px)</bdi></td>
+<td>Small print or long receipts (default)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Medium (1920 px)</bdi></td>
+<td>A good balance between speed and legibility</td>
+</tr>
+<tr>
+<td><bdi class="ui">Low (1280 px)</bdi></td>
+<td>The fastest and lightest; small print may read worse</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="review">Checking and correcting</h1>
+<p>In <bdi class="ui">With review</bdi> mode, the <bdi class="ui">Confirm Receipt</bdi> screen opens after each shot. At the top you see the thumbnail, the sequence number, the capture time and the recognizer used, with the outcome:</p>
+<ul>
+<li><bdi class="ui">Verified</bdi>: the main data were read with confidence;</li>
+<li><bdi class="ui">Needs review</bdi>: at least one value, usually the amount or the date, should be checked.</li>
+</ul>
+<h2>The fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Final price</bdi></td>
+<td>The total paid. Decimals can be written with a comma or a dot</td>
+</tr>
+<tr>
+<td><bdi class="ui">Receipt date</bdi></td>
+<td>The date printed on the receipt</td>
+</tr>
+<tr>
+<td><bdi class="ui">Merchant</bdi></td>
+<td>The name of the shop or company</td>
+</tr>
+<tr>
+<td><bdi class="ui">Category</bdi></td>
+<td>Only in the detail: a free label for the whole receipt, for example an expense-claim category</td>
+</tr>
+<tr>
+<td><bdi class="ui">Notes</bdi></td>
+<td>A free note, for example the reason for the expense</td>
+</tr>
+</tbody>
+</table>
+<p>Correct what is needed, then press <strong>OK</strong> to save or <bdi class="ui">Cancel</bdi> to discard the receipt and resume scanning.</p>
+<p>The same fields can be changed at any time from the receipt <a href="#receipt-detail">detail</a>.</p>
+<h2>When reading is not enough</h2>
+<p>If the receipt is <bdi class="ui">Needs review</bdi> and you have set up a cloud AI recognizer, open the detail and press <bdi class="ui">Retry with AI</bdi>: the image is sent to the chosen provider and the fields are updated. A network connection is needed. See <a href="#recognition">Recognition</a>.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="items">Items and categories</h1>
+<p>At the <bdi class="ui">Images + full data</bdi> level the app also reads the lines of the receipt: for each item a description, a price and a category. You find them in the <bdi class="ui">Purchased items</bdi> section of the review and of the detail.</p>
+<ul>
+<li>Tap a line to correct its description, price or category.</li>
+<li><bdi class="ui">Add item</bdi> adds a line that the reading missed.</li>
+<li>Below the list you see the sum of the items. If it does not match the <bdi class="ui">Final price</bdi> a warning appears: usually a line is missing or a price was misread.</li>
+</ul>
+<h2>Categories</h2>
+<p>The list of categories is fixed and translated into the app language:</p>
+<p><bdi class="ui">Groceries</bdi> · <bdi class="ui">Beverages</bdi> · <bdi class="ui">Household and cleaning</bdi> · <bdi class="ui">Personal care</bdi> · <bdi class="ui">Health</bdi> · <bdi class="ui">Clothing</bdi> · <bdi class="ui">Home and furnishing</bdi> · <bdi class="ui">Electronics</bdi> · <bdi class="ui">Transport and fuel</bdi> · <bdi class="ui">Dining out</bdi> · <bdi class="ui">Other</bdi></p>
+<p>An item the reading cannot classify stays <bdi class="ui">No category</bdi>.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="archive">The receipt archive</h1>
+<p>The <bdi class="ui">Receipts</bdi> section lists all saved receipts, the most recent first.</p>
+<h2>Searching and filtering</h2>
+<ul>
+<li><p>The search box finds the sequence number, the merchant or the text of the notes.</p>
+</li>
+<li><p>The status filter shows <bdi class="ui">All</bdi>, <bdi class="ui">Needs review</bdi>, <bdi class="ui">Verified</bdi>, <bdi class="ui">Email sent</bdi> or <bdi class="ui">Email not sent</bdi>.</p>
+</li>
+<li><p><bdi class="ui">📅 Date filters</bdi> opens the filters for <bdi class="ui">Receipt date</bdi> and <bdi class="ui">Capture date</bdi>: tick the box next to each date you want to use. <bdi class="ui">Clear date filters</bdi> removes them all.</p>
+</li>
+</ul>
+<h2>Working on several receipts</h2>
+<p>Select receipts with the box next to each one, or all of them with the box at the top of the list, then use <bdi class="ui">✉ Email</bdi>, <bdi class="ui">↻ Rescan</bdi> or <bdi class="ui">🗑 Delete</bdi>.</p>
+<h2 id="receipt-detail">Receipt detail</h2>
+<p>Tap a receipt to open its detail.</p>
+<ul>
+<li><strong>Image</strong>: the button above the image switches between <bdi class="ui">✨ Cleaned</bdi> and <bdi class="ui">📷 Original</bdi>. <bdi class="ui">🔍 Zoom</bdi> opens it full screen: <bdi class="ui">Pinch with two fingers to zoom · Double-tap for quick zoom</bdi>.</li>
+<li><strong>Data</strong>: correct the fields as in the <a href="#review">review</a> and press <bdi class="ui">Save</bdi>.</li>
+<li><strong>Items</strong>: see <a href="#items">Items and categories</a>.</li>
+<li><strong>Actions</strong>: <bdi class="ui">Retry with AI</bdi>, <bdi class="ui">Share PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">Send Email</bdi> (<a href="#send-email">e-mail</a>) and <bdi class="ui">Delete</bdi>.</li>
+</ul>
+<h2 id="rescan">Rescan</h2>
+<p>Reads the selected receipts again with a recognizer of your choice, for example after capturing at the <bdi class="ui">Original image only</bdi> level or to try an AI provider. Select the receipts, press <bdi class="ui">↻ Rescan</bdi>, choose the <bdi class="ui">Recognition provider</bdi> and confirm with <bdi class="ui">Rescan</bdi>. Progress is shown receipt by receipt and you can stop with <bdi class="ui">Cancel</bdi>: those already processed stay updated.</p>
+<h2 id="delete">Deleting</h2>
+<p><bdi class="ui">🗑 Delete</bdi> deletes the selected receipts, with their images, after a confirmation. From the detail, <bdi class="ui">Delete</bdi> deletes only the open receipt.</p>
+<p>A receipt goes with its images, its PDF and its copies in the session archive; with the last receipt of a closed session the whole session folder goes. These remain: PDFs that collect several receipts, .zip files already exported, the diagnostic data of a session that still has other receipts, and anything you have already sent or shared.</p>
+<p>At startup the app also removes files left without a receipt, for example after deletions made with earlier versions or after cancelled captures. It only touches what has not changed for at least an hour; PDFs that collect several receipts and exported .zip files stay.</p>
+<p>Deleting is permanent: there is no recycle bin.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="recognition">Recognition</h1>
+<p>Recognition reads the amount, date, merchant and, if requested, the items. Set it up in <bdi class="ui">Settings</bdi> › <bdi class="ui">AI recognizer</bdi>: choose the provider at the top and set its parameters below. Press <bdi class="ui">✓ Save settings</bdi> to confirm.</p>
+<h2>On the device or in the cloud</h2>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Where it works</th>
+<th>Network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Offline · Receipt ML Model (recommended)</bdi></td>
+<td>On the device, with models trained for receipts</td>
+<td>No</td>
+</tr>
+<tr>
+<td><bdi class="ui">Offline · System OCR + Parser</bdi></td>
+<td>On the device, with the operating system's text reading</td>
+<td>No</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>In the provider's cloud</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><bdi class="ui">Custom endpoint (OpenAI-compatible)</bdi></td>
+<td>On a compatible server of yours, HTTPS only</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Cloud providers receive the image of the receipt and usually read folded or faded receipts better. They need an API key: <bdi class="ui">Get API key from provider website</bdi> opens the provider's page where you get it, in the browser. The model field can stay empty to use the recommended one.</p>
+<p><bdi class="ui">🔌 Test recognizer</bdi> checks that key and model work.</p>
+<h2 id="ai-mode">When to use AI</h2>
+<p><bdi class="ui">Offline ↔ Cloud AI cascade mode</bdi> decides how device and cloud work together:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">On-device, AI on request</bdi></td>
+<td><bdi class="ui">Recognizes on-device (ONNX ML / OCR); for uncertain receipts you can press «Retry with AI».</bdi> (default)</td>
+</tr>
+<tr>
+<td><bdi class="ui">On-device only</bdi></td>
+<td><bdi class="ui">No receipt image ever leaves your phone or PC.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Auto AI on uncertain (Cascade)</bdi></td>
+<td><bdi class="ui">Analyzes on-device first; only receipts with uncertain price or date cascade immediately to cloud AI.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">AI always, device fallback (Primary)</bdi></td>
+<td><bdi class="ui">Every cropped receipt goes directly to the configured cloud AI; uses on-device only if offline.</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>With <bdi class="ui">On-device only</bdi> no image ever leaves the device, not even when you press <bdi class="ui">Retry with AI</bdi>.</p>
+<h2 id="offline-parameters">On-device recognition parameters</h2>
+<p>With an on-device provider these parameters appear. <bdi class="ui">Restore defaults</bdi> sets them all back to their initial values.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uncertainty threshold</td>
+<td>Below this confidence the receipt is <bdi class="ui">needs review</bdi> and, with automatic AI on uncertain receipts, goes to the cloud</td>
+</tr>
+<tr>
+<td><bdi class="ui">Crop the receipt automatically</bdi></td>
+<td>Crops the receipt out of the background; if you turn it off the whole image is kept</td>
+</tr>
+<tr>
+<td>Minimum confidence to crop</td>
+<td>How sure the crop must be to be applied</td>
+</tr>
+<tr>
+<td><bdi class="ui">Run OCR on the cleaned image</bdi></td>
+<td>Reads the text on the cleaned image instead of the original</td>
+</tr>
+<tr>
+<td><bdi class="ui">Remember verified merchants</bdi></td>
+<td>Recognizes merchants you have already verified more easily</td>
+</tr>
+<tr>
+<td><bdi class="ui">Use the ML models when data is missing</bdi></td>
+<td>Uses the ML models to look for data that text reading did not find</td>
+</tr>
+<tr>
+<td>Minimum confidence of ML fields</td>
+<td>How sure a value found by the ML models must be to be used</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>From the detail of a receipt, <bdi class="ui">Share PDF</bdi> creates the PDF and opens the phone's share sheet: you can save it, print it or send it with another app.</p>
+<p>PDFs attached to e-mails follow the settings in <bdi class="ui">Settings</bdi> › <bdi class="ui">PDF Composition</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">PDF layout for email batches</bdi></td>
+<td><bdi class="ui">One PDF per receipt</bdi>, or <bdi class="ui">One page per receipt (single PDF)</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Include detected attributes in PDF</bdi></td>
+<td><bdi class="ui">When disabled, the PDF page contains only the receipt image.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Receipt image in email PDF</bdi></td>
+<td><bdi class="ui">Cleaned image only (white background)</bdi> (default), <bdi class="ui">Original image only</bdi>, <bdi class="ui">Both images (cleaned + original)</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>The cleaned image exists only for receipts captured at the <bdi class="ui">Original + cleaned image</bdi> level or higher; otherwise the original goes into the PDF.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="email">Sending by e-mail</h1>
+<p>LiveReceipt sends receipts as attached PDFs, straight from your mailbox. Before sending, choose a connection; then, if you like, customize the subject and text.</p>
+<h2 id="email-connection">Connection</h2>
+<p>In <bdi class="ui">Settings</bdi> › <bdi class="ui">Sending</bdi> choose the <bdi class="ui">Email delivery method</bdi> at the top:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>Sign in with the Microsoft account: no password is stored</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>Sign in with the Google account: no password is stored</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi>, iCloud, Yahoo, Outlook and the other providers in the list</td>
+<td>Servers already filled in: enter the user name and an app password generated by your provider</td>
+</tr>
+<tr>
+<td><bdi class="ui">Custom SMTP</bdi></td>
+<td>You enter server, port and security yourself, for example for company mail or certified e-mail</td>
+</tr>
+<tr>
+<td><bdi class="ui">OS Share</bdi></td>
+<td>No direct sending: the PDF goes to the operating system and you send it with the app you prefer</td>
+</tr>
+</tbody>
+</table>
+<p>With Microsoft sign-in the app copies a code and opens the sign-in page in a window inside the app: paste the code, sign in and return to the app.</p>
+<p>Passwords are stored encrypted on the device. <bdi class="ui">🔌 Test email delivery</bdi> checks the connection and sends a test message.</p>
+<p>In the same section you set the default recipient. If you leave it empty, the address is asked for at each sending.</p>
+<h2 id="email-templates">Subject and text</h2>
+<p>In <bdi class="ui">Settings</bdi> › <bdi class="ui">Email Composition</bdi> there are two templates: one for sending a single receipt, one for multiple sendings. Press <bdi class="ui">✏ Edit</bdi> to change them. Tags in curly braces are replaced when the message is sent:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">Receipt date</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">Detected amount</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">Merchant name</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">Receipt progressive number</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">Number of receipts</bdi>, in multiple sendings</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">Total amount</bdi>, in multiple sendings</td>
+</tr>
+</tbody>
+</table>
+<p>In the editor tap a tag to insert it where the cursor is.</p>
+<h2 id="send-email">Sending</h2>
+<ul>
+<li><strong>A single receipt</strong>: in the detail press <bdi class="ui">Send Email</bdi>.</li>
+<li><strong>Several receipts</strong>: select them in the list and press <bdi class="ui">✉ Email</bdi>.</li>
+</ul>
+<p>For multiple sendings choose the <bdi class="ui">Batch delivery mode</bdi>: <bdi class="ui">1 single summary email with all PDFs attached</bdi>, or <bdi class="ui">1 separate email per receipt</bdi>. The PDFs follow the settings in the <a href="#pdf">PDF</a> chapter.</p>
+<p>After sending, the receipt shows as <bdi class="ui">Email sent</bdi>. If sending fails the receipt shows as <bdi class="ui">Email failed</bdi> and you can try again; when some receipts are <bdi class="ui">Queued</bdi>, a 🔄 button appears in the list to send them again.</p>
+<p>Sending needs a network connection.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="privacy">Data and privacy</h1>
+<h2>What stays on the device</h2>
+<p>Receipts, images, data read, settings and passwords stay on the device. Passwords and keys are stored encrypted. LiveReceipt has no online service of its own. It contains no advertising, and the developer receives no usage statistics of their own about you. Some included components do send technical data: Google ML Kit, which reads text on the device, sends Google information about the device, the app, performance and diagnostics; Microsoft ONNX Runtime may send Microsoft technical usage data.</p>
+<h2>What leaves the device</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What is sent</th>
+<th>To whom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recognition with a cloud provider, <bdi class="ui">Retry with AI</bdi> or a rescan with AI</td>
+<td>The image of the receipt</td>
+<td>The AI provider you chose</td>
+</tr>
+<tr>
+<td>Sending by e-mail</td>
+<td>The PDFs and the text of the message</td>
+<td>Your mail service and the recipient</td>
+</tr>
+<tr>
+<td>Microsoft or Google sign-in</td>
+<td>Your sign-in details, entered on the provider's page</td>
+<td>Microsoft or Google</td>
+</tr>
+</tbody>
+</table>
+<p>With <bdi class="ui">On-device only</bdi> and <bdi class="ui">OS Share</bdi> the app itself sends neither receipts nor the data read over the network; the technical data of the components described above remain possible.</p>
+<h2 id="diagnostics">Session archive and diagnostics</h2>
+<p>Each scan is a session. In <bdi class="ui">Settings</bdi> › <bdi class="ui">Archive &amp; Debug</bdi> you choose how much of each one to keep:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What is saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Receipts &amp; log (default, lightweight)</bdi></td>
+<td><bdi class="ui">Keeps deskewed crops, the session.json snapshot with corrections, and the diagnostics.jsonl event log (~1–3 MB per session).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">With intermediate recognition stages</bdi></td>
+<td><bdi class="ui">Also saves the original full frame and 6 visual maps per shot (reflectance, text seeds, ONNX/RANSAC candidates, deskew, OCR fields) even if cancelled (~5–15 MB).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Debug live frames (for PC SessionReplay)</bdi></td>
+<td><bdi class="ui">Also records all live camera frames in frames/frames.jsonl to replay the entire session on desktop with SessionReplay (~15–40 MB per session).</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>The higher levels are only for analysing a recognition problem and take up a lot of space.</p>
+<p><bdi class="ui">📦 Export full archive (.zip)</bdi> creates a .zip archive of all sessions, to share if you are asked to help analyse a problem. It contains the receipt images: share it only with whoever needs to see them.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">Troubleshooting</h1>
+<p><strong>The frame does not turn green.</strong>
+The receipt does not stand out from the background or it is moving. Lay it on a dark, even surface, frame it whole and hold the device still. In low light turn on the torch.</p>
+<p><strong>The frame cuts off part of the receipt.</strong>
+Move the device back a little, so there is background around every edge. For very long receipts capture at <bdi class="ui">High (2560 px)</bdi>.</p>
+<p><strong>The amount or the date is wrong.</strong>
+Correct it in the review or in the detail. If it happens often, try <bdi class="ui">Retry with AI</bdi>, choose a cloud provider or raise the <a href="#capture-settings">resolution</a>.</p>
+<p><strong>Capturing is slow.</strong>
+Choose a lower <a href="#capture-settings">capture level</a> or a lower resolution. Receipts captured with little work can be read later.</p>
+<p><strong>The <bdi class="ui">Retry with AI</bdi> button does nothing or gives an error.</strong>
+It needs a network connection and a cloud provider with a valid key: check it with <bdi class="ui">🔌 Test recognizer</bdi>. With <bdi class="ui">On-device only</bdi> AI is never used.</p>
+<p><strong>The e-mail is not sent.</strong>
+Test the connection with <bdi class="ui">🔌 Test email delivery</bdi>. With Gmail, iCloud, Yahoo and many other providers you need an app password, not the usual mailbox password. Check the network as well.</p>
+<p><strong>The sum of the items does not match the total.</strong>
+A line is missing, or a discount or price was misread: correct the <a href="#items">items</a> in the detail.</p>
+<p><strong>The camera does not start.</strong>
+Grant the camera permission in the phone's system settings and reopen the app. Meanwhile you can import photos.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="platforms">Smartphone and Desktop differences</h1>
+<p>LiveReceipt exists as a smartphone app (Android) and as a Desktop application for Windows, macOS and Linux. The features are the same, with these differences:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Smartphone</th>
+<th>Desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td>Three tabs at the bottom</td>
+<td>Sidebar on the left</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>Phone camera, with torch</td>
+<td>Webcam, if present</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Phone photos</td>
+<td>Files from disk</td>
+</tr>
+<tr>
+<td>Multiple selection</td>
+<td>Boxes in the list: e-mail, rescan, delete</td>
+<td><bdi class="ui">✉ Send session / list</bdi> sends the list shown</td>
+</tr>
+<tr>
+<td>Rescan with a recognizer of your choice</td>
+<td>Yes</td>
+<td>No: <bdi class="ui">🤖 Retry with AI</bdi></td>
+</tr>
+<tr>
+<td>Image zoom</td>
+<td>Yes, with your fingers</td>
+<td>No</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Phone share sheet</td>
+<td>Opens in the PDF reader</td>
+</tr>
+<tr>
+<td>Microsoft sign-in</td>
+<td>Window inside the app</td>
+<td>System browser</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td><strong>?</strong> button on every screen</td>
+<td><bdi class="ui">Manual</bdi> in the sidebar and the <strong>F1</strong> key</td>
+</tr>
+<tr>
+<td>Session export</td>
+<td>The whole archive in one .zip</td>
+<td>One session at a time, plus the folder</td>
+</tr>
+</tbody>
+</table>
+<p>Receipts are not synchronized between devices: each one has its own archive.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+</main>
+</body>
+</html>

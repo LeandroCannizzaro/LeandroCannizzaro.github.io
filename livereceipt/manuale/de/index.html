@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="de" dir="ltr" class="light mobile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveReceipt &#183; Handbuch</title>
+<style>
+/* LiveReceipt user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/livereceipt/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/livereceipt/en/">← LiveReceipt</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><a lang="ar" href="../ar/">العربية</a> · <strong lang="de">Deutsch</strong> · <a lang="en" href="../en/">English</a> · <a lang="es" href="../es/">Espa&#241;ol</a> · <a lang="fr" href="../fr/">Fran&#231;ais</a> · <a lang="it" href="../it/">Italiano</a> · <a lang="ja" href="../ja/">日本語</a> · <a lang="ru" href="../ru/">Русский</a> · <a lang="zh" href="../zh/">中文</a></nav>
+<header><h1 class="manual-title">LiveReceipt · Handbuch</h1><p class="notice">Diese &#220;bersetzung wurde mit k&#252;nstlicher Intelligenz erstellt und nicht von Muttersprachlern gepr&#252;ft.</p></header>
+<nav id="contents" class="toc"><h2>Inhalt</h2><ol><li><a href="#getting-started">Erste Schritte</a></li><li><a href="#capture">Einen Beleg erfassen</a></li><li><a href="#capture-settings">Erfassungseinstellungen</a></li><li><a href="#review">Pr&#252;fen und korrigieren</a></li><li><a href="#items">Artikel und Kategorien</a></li><li><a href="#archive">Das Belegarchiv</a></li><li><a href="#recognition">Erkennung</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Per E-Mail senden</a></li><li><a href="#privacy">Daten und Datenschutz</a></li><li><a href="#troubleshooting">Fehlerbehebung</a></li><li><a href="#platforms">Unterschiede zwischen Smartphone und Desktop</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">Erste Schritte</h1>
+<p>LiveReceipt fotografiert Belege, schneidet sie zu, liest Betrag, Datum und Händler aus und speichert sie in einem Archiv auf dem Gerät. Von dort aus können Sie sie korrigieren, in ein PDF umwandeln und per E-Mail versenden, zum Beispiel für eine Reisekostenabrechnung.</p>
+<p>Alles, was zum Erfassen und Lesen von Belegen nötig ist, steckt in der App: Eine Netzwerkverbindung brauchen Sie nur, wenn Sie einen KI-Erkenner in der Cloud wählen oder E-Mails senden.</p>
+<h2>Die drei Bereiche der App</h2>
+<p>Unten finden Sie drei Registerkarten:</p>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Wofür er da ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Erfassen</bdi></td>
+<td>Belege mit der Kamera erfassen oder Bilder importieren</td>
+</tr>
+<tr>
+<td><bdi class="ui">Belege</bdi></td>
+<td>Gespeicherte Belege suchen, prüfen, korrigieren, senden und löschen</td>
+</tr>
+<tr>
+<td><bdi class="ui">Einstellungen</bdi></td>
+<td>Festlegen, wie erfasst, erkannt und gesendet wird und welche Sprache gilt</td>
+</tr>
+</tbody>
+</table>
+<h2>Berechtigungen</h2>
+<p>Beim ersten Scanvorgang fragt die App nach der Kameraberechtigung. Wenn Sie sie verweigern, können Sie weiterhin Bilder importieren, die bereits auf dem Telefon gespeichert sind; um die Kamera zu nutzen, erteilen Sie die Berechtigung in den Systemeinstellungen des Telefons.</p>
+<h2 id="language">Sprache</h2>
+<p>Die App ist in 9 Sprachen verfügbar. Zum Wechseln öffnen Sie <bdi class="ui">Einstellungen</bdi>, Abschnitt <bdi class="ui">Lokalisierung</bdi>, wählen die Sprache und drücken <bdi class="ui">✓ Einstellungen speichern</bdi>. Auch dieses Handbuch folgt der gewählten Sprache; auf Arabisch läuft der Text von rechts nach links.</p>
+<h2>Dieses Handbuch öffnen</h2>
+<p>Drücken Sie die Schaltfläche <strong>?</strong> oben auf jedem Bildschirm: Das Handbuch öffnet sich an der Stelle, an der dieser Bildschirm beschrieben wird. Von dort führt <bdi class="ui">Inhalt</bdi> zu allen anderen Kapiteln. Zurück zur App gelangen Sie mit <bdi class="ui">Schließen</bdi> oder der Zurück-Taste.</p>
+<p>Das Handbuch funktioniert auch ohne Netzwerk.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="capture">Einen Beleg erfassen</h1>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjUyMCI+DQogIDxyZWN0IHg9IjIwIiB5PSIxMCIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI1MDAiIHJ4PSIzNiIgZmlsbD0iIzFlMWUyMiIvPg0KICA8cmVjdCB4PSIzNCIgeT0iMzQiIHdpZHRoPSIyOTIiIGhlaWdodD0iNDUyIiByeD0iMjAiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQgMTgwIDIzMCkiPg0KICAgIDxyZWN0IHg9IjExOCIgeT0iMTEwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjIzMCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9IjEzNiIgeTE9IjE0MCIgeDI9IjIyNCIgeTI9IjE0MCIvPjxsaW5lIHgxPSIxMzYiIHkxPSIxNjUiIHgyPSIyMDAiIHkyPSIxNjUiLz4NCiAgICAgIDxsaW5lIHgxPSIxMzYiIHkxPSIxOTAiIHgyPSIyMjQiIHkyPSIxOTAiLz48bGluZSB4MT0iMTM2IiB5MT0iMjE1IiB4Mj0iMTkwIiB5Mj0iMjE1Ii8+DQogICAgICA8bGluZSB4MT0iMTM2IiB5MT0iMjQwIiB4Mj0iMjI0IiB5Mj0iMjQwIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjMwMCIgeDI9IjIyNCIgeTI9IjMwMCIvPg0KICAgIDwvZz4NCiAgICA8cmVjdCB4PSIxMTIiIHk9IjEwNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSIyNDIiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMTgpIiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8L2c+DQogIDxyZWN0IHg9IjUwIiB5PSI1MiIgd2lkdGg9IjgwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMwMDAiIG9wYWNpdHk9IjAuNjUiLz4NCiAgPGNpcmNsZSBjeD0iMjQ2IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yNDkgNTMgTDIzOSA2OCBMMjQ2IDY4IEwyNDMgODAgTDI1NCA2NCBMMjQ3IDY0IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iNjYiIHI9IjE5IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQ1IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjU1Ii8+DQogIDxwYXRoIGQ9Ik0yODcgNjEgYTcgNyAwIDEgMSA5IDcgdjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iNzciIHI9IjIiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iOTgiIGN5PSI0MzIiIHI9IjI3IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNTUiLz4NCiAgPHBhdGggZD0iTTg2IDQyMiBoMjQgdjIwIGgtMjQgeiBNODYgNDM4IGw3IC03IGw2IDYgbDQgLTQgbDcgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSIxODAiIGN5PSI0MzIiIHI9IjM2IiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIwLjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+DQogIDxwYXRoIGQ9Ik0xNzAgNDE2IEwxOTYgNDMyIEwxNzAgNDQ4IFoiIGZpbGw9IiNmZmYiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDMyIiByPSIyOSIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iMC40IiBzdHJva2U9IiMyN2FlNjAiIHN0cm9rZS13aWR0aD0iMyIvPg0KICA8cGF0aCBkPSJNMjQ5IDQyNSBoNiBsMyAtNCBoOCBsMyA0IGg2IHYxOSBoLTI2IHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iMjYyIiBjeT0iNDM0IiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+DQogIDxnIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPg0KICAgIDxjaXJjbGUgY3g9Ijk4IiBjeT0iMzg0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9Ijk4IiB5PSIzODkiPjE8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iMzc4IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjE4MCIgeT0iMzgzIj4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjI2MiIgY3k9IjM4NCIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIyNjIiIHk9IjM4OSI+MzwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIyNDYiIGN5PSIxMDQiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iMjQ2IiB5PSIxMDkiPjQ8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iMjk0IiBjeT0iMTA0IiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjI5NCIgeT0iMTA5Ij41PC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjkwIiBjeT0iMTAwIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjkwIiB5PSIxMDUiPjY8L3RleHQ+DQogIDwvZz4NCjwvc3ZnPg0K" alt="Erfassungsbildschirm: 1 Import, 2 Start oder Stopp, 3 Aufnahme, 4 Taschenlampe, 5 Handbuch, 6 Zähler" /></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Steuerung</th>
+<th>Funktion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Import</td>
+<td>Lädt ein oder mehrere bereits auf dem Telefon gespeicherte Bilder</td>
+</tr>
+<tr>
+<td>2</td>
+<td>▶ / ■</td>
+<td>Startet die Erfassung mit der Kamera; ■ beendet sie</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kamera</td>
+<td>Nimmt den Beleg auf, wenn der Rahmen grün ist (Modus <bdi class="ui">Schnell manuell</bdi>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Taschenlampe</td>
+<td>Schaltet das Telefonlicht während der Erfassung ein oder aus</td>
+</tr>
+<tr>
+<td>5</td>
+<td>?</td>
+<td>Öffnet dieses Handbuch</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Zähler</td>
+<td>Wie viele Belege Sie im aktuellen Scan erfasst haben</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Drücken Sie ▶ in der Mitte.</li>
+<li>Erfassen Sie den gesamten Beleg, auf einem Untergrund, der sich vom Papier abhebt.</li>
+<li>Der Rahmen um den Beleg ist orange, während die App ihn ausrichtet, und wird <strong>grün</strong>, wenn er ruhig ist.</li>
+<li>Je nach <a href="#capture-modes">Erfassungsmodus</a> wird der Beleg automatisch gespeichert, nach der Prüfung oder wenn Sie Kamera drücken.</li>
+<li>Erfassen Sie den nächsten. Wenn Sie fertig sind, drücken Sie ■: Wenn Sie mindestens einen Beleg erfasst haben, öffnet sich die Belegliste.</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Oranger Rahmen, während die App den Beleg ausrichtet, grün wenn er bereit ist" /></p>
+<p>Eine Meldung oben zeigt an, was gerade geschieht, zum Beispiel <bdi class="ui">Beleg ausrichten und ruhig halten...</bdi> oder <bdi class="ui">Beleg vor kontrastreichem Hintergrund einrahmen</bdi>.</p>
+<h2 id="capture-modes">Erfassungsmodi</h2>
+<p>Der Modus entscheidet, was geschieht, wenn der Rahmen grün wird. Wählen Sie ihn unter <bdi class="ui">Einstellungen</bdi> › <bdi class="ui">Erfassung &amp; KI</bdi> › <bdi class="ui">Erfassungsmodus</bdi>.</p>
+<table>
+<thead>
+<tr>
+<th>Modus</th>
+<th>Wenn der Rahmen grün ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Schnell automatisch</bdi></td>
+<td>Der Beleg wird sofort erfasst und gespeichert; die Erfassung geht weiter</td>
+</tr>
+<tr>
+<td><bdi class="ui">Schnell manuell</bdi></td>
+<td>Die App wartet, bis Sie die Aufnahmetaste drücken, und speichert dann direkt</td>
+</tr>
+<tr>
+<td><bdi class="ui">Mit Prüfung</bdi></td>
+<td>Der Bildschirm <a href="#review">Prüfung</a> öffnet sich: OK speichert den Beleg, <bdi class="ui">Abbrechen</bdi> verwirft ihn und die Erfassung wird fortgesetzt</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">Mit Prüfung</bdi> ist der Standardmodus: Er ist am sichersten, wenn die gelesenen Daten sofort geprüft werden müssen.</p>
+<h2>Bilder importieren</h2>
+<p>Drücken Sie Import (1) und wählen Sie ein oder mehrere Fotos. Jedes Bild wird zugeschnitten und wie ein mit der Kamera erfasster Beleg gelesen. Bei einem einzelnen Bild öffnet sich die Detailansicht, sonst die Liste.</p>
+<h2>Tipps für eine gute Aufnahme</h2>
+<ul>
+<li>Legen Sie den Beleg auf eine dunkle, gleichmäßige Fläche: Die Papierkante wird leichter erkannt.</li>
+<li>Glätten Sie Falten und vermeiden Sie Spiegelungen und Schatten auf dem Text; bei wenig Licht nutzen Sie die Taschenlampe.</li>
+<li>Erfassen Sie den gesamten Beleg, ohne Kopfzeile oder Gesamtsumme abzuschneiden.</li>
+<li>Halten Sie das Gerät ruhig, bis der Rahmen grün wird.</li>
+</ul>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="capture-settings">Erfassungseinstellungen</h1>
+<p>Unter <bdi class="ui">Einstellungen</bdi> › <bdi class="ui">Erfassung &amp; KI</bdi> legen Sie fest, wie die Erfassung arbeitet. Nach jeder Änderung drücken Sie <bdi class="ui">✓ Einstellungen speichern</bdi>.</p>
+<h2>Modus</h2>
+<p>Was geschieht, wenn der Rahmen grün wird: siehe <a href="#capture-modes">Erfassungsmodi</a>.</p>
+<h2>Erfassungsstufe</h2>
+<p>Wie viel Arbeit die App bei jeder Aufnahme leistet. Weniger Arbeit bedeutet eine schnellere Erfassung.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTkwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjE5MCI+DQogIDxkZWZzPg0KICAgIDxnIGlkPSJyIj4NCiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMTIiIHJ4PSIzIiBmaWxsPSIjZjdmNGVjIiBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iMiIvPg0KICAgICAgPGcgc3Ryb2tlPSIjY2ZjOWI4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+DQogICAgICAgIDxsaW5lIHgxPSIxMCIgeTE9IjE4IiB4Mj0iNTQiIHkyPSIxOCIvPjxsaW5lIHgxPSIxMCIgeTE9IjMyIiB4Mj0iNDAiIHkyPSIzMiIvPg0KICAgICAgICA8bGluZSB4MT0iMTAiIHkxPSI0NiIgeDI9IjU0IiB5Mj0iNDYiLz48bGluZSB4MT0iMTAiIHkxPSI2MCIgeDI9IjM0IiB5Mj0iNjAiLz4NCiAgICAgICAgPGxpbmUgeDE9IjMwIiB5MT0iOTIiIHgyPSI1NCIgeTI9IjkyIi8+DQogICAgICA8L2c+DQogICAgPC9nPg0KICAgIDxnIGlkPSJjbGVhbiI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzFhNWY3YSIvPjxwYXRoIGQ9Ik0wIC02IEwyIC0yIEw2IDAgTDIgMiBMMCA2IEwtMiAyIEwtNiAwIEwtMiAtMiBaIiBmaWxsPSIjZmZmIi8+PC9nPg0KICAgIDxnIGlkPSJkYXRhIj48cmVjdCB4PSItMjYiIHk9Ii05IiB3aWR0aD0iNTIiIGhlaWdodD0iMTgiIHJ4PSI5IiBmaWxsPSIjMjdhZTYwIi8+DQogICAgICA8bGluZSB4MT0iLTE2IiB5MT0iMCIgeDI9IjE2IiB5Mj0iMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz4NCiAgICA8ZyBpZD0iaXRlbXMiPjxyZWN0IHg9Ii0yNiIgeT0iLTIwIiB3aWR0aD0iNTIiIGhlaWdodD0iNDAiIHJ4PSI2IiBmaWxsPSIjZjRhNjFlIi8+DQogICAgICA8ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICAgICAgPGxpbmUgeDE9Ii0xNiIgeTE9Ii05IiB4Mj0iMTYiIHkyPSItOSIvPjxsaW5lIHgxPSItMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIwIi8+PGxpbmUgeDE9Ii0xNiIgeTE9IjkiIHgyPSIxNiIgeTI9IjkiLz48L2c+PC9nPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMTkwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPHVzZSBocmVmPSIjciIgeD0iMzMiIHk9IjQwIi8+DQogIDx1c2UgaHJlZj0iI3IiIHg9IjE1OCIgeT0iNDAiLz48dXNlIGhyZWY9IiNjbGVhbiIgeD0iMjIyIiB5PSI0MCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSIyODMiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjM0NyIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSIzMTUiIHk9IjE2NCIvPg0KICA8dXNlIGhyZWY9IiNyIiB4PSI0MDgiIHk9IjQwIi8+PHVzZSBocmVmPSIjY2xlYW4iIHg9IjQ3MiIgeT0iNDAiLz48dXNlIGhyZWY9IiNkYXRhIiB4PSI0NDAiIHk9IjE2NCIvPjx1c2UgaHJlZj0iI2l0ZW1zIiB4PSI0NzQiIHk9IjEyOCIvPg0KICA8ZyBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIj4NCiAgICA8Y2lyY2xlIGN4PSI2NSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjY1IiB5PSIyNyI+MTwvdGV4dD4NCiAgICA8Y2lyY2xlIGN4PSIxOTAiIGN5PSIyMiIgcj0iMTIiIGZpbGw9IiMxYTVmN2EiLz48dGV4dCB4PSIxOTAiIHk9IjI3Ij4yPC90ZXh0Pg0KICAgIDxjaXJjbGUgY3g9IjMxNSIgY3k9IjIyIiByPSIxMiIgZmlsbD0iIzFhNWY3YSIvPjx0ZXh0IHg9IjMxNSIgeT0iMjciPjM8L3RleHQ+DQogICAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMjIiIHI9IjEyIiBmaWxsPSIjMWE1ZjdhIi8+PHRleHQgeD0iNDQwIiB5PSIyNyI+NDwvdGV4dD4NCiAgPC9nPg0KPC9zdmc+DQo=" alt="Die vier Stufen: 1 nur Bild, 2 auch das bereinigte Bild, 3 auch die Basisdaten, 4 auch die Artikel" /></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Stufe</th>
+<th>Was Sie erhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><bdi class="ui">Nur Originalbild</bdi></td>
+<td>Der zugeschnittene, begradigte Beleg, ohne Daten zu lesen. In der Liste erscheint er als <bdi class="ui">Nur Bild</bdi></td>
+</tr>
+<tr>
+<td>2</td>
+<td><bdi class="ui">Original + bereinigtes Bild</bdi></td>
+<td>Zusätzlich eine bereinigte Version auf weißem Hintergrund, besser lesbar und für das PDF geeignet</td>
+</tr>
+<tr>
+<td>3</td>
+<td><bdi class="ui">Bilder + Basisdaten</bdi></td>
+<td>Zusätzlich Betrag, Datum und Händler, die vom Beleg gelesen wurden (Standard)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><bdi class="ui">Bilder + vollständige Daten</bdi></td>
+<td>Zusätzlich die <a href="#items">gekauften Artikel</a>, mit Preis und Kategorie</td>
+</tr>
+</tbody>
+</table>
+<p>Ein auf niedriger Stufe erfasster Beleg kann später mit einem <a href="#rescan">erneuten Scan</a> gelesen werden.</p>
+<h2>Bildauflösung</h2>
+<table>
+<thead>
+<tr>
+<th>Auflösung</th>
+<th>Wann Sie sie wählen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Hoch (2560 px)</bdi></td>
+<td>Kleine Schrift oder lange Belege (Standard)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Mittel (1920 px)</bdi></td>
+<td>Ein guter Kompromiss zwischen Geschwindigkeit und Lesbarkeit</td>
+</tr>
+<tr>
+<td><bdi class="ui">Niedrig (1280 px)</bdi></td>
+<td>Am schnellsten und leichtesten; kleine Schrift kann schlechter gelesen werden</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="review">Prüfen und korrigieren</h1>
+<p>Im Modus <bdi class="ui">Mit Prüfung</bdi> öffnet sich nach jeder Aufnahme der Bildschirm <bdi class="ui">Beleg bestätigen</bdi>. Oben sehen Sie die Miniaturansicht, die laufende Nummer, die Aufnahmezeit und den verwendeten Erkenner mit dem Ergebnis:</p>
+<ul>
+<li><bdi class="ui">Geprüft</bdi>: Die Hauptdaten wurden mit hoher Sicherheit gelesen;</li>
+<li><bdi class="ui">Zu prüfen</bdi>: Mindestens ein Wert, meist Betrag oder Datum, sollte geprüft werden.</li>
+</ul>
+<h2>Die Felder</h2>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Endbetrag</bdi></td>
+<td>Der gezahlte Gesamtbetrag. Dezimalstellen können mit Komma oder Punkt geschrieben werden</td>
+</tr>
+<tr>
+<td><bdi class="ui">Belegdatum</bdi></td>
+<td>Das auf dem Beleg gedruckte Datum</td>
+</tr>
+<tr>
+<td><bdi class="ui">Händler</bdi></td>
+<td>Der Name des Geschäfts oder Unternehmens</td>
+</tr>
+<tr>
+<td><bdi class="ui">Kategorie</bdi></td>
+<td>Nur in der Detailansicht: eine freie Bezeichnung für den gesamten Beleg, zum Beispiel eine Kategorie für die Kostenabrechnung</td>
+</tr>
+<tr>
+<td><bdi class="ui">Notizen</bdi></td>
+<td>Eine freie Notiz, zum Beispiel der Grund der Ausgabe</td>
+</tr>
+</tbody>
+</table>
+<p>Korrigieren Sie, was nötig ist, und drücken Sie dann <strong>OK</strong> zum Speichern oder <bdi class="ui">Abbrechen</bdi>, um den Beleg zu verwerfen und die Erfassung fortzusetzen.</p>
+<p>Dieselben Felder können Sie jederzeit in der <a href="#receipt-detail">Detailansicht</a> des Belegs ändern.</p>
+<h2>Wenn das Lesen nicht ausreicht</h2>
+<p>Wenn der Beleg <bdi class="ui">Zu prüfen</bdi> ist und Sie einen KI-Erkenner in der Cloud eingerichtet haben, öffnen Sie die Detailansicht und drücken <bdi class="ui">Mit KI wiederholen</bdi>: Das Bild wird an den gewählten Anbieter gesendet und die Felder werden aktualisiert. Eine Netzwerkverbindung ist erforderlich. Siehe <a href="#recognition">Erkennung</a>.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="items">Artikel und Kategorien</h1>
+<p>Auf der Stufe <bdi class="ui">Bilder + vollständige Daten</bdi> liest die App auch die Zeilen des Belegs: für jeden Artikel eine Beschreibung, einen Preis und eine Kategorie. Sie finden sie im Abschnitt <bdi class="ui">Gekaufte Artikel</bdi> der Prüfung und der Detailansicht.</p>
+<ul>
+<li>Tippen Sie auf eine Zeile, um Beschreibung, Preis oder Kategorie zu korrigieren.</li>
+<li><bdi class="ui">Artikel hinzufügen</bdi> fügt eine Zeile hinzu, die beim Lesen fehlt.</li>
+<li>Unter der Liste sehen Sie die Summe der Artikel. Stimmt sie nicht mit dem <bdi class="ui">Endbetrag</bdi> überein, erscheint eine Warnung: Meist fehlt eine Zeile oder ein Preis wurde falsch gelesen.</li>
+</ul>
+<h2>Kategorien</h2>
+<p>Die Liste der Kategorien ist fest und in die App-Sprache übersetzt:</p>
+<p><bdi class="ui">Lebensmittel</bdi> · <bdi class="ui">Getränke</bdi> · <bdi class="ui">Haushalt und Reinigung</bdi> · <bdi class="ui">Körperpflege</bdi> · <bdi class="ui">Gesundheit</bdi> · <bdi class="ui">Kleidung</bdi> · <bdi class="ui">Wohnen und Einrichtung</bdi> · <bdi class="ui">Elektronik</bdi> · <bdi class="ui">Verkehr und Kraftstoff</bdi> · <bdi class="ui">Gastronomie</bdi> · <bdi class="ui">Sonstiges</bdi></p>
+<p>Ein Artikel, den die Erkennung nicht zuordnen kann, bleibt <bdi class="ui">Ohne Kategorie</bdi>.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="archive">Das Belegarchiv</h1>
+<p>Der Bereich <bdi class="ui">Belege</bdi> listet alle gespeicherten Belege auf, die neuesten zuerst.</p>
+<h2>Suchen und filtern</h2>
+<ul>
+<li><p>Das Suchfeld findet die laufende Nummer, den Händler oder den Text der Notizen.</p>
+</li>
+<li><p>Der Statusfilter zeigt <bdi class="ui">Alle</bdi>, <bdi class="ui">Zu prüfen</bdi>, <bdi class="ui">Geprüft</bdi>, <bdi class="ui">E-Mail gesendet</bdi> oder <bdi class="ui">E-Mail nicht gesendet</bdi>.</p>
+</li>
+<li><p><bdi class="ui">📅 Datumsfilter</bdi> öffnet die Filter für <bdi class="ui">Belegdatum</bdi> und <bdi class="ui">Erfassungsdatum</bdi>: Markieren Sie das Kästchen neben jedem Datum, das Sie verwenden möchten. <bdi class="ui">Datumsfilter zurücksetzen</bdi> entfernt alle.</p>
+</li>
+</ul>
+<h2>Mit mehreren Belegen arbeiten</h2>
+<p>Wählen Sie Belege mit dem Kästchen neben jedem aus, oder alle mit dem Kästchen oben in der Liste, und nutzen Sie dann <bdi class="ui">✉ E-Mail</bdi>, <bdi class="ui">↻ Neu scannen</bdi> oder <bdi class="ui">🗑 Löschen</bdi>.</p>
+<h2 id="receipt-detail">Belegdetail</h2>
+<p>Tippen Sie auf einen Beleg, um seine Detailansicht zu öffnen.</p>
+<ul>
+<li><strong>Bild</strong>: Die Schaltfläche über dem Bild wechselt zwischen <bdi class="ui">✨ Bereinigt</bdi> und <bdi class="ui">📷 Original</bdi>. <bdi class="ui">🔍 Zoom</bdi> öffnet es im Vollbild: <bdi class="ui">Mit zwei Fingern zoomen · Doppeltippen für Schnellzoom</bdi>.</li>
+<li><strong>Daten</strong>: Korrigieren Sie die Felder wie in der <a href="#review">Prüfung</a> und drücken Sie <bdi class="ui">Speichern</bdi>.</li>
+<li><strong>Artikel</strong>: Siehe <a href="#items">Artikel und Kategorien</a>.</li>
+<li><strong>Aktionen</strong>: <bdi class="ui">Mit KI wiederholen</bdi>, <bdi class="ui">PDF teilen</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">E-Mail senden</bdi> (<a href="#send-email">E-Mail</a>) und <bdi class="ui">Löschen</bdi>.</li>
+</ul>
+<h2 id="rescan">Erneut scannen</h2>
+<p>Liest die ausgewählten Belege erneut mit einem Erkenner Ihrer Wahl, zum Beispiel nach einer Erfassung auf Stufe <bdi class="ui">Nur Originalbild</bdi> oder um einen KI-Anbieter zu testen. Wählen Sie die Belege aus, drücken Sie <bdi class="ui">↻ Neu scannen</bdi>, wählen Sie den <bdi class="ui">Erkennungsanbieter</bdi> und bestätigen Sie mit <bdi class="ui">Neu scannen</bdi>. Der Fortschritt wird Beleg für Beleg angezeigt und Sie können mit <bdi class="ui">Abbrechen</bdi> abbrechen: Bereits verarbeitete bleiben aktualisiert.</p>
+<h2 id="delete">Löschen</h2>
+<p><bdi class="ui">🗑 Löschen</bdi> löscht die ausgewählten Belege mit ihren Bildern nach einer Bestätigung. Aus der Detailansicht löscht <bdi class="ui">Löschen</bdi> nur den geöffneten Beleg.</p>
+<p>Mit einem Beleg werden seine Bilder, seine PDF-Datei und seine Kopien im Sitzungsarchiv gelöscht; mit dem letzten Beleg einer abgeschlossenen Sitzung verschwindet der gesamte Sitzungsordner. Erhalten bleiben PDF-Dateien mit mehreren Belegen, bereits exportierte .zip-Dateien, die Diagnosedaten einer Sitzung mit weiteren Belegen und alles, was du bereits gesendet oder geteilt hast.</p>
+<p>Beim Start löscht die App außerdem Dateien, zu denen es keinen Beleg mehr gibt, etwa nach Löschvorgängen mit früheren Versionen oder nach abgebrochenen Erfassungen. Betroffen ist nur, was seit mindestens einer Stunde nicht geändert wurde; PDF-Dateien mit mehreren Belegen und exportierte .zip-Dateien bleiben erhalten.</p>
+<p>Das Löschen ist endgültig: Es gibt keinen Papierkorb.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="recognition">Erkennung</h1>
+<p>Die Erkennung liest Betrag, Datum, Händler und – falls gewünscht – die Artikel. Richten Sie sie unter <bdi class="ui">Einstellungen</bdi> › <bdi class="ui">KI-Erkennung</bdi> ein: Wählen Sie oben den Anbieter und stellen Sie darunter seine Parameter ein. Drücken Sie <bdi class="ui">✓ Einstellungen speichern</bdi> zum Bestätigen.</p>
+<h2>Auf dem Gerät oder in der Cloud</h2>
+<table>
+<thead>
+<tr>
+<th>Anbieter</th>
+<th>Wo er arbeitet</th>
+<th>Netzwerk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Offline · Beleg-ML-Modell (empfohlen)</bdi></td>
+<td>Auf dem Gerät, mit auf Belege trainierten Modellen</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td><bdi class="ui">Offline · System-OCR + Parser</bdi></td>
+<td>Auf dem Gerät, mit der Texterkennung des Betriebssystems</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td>DeepSeek, Google Gemini, Anthropic Claude, OpenAI, xAI Grok, Mistral, OpenRouter</td>
+<td>In der Cloud des Anbieters</td>
+<td>Ja</td>
+</tr>
+<tr>
+<td><bdi class="ui">Benutzerdefinierter Endpunkt (OpenAI-kompatibel)</bdi></td>
+<td>Auf einem kompatiblen Server von Ihnen, nur HTTPS</td>
+<td>Ja</td>
+</tr>
+</tbody>
+</table>
+<p>Cloud-Anbieter erhalten das Bild des Belegs und lesen gefaltete oder verblasste Belege in der Regel besser. Sie brauchen einen API-Schlüssel: <bdi class="ui">API-Schlüssel auf der Anbieter-Website abrufen</bdi> öffnet im Browser die Seite des Anbieters, auf der Sie ihn erhalten. Das Modellfeld kann leer bleiben, um das empfohlene zu verwenden.</p>
+<p><bdi class="ui">🔌 Erkennung testen</bdi> prüft, ob Schlüssel und Modell funktionieren.</p>
+<h2 id="ai-mode">Wann KI verwendet wird</h2>
+<p><bdi class="ui">Kaskadenmodus Offline ↔ Cloud-KI</bdi> entscheidet, wie Gerät und Cloud zusammenarbeiten:</p>
+<table>
+<thead>
+<tr>
+<th>Wahl</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Auf dem Gerät, KI auf Anfrage</bdi></td>
+<td><bdi class="ui">Erkennt lokal auf dem Gerät (ONNX ML / OCR); bei unsicheren Belegen «Mit KI wiederholen» drücken.</bdi> (Standard)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Nur auf dem Gerät</bdi></td>
+<td><bdi class="ui">Kein Belegbild verlässt jemals das Telefon oder den PC.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Auto-KI bei Unsicherheit (Kaskade)</bdi></td>
+<td><bdi class="ui">Analysiert zuerst lokal; nur Belege mit unsicherem Preis oder Datum werden an die Cloud-KI weitergeleitet.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Immer KI, Gerät als Fallback (Primär)</bdi></td>
+<td><bdi class="ui">Jeder zugeschnittene Beleg geht direkt an die konfigurierte Cloud-KI; lokal nur offline.</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Mit <bdi class="ui">Nur auf dem Gerät</bdi> verlässt kein Bild jemals das Gerät, auch nicht wenn Sie <bdi class="ui">Mit KI wiederholen</bdi> drücken.</p>
+<h2 id="offline-parameters">Parameter der Erkennung auf dem Gerät</h2>
+<p>Bei einem Anbieter auf dem Gerät erscheinen diese Parameter. <bdi class="ui">Standardwerte wiederherstellen</bdi> setzt sie alle auf die Ausgangswerte zurück.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsicherheitsschwelle</td>
+<td>Unter dieser Sicherheit ist der Beleg <bdi class="ui">zu prüfen</bdi> und geht bei automatischer KI für unsichere Belege in die Cloud</td>
+</tr>
+<tr>
+<td><bdi class="ui">Beleg automatisch zuschneiden</bdi></td>
+<td>Schneidet den Beleg aus dem Hintergrund heraus; wenn Sie es ausschalten, bleibt das ganze Bild erhalten</td>
+</tr>
+<tr>
+<td>Minimale Sicherheit für den Zuschnitt</td>
+<td>Wie sicher der Zuschnitt sein muss, um angewendet zu werden</td>
+</tr>
+<tr>
+<td><bdi class="ui">OCR auf dem bereinigten Bild</bdi></td>
+<td>Liest den Text auf dem bereinigten Bild statt auf dem Original</td>
+</tr>
+<tr>
+<td><bdi class="ui">Bestätigte Händler merken</bdi></td>
+<td>Erkennt Händler, die Sie bereits bestätigt haben, leichter</td>
+</tr>
+<tr>
+<td><bdi class="ui">ML-Modelle nutzen, wenn Daten fehlen</bdi></td>
+<td>Nutzt die ML-Modelle, um Daten zu suchen, die die Texterkennung nicht gefunden hat</td>
+</tr>
+<tr>
+<td>Minimale Sicherheit der ML-Felder</td>
+<td>Wie sicher ein von den ML-Modellen gefundener Wert sein muss, um verwendet zu werden</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>In der Detailansicht eines Belegs erstellt <bdi class="ui">PDF teilen</bdi> das PDF und öffnet das Freigabemenü des Telefons: Sie können es speichern, drucken oder mit einer anderen App senden.</p>
+<p>An E-Mails angehängte PDFs folgen den Einstellungen unter <bdi class="ui">Einstellungen</bdi> › <bdi class="ui">PDF-Erstellung</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Optionen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">PDF-Format für E-Mail-Versand</bdi></td>
+<td><bdi class="ui">Ein PDF pro Beleg</bdi>, oder <bdi class="ui">Eine Seite pro Beleg (einzelnes PDF)</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Erkannte Attribute im PDF einschließen</bdi></td>
+<td><bdi class="ui">Wenn deaktiviert, enthält die PDF-Seite nur das Belegbild.</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Belegbild im E-Mail-PDF</bdi></td>
+<td><bdi class="ui">Nur bereinigtes Bild (weißer Hintergrund)</bdi> (Standard), <bdi class="ui">Nur Originalbild</bdi>, <bdi class="ui">Beide Bilder (bereinigt + Original)</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Das bereinigte Bild gibt es nur bei Belegen, die auf Stufe <bdi class="ui">Original + bereinigtes Bild</bdi> oder höher erfasst wurden; sonst kommt das Original in das PDF.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="email">Per E-Mail senden</h1>
+<p>LiveReceipt sendet Belege als angehängte PDFs direkt aus Ihrem Postfach. Vor dem Senden wählen Sie eine Verbindung; danach können Sie Betreff und Text nach Wunsch anpassen.</p>
+<h2 id="email-connection">Verbindung</h2>
+<p>Unter <bdi class="ui">Einstellungen</bdi> › <bdi class="ui">Versand</bdi> wählen Sie oben den <bdi class="ui">E-Mail-Versandmethode</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>So funktioniert sie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Microsoft 365 (OAuth)</bdi></td>
+<td>Anmeldung mit dem Microsoft-Konto: Es wird kein Passwort gespeichert</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (OAuth 2.0)</bdi></td>
+<td>Anmeldung mit dem Google-Konto: Es wird kein Passwort gespeichert</td>
+</tr>
+<tr>
+<td><bdi class="ui">Gmail (SMTP)</bdi>, iCloud, Yahoo, Outlook und die anderen Anbieter in der Liste</td>
+<td>Server bereits vorausgefüllt: Geben Sie den Benutzernamen und ein vom Anbieter erzeugtes App-Passwort ein</td>
+</tr>
+<tr>
+<td><bdi class="ui">Eigenes SMTP</bdi></td>
+<td>Sie geben Server, Port und Sicherheit selbst ein, zum Beispiel für Firmenpost oder zertifizierte E-Mail</td>
+</tr>
+<tr>
+<td><bdi class="ui">Systemfreigabe</bdi></td>
+<td>Kein direktes Senden: Das PDF geht an das Betriebssystem und Sie senden es mit der App Ihrer Wahl</td>
+</tr>
+</tbody>
+</table>
+<p>Bei der Microsoft-Anmeldung kopiert die App einen Code und öffnet die Anmeldeseite in einem Fenster innerhalb der App: Fügen Sie den Code ein, melden Sie sich an und kehren Sie zur App zurück.</p>
+<p>Passwörter werden verschlüsselt auf dem Gerät gespeichert. <bdi class="ui">🔌 E-Mail-Versand testen</bdi> prüft die Verbindung und sendet eine Testnachricht.</p>
+<p>Im selben Abschnitt legen Sie den Standardempfänger fest. Wenn Sie ihn leer lassen, wird die Adresse bei jedem Senden abgefragt.</p>
+<h2 id="email-templates">Betreff und Text</h2>
+<p>Unter <bdi class="ui">Einstellungen</bdi> › <bdi class="ui">E-Mail-Erstellung</bdi> gibt es zwei Vorlagen: eine für das Senden eines einzelnen Belegs, eine für Mehrfachsendungen. Drücken Sie <bdi class="ui">✏ Bearbeiten</bdi>, um sie zu ändern. Tags in geschweiften Klammern werden beim Senden der Nachricht ersetzt:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Wird zu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{Date}</code></td>
+<td><bdi class="ui">Belegdatum</bdi></td>
+</tr>
+<tr>
+<td><code>{Amount}</code></td>
+<td><bdi class="ui">Erkannter Betrag</bdi></td>
+</tr>
+<tr>
+<td><code>{Merchant}</code></td>
+<td><bdi class="ui">Händlername</bdi></td>
+</tr>
+<tr>
+<td><code>{Progressive}</code></td>
+<td><bdi class="ui">Fortlaufende Belegnummer</bdi></td>
+</tr>
+<tr>
+<td><code>{Count}</code></td>
+<td><bdi class="ui">Anzahl der Belege</bdi>, bei Mehrfachsendungen</td>
+</tr>
+<tr>
+<td><code>{TotalAmount}</code></td>
+<td><bdi class="ui">Gesamtbetrag</bdi>, bei Mehrfachsendungen</td>
+</tr>
+</tbody>
+</table>
+<p>Im Editor tippen Sie auf ein Tag, um es an der Cursorposition einzufügen.</p>
+<h2 id="send-email">Senden</h2>
+<ul>
+<li><strong>Ein einzelner Beleg</strong>: In der Detailansicht <bdi class="ui">E-Mail senden</bdi> drücken.</li>
+<li><strong>Mehrere Belege</strong>: In der Liste auswählen und <bdi class="ui">✉ E-Mail</bdi> drücken.</li>
+</ul>
+<p>Bei Mehrfachsendungen wählen Sie den <bdi class="ui">Sammelversand-Modus</bdi>: <bdi class="ui">1 Sammel-E-Mail mit allen PDF-Anhängen</bdi>, oder <bdi class="ui">1 separate E-Mail pro Beleg</bdi>. Die PDFs folgen den Einstellungen im Kapitel <a href="#pdf">PDF</a>.</p>
+<p>Nach dem Senden erscheint der Beleg als <bdi class="ui">E-Mail gesendet</bdi>. Schlägt das Senden fehl, erscheint der Beleg als <bdi class="ui">E-Mail-Fehler</bdi> und Sie können es erneut versuchen; wenn einige Belege <bdi class="ui">In Warteschlange</bdi> sind, erscheint in der Liste eine Schaltfläche 🔄, um sie erneut zu senden.</p>
+<p>Zum Senden ist eine Netzwerkverbindung erforderlich.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="privacy">Daten und Datenschutz</h1>
+<h2>Was auf dem Gerät bleibt</h2>
+<p>Belege, Bilder, gelesene Daten, Einstellungen und Passwörter bleiben auf dem Gerät. Passwörter und Schlüssel werden verschlüsselt gespeichert. LiveReceipt hat keinen eigenen Onlinedienst. Die App enthält keine Werbung, und der Entwickler erhält keine eigenen Statistiken über deine Nutzung. Einige enthaltene Komponenten senden jedoch technische Daten: Google ML Kit, das den Text auf dem Gerät liest, sendet Google Informationen zu Gerät, App, Leistung und Diagnose; Microsoft ONNX Runtime kann Microsoft technische Nutzungsdaten senden.</p>
+<h2>Was das Gerät verlässt</h2>
+<table>
+<thead>
+<tr>
+<th>Wann</th>
+<th>Was gesendet wird</th>
+<th>An wen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erkennung mit einem Cloud-Anbieter, <bdi class="ui">Mit KI wiederholen</bdi> oder ein erneuter Scan mit KI</td>
+<td>Das Bild des Belegs</td>
+<td>Der von Ihnen gewählte KI-Anbieter</td>
+</tr>
+<tr>
+<td>Senden per E-Mail</td>
+<td>Die PDFs und der Text der Nachricht</td>
+<td>Ihr Mail-Dienst und der Empfänger</td>
+</tr>
+<tr>
+<td>Microsoft- oder Google-Anmeldung</td>
+<td>Ihre Anmeldedaten, eingegeben auf der Seite des Anbieters</td>
+<td>Microsoft oder Google</td>
+</tr>
+</tbody>
+</table>
+<p>Mit <bdi class="ui">Nur auf dem Gerät</bdi> und <bdi class="ui">Systemfreigabe</bdi> sendet die App selbst weder Belege noch gelesene Daten über das Netzwerk; die oben beschriebenen technischen Daten der Komponenten bleiben möglich.</p>
+<h2 id="diagnostics">Sitzungsarchiv und Diagnose</h2>
+<p>Jeder Scan ist eine Sitzung. Unter <bdi class="ui">Einstellungen</bdi> › <bdi class="ui">Archiv &amp; Debug</bdi> wählen Sie, wie viel von jeder gespeichert wird:</p>
+<table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th>Was gespeichert wird</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Belege &amp; Protokoll (Standard, leicht)</bdi></td>
+<td><bdi class="ui">Speichert entzerrte Zuschnitte, den session.json-Schnappschuss mit Korrekturen und diagnostics.jsonl (~1–3 MB pro Sitzung).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Mit Zwischenschritten der Erkennung</bdi></td>
+<td><bdi class="ui">Speichert auch das originale Vollbild und 6 visuelle Karten je Aufnahme, selbst bei Abbruch (~5–15 MB).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Debug-Live-Frames (für PC SessionReplay)</bdi></td>
+<td><bdi class="ui">Zeichnet zusätzlich alle Live-Kamerabilder in frames/frames.jsonl auf, um die Sitzung am PC mit SessionReplay abzuspielen (~15–40 MB).</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>Die höheren Stufen dienen nur der Analyse eines Erkennungsproblems und benötigen viel Speicherplatz.</p>
+<p><bdi class="ui">📦 Gesamtes Archiv exportieren (.zip)</bdi> erstellt ein .zip-Archiv aller Sitzungen, zum Weitergeben, wenn Sie um Hilfe bei der Analyse eines Problems gebeten werden. Es enthält die Belegbilder: Teilen Sie es nur mit Personen, die sie sehen müssen.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">Fehlerbehebung</h1>
+<p><strong>Der Rahmen wird nicht grün.</strong>
+Der Beleg hebt sich nicht vom Hintergrund ab oder bewegt sich. Legen Sie ihn auf eine dunkle, gleichmäßige Fläche, erfassen Sie ihn vollständig und halten Sie das Gerät ruhig. Bei wenig Licht schalten Sie die Taschenlampe ein.</p>
+<p><strong>Der Rahmen schneidet einen Teil des Belegs ab.</strong>
+Rücken Sie das Gerät etwas zurück, sodass um jede Kante herum Hintergrund sichtbar ist. Bei sehr langen Belegen erfassen Sie mit <bdi class="ui">Hoch (2560 px)</bdi>.</p>
+<p><strong>Betrag oder Datum sind falsch.</strong>
+Korrigieren Sie sie in der Prüfung oder in der Detailansicht. Wenn es häufig vorkommt, versuchen Sie <bdi class="ui">Mit KI wiederholen</bdi>, wählen Sie einen Cloud-Anbieter oder erhöhen Sie die <a href="#capture-settings">Auflösung</a>.</p>
+<p><strong>Die Erfassung ist langsam.</strong>
+Wählen Sie eine niedrigere <a href="#capture-settings">Erfassungsstufe</a> oder eine niedrigere Auflösung. Mit wenig Arbeit erfasste Belege können später gelesen werden.</p>
+<p><strong>Die Schaltfläche <bdi class="ui">Mit KI wiederholen</bdi> tut nichts oder meldet einen Fehler.</strong>
+Sie braucht eine Netzwerkverbindung und einen Cloud-Anbieter mit gültigem Schlüssel: Prüfen Sie ihn mit <bdi class="ui">🔌 Erkennung testen</bdi>. Mit <bdi class="ui">Nur auf dem Gerät</bdi> wird KI nie verwendet.</p>
+<p><strong>Die E-Mail wird nicht gesendet.</strong>
+Testen Sie die Verbindung mit <bdi class="ui">🔌 E-Mail-Versand testen</bdi>. Bei Gmail, iCloud, Yahoo und vielen anderen Anbietern brauchen Sie ein App-Passwort, nicht das übliche Postfachpasswort. Prüfen Sie auch das Netzwerk.</p>
+<p><strong>Die Summe der Artikel stimmt nicht mit dem Gesamtbetrag überein.</strong>
+Es fehlt eine Zeile, oder ein Rabatt oder Preis wurde falsch gelesen: Korrigieren Sie die <a href="#items">Artikel</a> in der Detailansicht.</p>
+<p><strong>Die Kamera startet nicht.</strong>
+Erteilen Sie die Kameraberechtigung in den Systemeinstellungen des Telefons und öffnen Sie die App erneut. In der Zwischenzeit können Sie Fotos importieren.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+<section class="chapter"><h1 id="platforms">Unterschiede zwischen Smartphone und Desktop</h1>
+<p>LiveReceipt gibt es als Smartphone-App (Android) und als Desktop-Anwendung für Windows, macOS und Linux. Die Funktionen sind dieselben, mit diesen Unterschieden:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Smartphone</th>
+<th>Desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td>Drei Registerkarten unten</td>
+<td>Seitenleiste links</td>
+</tr>
+<tr>
+<td>Erfassung</td>
+<td>Telefonkamera, mit Taschenlampe</td>
+<td>Webcam, falls vorhanden</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Telefonfotos</td>
+<td>Dateien von der Festplatte</td>
+</tr>
+<tr>
+<td>Mehrfachauswahl</td>
+<td>Kästchen in der Liste: E-Mail, erneut scannen, löschen</td>
+<td><bdi class="ui">✉ Sitzung / Liste senden</bdi> sendet die angezeigte Liste</td>
+</tr>
+<tr>
+<td>Erneuter Scan mit Erkenner Ihrer Wahl</td>
+<td>Ja</td>
+<td>Nein: <bdi class="ui">🤖 Mit KI wiederholen</bdi></td>
+</tr>
+<tr>
+<td>Bildzoom</td>
+<td>Ja, mit den Fingern</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Freigabemenü des Telefons</td>
+<td>Öffnet sich im PDF-Reader</td>
+</tr>
+<tr>
+<td>Microsoft-Anmeldung</td>
+<td>Fenster innerhalb der App</td>
+<td>Systembrowser</td>
+</tr>
+<tr>
+<td>Handbuch</td>
+<td>Schaltfläche <strong>?</strong> auf jedem Bildschirm</td>
+<td><bdi class="ui">Handbuch</bdi> in der Seitenleiste und die Taste <strong>F1</strong></td>
+</tr>
+<tr>
+<td>Sitzungsexport</td>
+<td>Das gesamte Archiv in einer .zip</td>
+<td>Eine Sitzung nach der anderen, plus der Ordner</td>
+</tr>
+</tbody>
+</table>
+<p>Belege werden nicht zwischen Geräten synchronisiert: Jedes hat sein eigenes Archiv.</p>
+<p class="back"><a href="#contents">↑ Inhalt</a></p></section>
+</main>
+</body>
+</html>
