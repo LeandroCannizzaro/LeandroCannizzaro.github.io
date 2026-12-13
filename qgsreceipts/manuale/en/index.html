@@ -53,9 +53,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <link rel="icon" href="/qgsreceipts/assets/favicon.png">
 </head>
 <body>
-<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/qgsreceipts/en/">← QgsReceipts</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><strong lang="en">English</strong> · <a lang="it" href="../it/">Italiano</a></nav>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/qgsreceipts/en/">← QgsReceipts</a> · <strong>Android</strong><br><strong lang="en">English</strong> · <a lang="it" href="../it/">Italiano</a></nav>
 <header><h1 class="manual-title">QgsReceipts · Manual</h1></header>
-<nav id="contents" class="toc"><h2>Contents</h2><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#capture">Capturing a receipt</a></li><li><a href="#capture-settings">Capture settings</a></li><li><a href="#review">Confirming and adding notes</a></li><li><a href="#items">Receipt notes</a></li><li><a href="#archive">Receipt archive</a></li><li><a href="#recognition">Image-only capture</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Sending by e-mail</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#platforms">Differences between smartphone and Desktop</a></li></ol></nav>
+<nav id="contents" class="toc"><h2>Contents</h2><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#capture">Capturing a receipt</a></li><li><a href="#capture-settings">Capture settings</a></li><li><a href="#review">Confirming and adding notes</a></li><li><a href="#items">Receipt notes</a></li><li><a href="#archive">Receipt archive</a></li><li><a href="#recognition">Image-only capture</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Sending by e-mail</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#platforms">Supported platform</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Getting started</h1>
 <p>QgsReceipts photographs receipts, keeps them as original images in an archive on your device, lets you generate a PDF and send them by e-mail via Outlook / Microsoft 365, for example for an expense claim.</p>
@@ -328,65 +328,14 @@ Make sure you signed in with Microsoft 365 (OAuth) in <bdi class="ui">Settings</
 <p><strong>The camera does not start.</strong>
 Grant camera permission in your phone's system settings and reopen the app. In the meantime you can import photos.</p>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>
-<section class="chapter"><h1 id="platforms">Differences between smartphone and Desktop</h1>
-<p>QgsReceipts exists as a smartphone app (Android) and as a Desktop application for Windows, macOS and Linux. Features are the same, with these differences:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Smartphone</th>
-<th>Desktop</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Navigation</td>
-<td>Three tabs at the bottom</td>
-<td>Sidebar on the left</td>
-</tr>
-<tr>
-<td>Capture</td>
-<td>Phone camera, with torch</td>
-<td>Webcam, if present</td>
-</tr>
-<tr>
-<td>Import</td>
-<td>Phone photos</td>
-<td>Files from disk</td>
-</tr>
-<tr>
-<td>Multi-selection</td>
-<td>Checkboxes in the list: e-mail and deletion</td>
-<td><bdi class="ui">✉ Send session / list</bdi> sends the displayed list</td>
-</tr>
-<tr>
-<td>Image zoom</td>
-<td>Yes, with pinch and drag</td>
-<td>No</td>
-</tr>
-<tr>
-<td>PDF</td>
-<td>Phone share sheet</td>
-<td>Opens with the PDF viewer</td>
-</tr>
-<tr>
-<td>Microsoft sign-in</td>
-<td>In-app window</td>
-<td>System browser</td>
-</tr>
-<tr>
-<td>Manual</td>
-<td><strong>?</strong> button on every screen</td>
-<td><bdi class="ui">Manual</bdi> in the sidebar and <strong>F1</strong> key</td>
-</tr>
-<tr>
-<td>Exporting sessions</td>
-<td>Whole archive in one .zip</td>
-<td>One session at a time, plus the folder</td>
-</tr>
-</tbody>
-</table>
-<p>Receipts do not sync between devices: each has its own archive.</p>
+<section class="chapter"><h1 id="platforms">Supported platform</h1>
+<p>QgsReceipts is a mobile application for Android (Android 7.0 or later, 64-bit device with camera).</p>
+<ul>
+<li><strong>Capture</strong>: phone camera (with torch) or importing images from the gallery.</li>
+<li><strong>Archive</strong>: stored locally on the device, with no automatic sync across devices.</li>
+<li><strong>PDF and sending</strong>: PDF generation from the original image and direct sending via Outlook / Microsoft 365 (OAuth).</li>
+<li><strong>Session export</strong>: full <code>.zip</code> archive from the diagnostics settings.</li>
+</ul>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>
 </main>
 </body>

@@ -53,9 +53,9 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <link rel="icon" href="/qgsreceipts/assets/favicon.png">
 </head>
 <body>
-<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/qgsreceipts/">← QgsReceipts</a> · <strong>Android</strong> · <a href="desktop.html">Desktop</a><br><a lang="en" href="../en/">English</a> · <strong lang="it">Italiano</strong></nav>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/qgsreceipts/">← QgsReceipts</a> · <strong>Android</strong><br><a lang="en" href="../en/">English</a> · <strong lang="it">Italiano</strong></nav>
 <header><h1 class="manual-title">QgsReceipts · Manuale</h1></header>
-<nav id="contents" class="toc"><h2>Indice</h2><ol><li><a href="#getting-started">Primi passi</a></li><li><a href="#capture">Acquisire uno scontrino</a></li><li><a href="#capture-settings">Impostazioni di acquisizione</a></li><li><a href="#review">Confermare e annotare</a></li><li><a href="#items">Note sullo scontrino</a></li><li><a href="#archive">Archivio degli scontrini</a></li><li><a href="#recognition">Acquisizione solo immagine</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Invio per e-mail</a></li><li><a href="#privacy">Dati e riservatezza</a></li><li><a href="#troubleshooting">Problemi frequenti</a></li><li><a href="#platforms">Differenze tra smartphone e Desktop</a></li></ol></nav>
+<nav id="contents" class="toc"><h2>Indice</h2><ol><li><a href="#getting-started">Primi passi</a></li><li><a href="#capture">Acquisire uno scontrino</a></li><li><a href="#capture-settings">Impostazioni di acquisizione</a></li><li><a href="#review">Confermare e annotare</a></li><li><a href="#items">Note sullo scontrino</a></li><li><a href="#archive">Archivio degli scontrini</a></li><li><a href="#recognition">Acquisizione solo immagine</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Invio per e-mail</a></li><li><a href="#privacy">Dati e riservatezza</a></li><li><a href="#troubleshooting">Problemi frequenti</a></li><li><a href="#platforms">Piattaforma supportata</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Primi passi</h1>
 <p>QgsReceipts fotografa gli scontrini, li conserva come immagini originali in un archivio sul dispositivo, permette di generare un PDF e di inviarli per e-mail tramite Outlook / Microsoft 365, per esempio per un rimborso spese.</p>
@@ -328,65 +328,14 @@ Verifica di aver eseguito l'accesso con Microsoft 365 (OAuth) in <bdi class="ui"
 <p><strong>La fotocamera non si avvia.</strong>
 Concedi il permesso della fotocamera dalle impostazioni di sistema del telefono e riapri l'app. Nel frattempo puoi importare le foto.</p>
 <p class="back"><a href="#contents">↑ Indice</a></p></section>
-<section class="chapter"><h1 id="platforms">Differenze tra smartphone e Desktop</h1>
-<p>QgsReceipts esiste come app per smartphone (Android) e come applicazione Desktop per Windows, macOS e Linux. Le funzioni sono le stesse, con queste differenze:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Smartphone</th>
-<th>Desktop</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Navigazione</td>
-<td>Tre schede in basso</td>
-<td>Barra laterale a sinistra</td>
-</tr>
-<tr>
-<td>Acquisizione</td>
-<td>Fotocamera del telefono, con torcia</td>
-<td>Webcam, se presente</td>
-</tr>
-<tr>
-<td>Importazione</td>
-<td>Foto del telefono</td>
-<td>File dal disco</td>
-</tr>
-<tr>
-<td>Selezione multipla</td>
-<td>Caselle nell'elenco: e-mail ed eliminazione</td>
-<td><bdi class="ui">✉ Invia sessione / lista</bdi> invia l'elenco mostrato</td>
-</tr>
-<tr>
-<td>Zoom sull'immagine</td>
-<td>Sì, con le dita</td>
-<td>No</td>
-</tr>
-<tr>
-<td>PDF</td>
-<td>Condivisione del telefono</td>
-<td>Si apre con il lettore PDF</td>
-</tr>
-<tr>
-<td>Accesso Microsoft</td>
-<td>Finestra interna all'app</td>
-<td>Browser di sistema</td>
-</tr>
-<tr>
-<td>Manuale</td>
-<td>Pulsante <strong>?</strong> in ogni schermata</td>
-<td><bdi class="ui">Manuale</bdi> nella barra laterale e tasto <strong>F1</strong></td>
-</tr>
-<tr>
-<td>Esportazione delle sessioni</td>
-<td>Tutto l'archivio in un .zip</td>
-<td>Una sessione alla volta, più la cartella</td>
-</tr>
-</tbody>
-</table>
-<p>Gli scontrini non si sincronizzano tra dispositivi: ognuno ha il proprio archivio.</p>
+<section class="chapter"><h1 id="platforms">Piattaforma supportata</h1>
+<p>QgsReceipts è un'applicazione mobile per Android (Android 7.0 o successivo, dispositivo a 64 bit con fotocamera).</p>
+<ul>
+<li><strong>Acquisizione</strong>: fotocamera del telefono (con torcia) oppure importazione di immagini dalla galleria.</li>
+<li><strong>Archivio</strong>: locale sul dispositivo, senza sincronizzazione automatica tra dispositivi diversi.</li>
+<li><strong>PDF e invio</strong>: generazione PDF dall'immagine originale e invio diretto tramite Outlook / Microsoft 365 (OAuth).</li>
+<li><strong>Esportazione sessioni</strong>: archivio <code>.zip</code> completo dalle impostazioni di diagnostica.</li>
+</ul>
 <p class="back"><a href="#contents">↑ Indice</a></p></section>
 </main>
 </body>
