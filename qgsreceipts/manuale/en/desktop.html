@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="light desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QgsReceipts &#183; Manual</title>
+<style>
+/* QgsReceipts user manual. System fonts only: no font file, no remote resource. */
+:root {
+  --bg: #ffffff; --fg: #1d1d22; --muted: #5c5f6a; --accent: #1a5f7a; --line: #d9dbe1;
+  --card: #f3f5f8; --notice: #fff4d6; --notice-fg: #5a4300; --ui-bg: #e7f0f4;
+}
+html.dark {
+  --bg: #17181c; --fg: #e9e9ee; --muted: #a4a7b2; --accent: #6cc1e0; --line: #3a3c45;
+  --card: #22242a; --notice: #3b3216; --notice-fg: #f3dc9a; --ui-bg: #263842;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; padding: 16px 18px 48px; max-width: 780px;
+  background: var(--bg); color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial,
+    "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  font-size: 16px; line-height: 1.55; word-wrap: break-word;
+}
+h1, h2, h3 { line-height: 1.25; color: var(--fg); }
+.manual-title { font-size: 1.5em; margin: 0 0 8px; color: var(--accent); }
+.chapter > h1 { font-size: 1.35em; margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--line); }
+h2 { font-size: 1.12em; margin-top: 26px; }
+h3 { font-size: 1em; margin-top: 20px; }
+a { color: var(--accent); }
+a.external::after { content: " ↗"; }
+p, li { margin: 6px 0; }
+ul, ol { padding-inline-start: 24px; }
+.toc { background: var(--card); border-radius: 12px; padding: 4px 16px 10px; margin: 16px 0; }
+.toc h2 { margin-top: 10px; }
+.toc li { margin: 4px 0; }
+.notice { background: var(--notice); color: var(--notice-fg); border-radius: 8px; padding: 8px 12px; font-size: 0.92em; }
+.ui { font-weight: 600; background: var(--ui-bg); border-radius: 4px; padding: 0 4px; }
+.back { font-size: 0.9em; text-align: end; }
+.target { scroll-margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: start; vertical-align: top; }
+th { background: var(--card); }
+code { font-family: ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; font-size: 0.92em;
+  background: var(--card); padding: 0 4px; border-radius: 4px; unicode-bidi: isolate; direction: ltr; }
+img { display: block; max-width: 100%; height: auto; margin: 12px auto; border-radius: 10px; }
+blockquote { margin: 12px 0; padding: 6px 14px; border-inline-start: 4px solid var(--accent); background: var(--card); border-radius: 6px; }
+html[dir="rtl"] a.external::after { content: " ↖"; }
+
+</style>
+<style>@media (prefers-color-scheme: dark){html.light{--bg:#17181c;--fg:#e9e9ee;--muted:#a4a7b2;--accent:#6cc1e0;--line:#3a3c45;--card:#22242a;--notice:#3b3216;--notice-fg:#f3dc9a;--ui-bg:#263842}}</style>
+<link rel="icon" href="/qgsreceipts/assets/favicon.png">
+</head>
+<body>
+<nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/qgsreceipts/en/">← QgsReceipts</a> · <a href="./">Android</a> · <strong>Desktop</strong><br><strong lang="en">English</strong> · <a lang="it" href="../it/desktop.html">Italiano</a></nav>
+<header><h1 class="manual-title">QgsReceipts · Manual</h1></header>
+<nav id="contents" class="toc"><h2>Contents</h2><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#capture">Capturing a receipt</a></li><li><a href="#capture-settings">Capture settings</a></li><li><a href="#review">Checking and correcting</a></li><li><a href="#items">Items and categories</a></li><li><a href="#archive">Receipt archive</a></li><li><a href="#recognition">Image-only capture</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Sending by e-mail</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#platforms">Differences between smartphone and Desktop</a></li></ol></nav>
+<main>
+<section class="chapter"><h1 id="getting-started">Getting started</h1>
+<p>QgsReceipts photographs receipts, keeps them as original images in an archive on your device, lets you generate a PDF and send them by e-mail via Outlook / Microsoft 365, for example for an expense claim.</p>
+<p>Capturing and archiving work entirely on your device: the network is only needed for Microsoft 365 sign-in and sending e-mails.</p>
+<h2>The three sections of the app</h2>
+<p>In the left sidebar there are three entries:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Capture</bdi></td>
+<td>Frame receipts with the camera or import images</td>
+</tr>
+<tr>
+<td><bdi class="ui">Receipts</bdi></td>
+<td>Browse, filter by e-mail status, send and delete saved receipts</td>
+</tr>
+<tr>
+<td><bdi class="ui">Settings</bdi></td>
+<td>Choose image resolution, configure Outlook / Microsoft 365, e-mail subject, PDF and language</td>
+</tr>
+</tbody>
+</table>
+<h2>Permissions</h2>
+<p>On Desktop the webcam is optional: if there isn't one, import receipts from files. The operating system may ask for permission to use the webcam the first time the camera starts.</p>
+<h2 id="language">Language</h2>
+<p>The app is available in Italian and English. To change it, open <bdi class="ui">Settings</bdi>, section <bdi class="ui">Localization</bdi>, and choose the language. This manual follows the chosen language as well.</p>
+<h2>Opening this manual</h2>
+<p>Click <bdi class="ui">Manual</bdi> in the sidebar or press <strong>F1</strong>: the manual opens at the section you are in. With <bdi class="ui">Open in browser</bdi> you open it in the browser, to search the text or print it.</p>
+<p>The manual also works offline.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="capture">Capturing a receipt</h1>
+<p>At the bottom there are three buttons:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">🖼 Import file</bdi></td>
+<td>Loads one or more receipt images from disk</td>
+</tr>
+<tr>
+<td><bdi class="ui">▶ Start camera</bdi></td>
+<td>Starts the webcam; <bdi class="ui">■ Stop camera</bdi> stops it</td>
+</tr>
+<tr>
+<td><bdi class="ui">📷 Capture</bdi></td>
+<td>Captures the receipt when the frame is green</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Press <bdi class="ui">▶ Start camera</bdi>.</li>
+<li>Show the whole receipt to the webcam, on a background that contrasts with the paper.</li>
+<li>The frame turns <strong>green</strong> when the receipt is steady.</li>
+<li>Depending on the <a href="#capture-modes">capture mode</a>, the receipt is captured by itself, after the review, or when you press <bdi class="ui">📷 Capture</bdi>.</li>
+</ol>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Orange frame while the app aligns the receipt, green when it is ready" /></p>
+<p>A message at the top tells you what is happening, for example <bdi class="ui">Align and hold the receipt steady...</bdi> or <bdi class="ui">Frame the receipt against a contrasting background</bdi>.</p>
+<h2 id="capture-modes">Capture modes</h2>
+<p>The mode decides what happens when the frame turns green. Choose it in <bdi class="ui">Settings</bdi> › <bdi class="ui">Capture &amp; AI</bdi> › <bdi class="ui">Capture Mode</bdi>.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>When the frame is green</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Quick auto</bdi></td>
+<td>The receipt is captured and saved at once; scanning goes on</td>
+</tr>
+<tr>
+<td><bdi class="ui">Quick manual</bdi></td>
+<td>The app waits for you to press the capture button, then saves directly</td>
+</tr>
+<tr>
+<td><bdi class="ui">With review</bdi></td>
+<td>The <a href="#review">review</a> screen opens: OK saves the receipt, <bdi class="ui">Cancel</bdi> discards it and scanning resumes</td>
+</tr>
+</tbody>
+</table>
+<p><bdi class="ui">With review</bdi> is the default mode: it is the safest when the data read must be checked straight away.</p>
+<h2>The same receipt twice</h2>
+<p>Every camera shot is compared with the last 3 receipts saved in the current scan. If it is the same receipt it is not captured, and <bdi class="ui">Receipt already captured: not saved again</bdi> appears at the top. This applies to every capture mode, not to imported images; a receipt discarded at checking can be framed again.</p>
+<p>The comparison runs on the device. At every shot the app reads the document number (for example “DOCUMENTO N. 0123-0045”) and the serial number of the cash register, often preceded by “RT”: when they match it is the same receipt, even framed differently. The reading happens also with the level that saves only the image; it serves the comparison; only the document number and the register serial number are kept with the receipt, not shown, to recognise it in the archive. When the number cannot be read the images are compared: two nearly identical receipts may then look like the same one. In that case stop the scan, start it again and capture the second one. Frame the bottom of the receipt too, where these numbers are usually printed. If the receipt is already in the archive and is not among the last 3, the app tells you and you choose whether to capture it again.</p>
+<h2>Importing images</h2>
+<p>Press <bdi class="ui">🖼 Import file</bdi> and choose one or more files. Each image is cropped and read like a receipt captured with the webcam.</p>
+<h2>Tips for a good capture</h2>
+<ul>
+<li>Lay the receipt on a dark, even surface: the edge of the paper is recognized more easily.</li>
+<li>Flatten the folds and avoid glare and shadows on the text; in low light use the torch.</li>
+<li>Frame the whole receipt, without cutting off the header or the total.</li>
+<li>Hold the device still until the frame turns green.</li>
+</ul>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="capture-settings">Capture settings</h1>
+<p>In <bdi class="ui">Settings</bdi> › <bdi class="ui">Capture &amp; AI</bdi> you choose the resolution of captured images.</p>
+<h2>Original image</h2>
+<p>QgsReceipts saves exclusively the original image of the receipt, without automatic data recognition. In each receipt's detail view, only the capture time and the notes field are shown.</p>
+<h2>Image resolution</h2>
+<table>
+<thead>
+<tr>
+<th>Resolution</th>
+<th>When to choose it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">High (2560 px)</bdi></td>
+<td>Long receipts or small text</td>
+</tr>
+<tr>
+<td><bdi class="ui">Medium (1920 px)</bdi></td>
+<td>A good balance between speed and legibility (default)</td>
+</tr>
+<tr>
+<td><bdi class="ui">Low (1280 px)</bdi></td>
+<td>Fastest and lightest</td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="review">Checking and correcting</h1>
+<p>In <bdi class="ui">With review</bdi> mode, the <bdi class="ui">Confirm Receipt</bdi> screen opens after each shot. At the top you see the thumbnail, the sequence number, the capture time and the recognizer used, with the outcome:</p>
+<ul>
+<li><bdi class="ui">Verified</bdi>: the main data were read with confidence;</li>
+<li><bdi class="ui">Needs review</bdi>: at least one value, usually the amount or the date, should be checked.</li>
+</ul>
+<h2>The fields</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Final price</bdi></td>
+<td>The total paid. Decimals can be written with a comma or a dot</td>
+</tr>
+<tr>
+<td><bdi class="ui">Receipt date</bdi></td>
+<td>The date printed on the receipt</td>
+</tr>
+<tr>
+<td><bdi class="ui">Merchant</bdi></td>
+<td>The name of the shop or company</td>
+</tr>
+<tr>
+<td><bdi class="ui">Category</bdi></td>
+<td>Only in the detail: a free label for the whole receipt, for example an expense-claim category</td>
+</tr>
+<tr>
+<td><bdi class="ui">Notes</bdi></td>
+<td>A free note, for example the reason for the expense</td>
+</tr>
+</tbody>
+</table>
+<p>For a receipt captured as <bdi class="ui">Original image only</bdi> the screen shows only the thumbnail, the sequence number, the capture time and the notes: see <a href="#capture-settings">Capture level</a>.</p>
+<p>Correct what is needed, then press <strong>OK</strong> to save or <bdi class="ui">Cancel</bdi> to discard the receipt and resume scanning.</p>
+<p>The same fields can be changed at any time from the receipt <a href="#receipt-detail">detail</a>.</p>
+<h2>When reading is not enough</h2>
+<p>If the receipt is <bdi class="ui">Needs review</bdi> and you have set up a cloud AI recognizer, open the detail and press <bdi class="ui">Retry with AI</bdi>: the image is sent to the chosen provider and the fields are updated. A network connection is needed. See <a href="#recognition">Recognition</a>.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="items">Items and categories</h1>
+<p>At the <bdi class="ui">Images + full data</bdi> level the app also reads the lines of the receipt: for each item a description, a price and a category. You find them in the <bdi class="ui">Purchased items</bdi> section of the review and of the detail.</p>
+<ul>
+<li>Tap a line to correct its description, price or category.</li>
+<li><bdi class="ui">Add item</bdi> adds a line that the reading missed.</li>
+<li>Below the list you see the sum of the items. If it does not match the <bdi class="ui">Final price</bdi> a warning appears: usually a line is missing or a price was misread.</li>
+</ul>
+<h2>Categories</h2>
+<p>The list of categories is fixed and translated into the app language:</p>
+<p><bdi class="ui">Groceries</bdi> · <bdi class="ui">Beverages</bdi> · <bdi class="ui">Household and cleaning</bdi> · <bdi class="ui">Personal care</bdi> · <bdi class="ui">Health</bdi> · <bdi class="ui">Clothing</bdi> · <bdi class="ui">Home and furnishing</bdi> · <bdi class="ui">Electronics</bdi> · <bdi class="ui">Transport and fuel</bdi> · <bdi class="ui">Dining out</bdi> · <bdi class="ui">Other</bdi></p>
+<p>An item the reading cannot classify stays <bdi class="ui">No category</bdi>.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="archive">Receipt archive</h1>
+<p>The <bdi class="ui">Receipts</bdi> section lists all saved receipts, newest at the top.</p>
+<h2>Filtering by e-mail status</h2>
+<p>The filter buttons show <bdi class="ui">All</bdi>, <bdi class="ui">Email sent</bdi> or <bdi class="ui">Email not sent</bdi>.</p>
+<h2>Working on several receipts</h2>
+<p><bdi class="ui">✉ Send session / list</bdi> sends the receipts shown in the list by e-mail. See <a href="#send-email">Sending</a>.</p>
+<h2 id="receipt-detail">Receipt details</h2>
+<p>Select a receipt in the list: the details appear on the right.</p>
+<ul>
+<li><strong>Notes</strong>: add any notes and click <bdi class="ui">✓ Save</bdi>.</li>
+<li><strong>Actions</strong>: <bdi class="ui">📄 Generate &amp; open PDF</bdi> (<a href="#pdf">PDF</a>), <bdi class="ui">✉ Send PDF Email</bdi> (<a href="#send-email">e-mail</a>) and <bdi class="ui">🗑 Delete</bdi>.</li>
+</ul>
+<h2 id="delete">Deletion</h2>
+<p><bdi class="ui">🗑 Delete</bdi> in the details immediately deletes the open receipt, along with its images, without asking for confirmation.</p>
+<p>Deleting a receipt removes its images, its PDF and the copies in the session archive; with the last receipt of an already closed session, the entire session folder disappears. PDFs that combine several receipts, .zip files already exported, diagnostic data of a session that still has other receipts, and whatever you have already sent or shared remain.</p>
+<p>At startup the app also deletes files left without a receipt. It only touches files unmodified for at least an hour; combined PDFs and exported .zip files stay.</p>
+<p>Deletion is permanent: there is no recycle bin.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="recognition">Image-only capture</h1>
+<p>QgsReceipts does not perform automatic receipt data recognition and does not send images to external AI services. Each receipt is saved exclusively as the original image at the resolution chosen in <bdi class="ui">Settings</bdi> › <bdi class="ui">Capture &amp; AI</bdi>.</p>
+<p>For manual notes you can use the notes field in the <a href="#receipt-detail">receipt details</a>.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="pdf">PDF</h1>
+<p>From a receipt's details, <bdi class="ui">📄 Generate &amp; open PDF</bdi> creates the PDF with the original image and opens it in the system PDF viewer.</p>
+<p>PDFs attached to e-mails follow the settings in <bdi class="ui">Settings</bdi> › <bdi class="ui">PDF Composition</bdi>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">PDF layout for email batches</bdi></td>
+<td><bdi class="ui">One PDF per receipt</bdi>, or <bdi class="ui">One page per receipt (single PDF)</bdi></td>
+</tr>
+</tbody>
+</table>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="email">Sending by e-mail</h1>
+<p>QgsReceipts sends receipts as PDF attachments directly via Outlook / Microsoft 365 (OAuth 2.0). Before sending, connect your Microsoft account; then set the recipient and subject.</p>
+<h2 id="email-connection">Connection</h2>
+<p>In <bdi class="ui">Settings</bdi> › <bdi class="ui">Sending</bdi> sign in with <bdi class="ui">Microsoft 365 (OAuth)</bdi>: no password is saved on the device.</p>
+<p>With Microsoft sign-in, the app copies a code and opens the sign-in page in the browser: paste the code and sign in.</p>
+<p><bdi class="ui">🔌 Test email delivery</bdi> checks the connection and sends a test message.</p>
+<h2 id="email-templates">Subject and recipient</h2>
+<p>In <bdi class="ui">Settings</bdi> › <bdi class="ui">Email Composition</bdi> you set:</p>
+<ul>
+<li><strong><bdi class="ui">Default email recipient (asked when sending if empty)</bdi></strong>: if you leave it blank, the address is asked each time you send.</li>
+<li><strong><bdi class="ui">Single receipt email subject</bdi></strong>: a single customisable text used as the subject of sent e-mails.</li>
+</ul>
+<h2 id="send-email">Sending</h2>
+<ul>
+<li><strong>Single receipt</strong>: in the details, click <bdi class="ui">✉ Send PDF Email</bdi>.</li>
+<li><strong>Several receipts</strong>: click <bdi class="ui">✉ Send session / list</bdi> to send those shown in the list.</li>
+</ul>
+<p>When sending several receipts, choose <bdi class="ui">Batch delivery mode</bdi>: <bdi class="ui">1 single summary email with all PDFs attached</bdi>, or <bdi class="ui">1 separate email per receipt</bdi>. PDFs follow the settings in the <a href="#pdf">PDF</a> chapter.</p>
+<p>After sending, the receipt shows <bdi class="ui">Email sent</bdi>. If sending fails, the receipt shows <bdi class="ui">Email failed</bdi> and you can try again; when there are <bdi class="ui">Queued</bdi> receipts, a 🔄 button appears in the list to send them again.</p>
+<p>Sending requires the network.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="privacy">Data and privacy</h1>
+<h2>What stays on your device</h2>
+<p>Receipts, original images, notes and settings stay on your device. Microsoft sign-in tokens are saved encrypted. QgsReceipts has no online service of its own, contains no advertising and sends no usage statistics.</p>
+<h2>What leaves your device</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What is sent</th>
+<th>To whom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sending by e-mail</td>
+<td>The PDFs with original images and the subject</td>
+<td>Microsoft 365 (Outlook) and the recipient</td>
+</tr>
+<tr>
+<td>Microsoft sign-in</td>
+<td>Sign-in details, entered on the Microsoft page</td>
+<td>Microsoft</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diagnostics">Session archive and diagnostics</h2>
+<p>Every scan is a session. In <bdi class="ui">Settings</bdi> › <bdi class="ui">Archive &amp; Debug</bdi> you choose how much of each to keep:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What is saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><bdi class="ui">Receipts &amp; log (default, lightweight)</bdi></td>
+<td><bdi class="ui">Keeps deskewed crops, the session.json snapshot with corrections, and the diagnostics.jsonl event log (~1–3 MB per session).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">With intermediate recognition stages</bdi></td>
+<td><bdi class="ui">Also saves the original full frame and 6 visual maps per shot (reflectance, text seeds, ONNX/RANSAC candidates, deskew, OCR fields) even if cancelled (~5–15 MB).</bdi></td>
+</tr>
+<tr>
+<td><bdi class="ui">Debug live frames (for PC SessionReplay)</bdi></td>
+<td><bdi class="ui">Also records all live camera frames in frames/frames.jsonl to replay the entire session on desktop with SessionReplay (~15–40 MB per session).</bdi></td>
+</tr>
+</tbody>
+</table>
+<p>The higher levels are only meant for diagnosing capture issues and take up a lot of space.</p>
+<p><bdi class="ui">📦 Export session (.zip)</bdi> creates a .zip archive of the selected session and <bdi class="ui">📂 Open sessions folder</bdi> opens the folder where they are saved. The archive contains the receipt images: share it only with someone who should see them.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="troubleshooting">Troubleshooting</h1>
+<p><strong>The frame never turns green.</strong>
+The receipt does not stand out from the background or is moving. Place it on a dark, uniform surface, frame it whole and hold the device steady. If light is low, turn on the torch.</p>
+<p><strong>The frame cuts off part of the receipt.</strong>
+Move the device back a little so there is background around all edges. For very long receipts, capture at <bdi class="ui">High (2560 px)</bdi>.</p>
+<p><strong>Capture is slow.</strong>
+Choose a lower <a href="#capture-settings">resolution</a>.</p>
+<p><strong>The e-mail is not sent.</strong>
+Make sure you signed in with Microsoft 365 (OAuth) in <bdi class="ui">Settings</bdi> › <bdi class="ui">Sending</bdi> and test the connection with <bdi class="ui">🔌 Test email delivery</bdi>. Check the network as well.</p>
+<p><strong>The webcam does not start.</strong>
+Check that no other application is using it and that the operating system allows its use. In the meantime you can import images from files.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+<section class="chapter"><h1 id="platforms">Differences between smartphone and Desktop</h1>
+<p>QgsReceipts exists as a smartphone app (Android) and as a Desktop application for Windows, macOS and Linux. Features are the same, with these differences:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Smartphone</th>
+<th>Desktop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navigation</td>
+<td>Three tabs at the bottom</td>
+<td>Sidebar on the left</td>
+</tr>
+<tr>
+<td>Capture</td>
+<td>Phone camera, with torch</td>
+<td>Webcam, if present</td>
+</tr>
+<tr>
+<td>Import</td>
+<td>Phone photos</td>
+<td>Files from disk</td>
+</tr>
+<tr>
+<td>Multi-selection</td>
+<td>Checkboxes in the list: e-mail and deletion</td>
+<td><bdi class="ui">✉ Send session / list</bdi> sends the displayed list</td>
+</tr>
+<tr>
+<td>Image zoom</td>
+<td>Yes, with pinch and drag</td>
+<td>No</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Phone share sheet</td>
+<td>Opens with the PDF viewer</td>
+</tr>
+<tr>
+<td>Microsoft sign-in</td>
+<td>In-app window</td>
+<td>System browser</td>
+</tr>
+<tr>
+<td>Manual</td>
+<td><strong>?</strong> button on every screen</td>
+<td><bdi class="ui">Manual</bdi> in the sidebar and <strong>F1</strong> key</td>
+</tr>
+<tr>
+<td>Exporting sessions</td>
+<td>Whole archive in one .zip</td>
+<td>One session at a time, plus the folder</td>
+</tr>
+</tbody>
+</table>
+<p>Receipts do not sync between devices: each has its own archive.</p>
+<p class="back"><a href="#contents">↑ Contents</a></p></section>
+</main>
+</body>
+</html>
