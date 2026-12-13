@@ -55,7 +55,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <body>
 <nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/qgsreceipts/en/">← QgsReceipts</a> · <a href="./">Android</a> · <strong>Desktop</strong><br><strong lang="en">English</strong> · <a lang="it" href="../it/desktop.html">Italiano</a></nav>
 <header><h1 class="manual-title">QgsReceipts · Manual</h1></header>
-<nav id="contents" class="toc"><h2>Contents</h2><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#capture">Capturing a receipt</a></li><li><a href="#capture-settings">Capture settings</a></li><li><a href="#review">Checking and correcting</a></li><li><a href="#items">Items and categories</a></li><li><a href="#archive">Receipt archive</a></li><li><a href="#recognition">Image-only capture</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Sending by e-mail</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#platforms">Differences between smartphone and Desktop</a></li></ol></nav>
+<nav id="contents" class="toc"><h2>Contents</h2><ol><li><a href="#getting-started">Getting started</a></li><li><a href="#capture">Capturing a receipt</a></li><li><a href="#capture-settings">Capture settings</a></li><li><a href="#review">Confirming and adding notes</a></li><li><a href="#items">Receipt notes</a></li><li><a href="#archive">Receipt archive</a></li><li><a href="#recognition">Image-only capture</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Sending by e-mail</a></li><li><a href="#privacy">Data and privacy</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#platforms">Differences between smartphone and Desktop</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Getting started</h1>
 <p>QgsReceipts photographs receipts, keeps them as original images in an archive on your device, lets you generate a PDF and send them by e-mail via Outlook / Microsoft 365, for example for an expense claim.</p>
@@ -117,49 +117,25 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <ol>
-<li>Press <bdi class="ui">▶ Start camera</bdi>.</li>
-<li>Show the whole receipt to the webcam, on a background that contrasts with the paper.</li>
+<li>Click <bdi class="ui">▶ Start camera</bdi>.</li>
+<li>Show the whole receipt to the webcam against a background that contrasts with the paper.</li>
 <li>The frame turns <strong>green</strong> when the receipt is steady.</li>
-<li>Depending on the <a href="#capture-modes">capture mode</a>, the receipt is captured by itself, after the review, or when you press <bdi class="ui">📷 Capture</bdi>.</li>
+<li>Confirm saving the original image or discard it.</li>
 </ol>
-<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Orange frame while the app aligns the receipt, green when it is ready" /></p>
-<p>A message at the top tells you what is happening, for example <bdi class="ui">Align and hold the receipt steady...</bdi> or <bdi class="ui">Frame the receipt against a contrasting background</bdi>.</p>
-<h2 id="capture-modes">Capture modes</h2>
-<p>The mode decides what happens when the frame turns green. Choose it in <bdi class="ui">Settings</bdi> › <bdi class="ui">Capture &amp; AI</bdi> › <bdi class="ui">Capture Mode</bdi>.</p>
-<table>
-<thead>
-<tr>
-<th>Mode</th>
-<th>When the frame is green</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><bdi class="ui">Quick auto</bdi></td>
-<td>The receipt is captured and saved at once; scanning goes on</td>
-</tr>
-<tr>
-<td><bdi class="ui">Quick manual</bdi></td>
-<td>The app waits for you to press the capture button, then saves directly</td>
-</tr>
-<tr>
-<td><bdi class="ui">With review</bdi></td>
-<td>The <a href="#review">review</a> screen opens: OK saves the receipt, <bdi class="ui">Cancel</bdi> discards it and scanning resumes</td>
-</tr>
-</tbody>
-</table>
-<p><bdi class="ui">With review</bdi> is the default mode: it is the safest when the data read must be checked straight away.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Orange frame while the app aligns the receipt, green when ready" /></p>
+<p>At the top a message tells you what is happening, for example <bdi class="ui">Align and hold the receipt steady...</bdi> or <bdi class="ui">Frame the receipt against a contrasting background</bdi>.</p>
+<h2 id="capture-modes">Confirmation after capture</h2>
+<p>When the frame turns green, the <a href="#review">confirmation</a> screen opens: with <strong>OK</strong> the original image is saved to the archive, with <bdi class="ui">Cancel</bdi> it is discarded and scanning resumes.</p>
 <h2>The same receipt twice</h2>
-<p>Every camera shot is compared with the last 3 receipts saved in the current scan. If it is the same receipt it is not captured, and <bdi class="ui">Receipt already captured: not saved again</bdi> appears at the top. This applies to every capture mode, not to imported images; a receipt discarded at checking can be framed again.</p>
-<p>The comparison runs on the device. At every shot the app reads the document number (for example “DOCUMENTO N. 0123-0045”) and the serial number of the cash register, often preceded by “RT”: when they match it is the same receipt, even framed differently. The reading happens also with the level that saves only the image; it serves the comparison; only the document number and the register serial number are kept with the receipt, not shown, to recognise it in the archive. When the number cannot be read the images are compared: two nearly identical receipts may then look like the same one. In that case stop the scan, start it again and capture the second one. Frame the bottom of the receipt too, where these numbers are usually printed. If the receipt is already in the archive and is not among the last 3, the app tells you and you choose whether to capture it again.</p>
+<p>During a continuous camera scan, each shot is compared with the last 3 receipts saved in the current session to avoid accidental duplicates; if a duplicate is detected, <bdi class="ui">Receipt already captured: not saved again</bdi> is shown. A receipt discarded during confirmation can be framed again.</p>
 <h2>Importing images</h2>
-<p>Press <bdi class="ui">🖼 Import file</bdi> and choose one or more files. Each image is cropped and read like a receipt captured with the webcam.</p>
+<p>Click <bdi class="ui">🖼 Import file</bdi> and pick one or more files. Each image is saved as an original image at the configured resolution.</p>
 <h2>Tips for a good capture</h2>
 <ul>
-<li>Lay the receipt on a dark, even surface: the edge of the paper is recognized more easily.</li>
-<li>Flatten the folds and avoid glare and shadows on the text; in low light use the torch.</li>
-<li>Frame the whole receipt, without cutting off the header or the total.</li>
-<li>Hold the device still until the frame turns green.</li>
+<li>Place the receipt on a dark, uniform surface: the paper edges are detected more reliably.</li>
+<li>Smooth out creases and avoid reflections and shadows across the text; in low light, use the torch.</li>
+<li>Frame the entire receipt without cutting off the header or the total.</li>
+<li>Hold the device steady until the frame turns green.</li>
 </ul>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>
 <section class="chapter"><h1 id="capture-settings">Capture settings</h1>
@@ -190,60 +166,21 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>
-<section class="chapter"><h1 id="review">Checking and correcting</h1>
-<p>In <bdi class="ui">With review</bdi> mode, the <bdi class="ui">Confirm Receipt</bdi> screen opens after each shot. At the top you see the thumbnail, the sequence number, the capture time and the recognizer used, with the outcome:</p>
+<section class="chapter"><h1 id="review">Confirming and adding notes</h1>
+<p>After each shot the <bdi class="ui">Confirm Receipt</bdi> screen opens, where you check the captured image before saving it to the archive.</p>
+<h2>What the screen shows</h2>
 <ul>
-<li><bdi class="ui">Verified</bdi>: the main data were read with confidence;</li>
-<li><bdi class="ui">Needs review</bdi>: at least one value, usually the amount or the date, should be checked.</li>
+<li><strong>Thumbnail</strong>: preview of the captured original image.</li>
+<li><strong>Progressive number</strong>: the number assigned to the receipt (<code>#</code>).</li>
+<li><strong>Capture date and time</strong>: when the shot was taken.</li>
+<li><strong><bdi class="ui">Notes</bdi></strong>: an optional free-text field to add a note.</li>
 </ul>
-<h2>The fields</h2>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><bdi class="ui">Final price</bdi></td>
-<td>The total paid. Decimals can be written with a comma or a dot</td>
-</tr>
-<tr>
-<td><bdi class="ui">Receipt date</bdi></td>
-<td>The date printed on the receipt</td>
-</tr>
-<tr>
-<td><bdi class="ui">Merchant</bdi></td>
-<td>The name of the shop or company</td>
-</tr>
-<tr>
-<td><bdi class="ui">Category</bdi></td>
-<td>Only in the detail: a free label for the whole receipt, for example an expense-claim category</td>
-</tr>
-<tr>
-<td><bdi class="ui">Notes</bdi></td>
-<td>A free note, for example the reason for the expense</td>
-</tr>
-</tbody>
-</table>
-<p>For a receipt captured as <bdi class="ui">Original image only</bdi> the screen shows only the thumbnail, the sequence number, the capture time and the notes: see <a href="#capture-settings">Capture level</a>.</p>
-<p>Correct what is needed, then press <strong>OK</strong> to save or <bdi class="ui">Cancel</bdi> to discard the receipt and resume scanning.</p>
-<p>The same fields can be changed at any time from the receipt <a href="#receipt-detail">detail</a>.</p>
-<h2>When reading is not enough</h2>
-<p>If the receipt is <bdi class="ui">Needs review</bdi> and you have set up a cloud AI recognizer, open the detail and press <bdi class="ui">Retry with AI</bdi>: the image is sent to the chosen provider and the fields are updated. A network connection is needed. See <a href="#recognition">Recognition</a>.</p>
+<p>QgsReceipts does not perform automatic data recognition on the receipt: no amount, receipt date, merchant or category fields appear, and there are no AI re-read buttons.</p>
+<p>Tap <strong>OK</strong> to save the receipt or <bdi class="ui">Cancel</bdi> to discard it and resume scanning. Notes can be edited at any time from the receipt's <a href="#receipt-detail">details</a>.</p>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>
-<section class="chapter"><h1 id="items">Items and categories</h1>
-<p>At the <bdi class="ui">Images + full data</bdi> level the app also reads the lines of the receipt: for each item a description, a price and a category. You find them in the <bdi class="ui">Purchased items</bdi> section of the review and of the detail.</p>
-<ul>
-<li>Tap a line to correct its description, price or category.</li>
-<li><bdi class="ui">Add item</bdi> adds a line that the reading missed.</li>
-<li>Below the list you see the sum of the items. If it does not match the <bdi class="ui">Final price</bdi> a warning appears: usually a line is missing or a price was misread.</li>
-</ul>
-<h2>Categories</h2>
-<p>The list of categories is fixed and translated into the app language:</p>
-<p><bdi class="ui">Groceries</bdi> · <bdi class="ui">Beverages</bdi> · <bdi class="ui">Household and cleaning</bdi> · <bdi class="ui">Personal care</bdi> · <bdi class="ui">Health</bdi> · <bdi class="ui">Clothing</bdi> · <bdi class="ui">Home and furnishing</bdi> · <bdi class="ui">Electronics</bdi> · <bdi class="ui">Transport and fuel</bdi> · <bdi class="ui">Dining out</bdi> · <bdi class="ui">Other</bdi></p>
-<p>An item the reading cannot classify stays <bdi class="ui">No category</bdi>.</p>
+<section class="chapter"><h1 id="items">Receipt notes</h1>
+<p>QgsReceipts saves exclusively the original receipt image without extracting line items, prices or categories.</p>
+<p>To record useful details (such as the expense reason), use the <strong><bdi class="ui">Notes</bdi></strong> field in the <a href="#review">confirmation</a> screen or in the <a href="#receipt-detail">receipt details</a>.</p>
 <p class="back"><a href="#contents">↑ Contents</a></p></section>
 <section class="chapter"><h1 id="archive">Receipt archive</h1>
 <p>The <bdi class="ui">Receipts</bdi> section lists all saved receipts, newest at the top.</p>

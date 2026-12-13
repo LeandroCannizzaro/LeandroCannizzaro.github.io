@@ -55,7 +55,7 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <body>
 <nav class="sitebar" dir="ltr" style="font-size:.92em;margin-bottom:14px"><a href="/qgsreceipts/">← QgsReceipts</a> · <a href="./">Android</a> · <strong>Desktop</strong><br><a lang="en" href="../en/desktop.html">English</a> · <strong lang="it">Italiano</strong></nav>
 <header><h1 class="manual-title">QgsReceipts · Manuale</h1></header>
-<nav id="contents" class="toc"><h2>Indice</h2><ol><li><a href="#getting-started">Primi passi</a></li><li><a href="#capture">Acquisire uno scontrino</a></li><li><a href="#capture-settings">Impostazioni di acquisizione</a></li><li><a href="#review">Verificare e correggere</a></li><li><a href="#items">Articoli e categorie</a></li><li><a href="#archive">Archivio degli scontrini</a></li><li><a href="#recognition">Acquisizione solo immagine</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Invio per e-mail</a></li><li><a href="#privacy">Dati e riservatezza</a></li><li><a href="#troubleshooting">Problemi frequenti</a></li><li><a href="#platforms">Differenze tra smartphone e Desktop</a></li></ol></nav>
+<nav id="contents" class="toc"><h2>Indice</h2><ol><li><a href="#getting-started">Primi passi</a></li><li><a href="#capture">Acquisire uno scontrino</a></li><li><a href="#capture-settings">Impostazioni di acquisizione</a></li><li><a href="#review">Confermare e annotare</a></li><li><a href="#items">Note sullo scontrino</a></li><li><a href="#archive">Archivio degli scontrini</a></li><li><a href="#recognition">Acquisizione solo immagine</a></li><li><a href="#pdf">PDF</a></li><li><a href="#email">Invio per e-mail</a></li><li><a href="#privacy">Dati e riservatezza</a></li><li><a href="#troubleshooting">Problemi frequenti</a></li><li><a href="#platforms">Differenze tra smartphone e Desktop</a></li></ol></nav>
 <main>
 <section class="chapter"><h1 id="getting-started">Primi passi</h1>
 <p>QgsReceipts fotografa gli scontrini, li conserva come immagini originali in un archivio sul dispositivo, permette di generare un PDF e di inviarli per e-mail tramite Outlook / Microsoft 365, per esempio per un rimborso spese.</p>
@@ -120,40 +120,16 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 <li>Premi <bdi class="ui">▶ Avvia camera</bdi>.</li>
 <li>Mostra alla webcam lo scontrino intero, su uno sfondo che contrasta con la carta.</li>
 <li>Il riquadro diventa <strong>verde</strong> quando lo scontrino è stabile.</li>
-<li>Secondo la <a href="#capture-modes">modalità di acquisizione</a>, lo scontrino viene acquisito da solo, dopo la verifica o quando premi <bdi class="ui">📷 Acquisisci</bdi>.</li>
+<li>Conferma il salvataggio dell'immagine originale o scartala.</li>
 </ol>
 <p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjYwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjI2MCI+DQogIDxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjYwIiByeD0iMTYiIGZpbGw9IiMzYTNkNDQiLz4NCiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTEwIDEzMCkiPg0KICAgIDxyZWN0IHg9IjYyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICAgIDxnIHN0cm9rZT0iI2I5YjRhNiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgICAgPGxpbmUgeDE9Ijc2IiB5MT0iNjIiIHgyPSIxNDQiIHkyPSI2MiIvPjxsaW5lIHgxPSI3NiIgeTE9Ijg0IiB4Mj0iMTI2IiB5Mj0iODQiLz4NCiAgICAgIDxsaW5lIHgxPSI3NiIgeTE9IjEwNiIgeDI9IjE0NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSI3NiIgeTE9IjEyOCIgeDI9IjExOCIgeTI9IjEyOCIvPg0KICAgICAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE0NCIgeTI9IjE5MCIvPg0KICAgIDwvZz4NCiAgPC9nPg0KICA8cG9seWdvbiBwb2ludHM9IjUyLDQ4IDE1MCwzMCAxNzAsMjE0IDcwLDIzMiIgZmlsbD0icmdiYSgyNDQsMTY2LDMwLDAuMTYpIiBzdHJva2U9IiNmNGE2MWUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iMTQgOCIvPg0KICA8cGF0aCBkPSJNMjAwIDEzMCBoNDAgbS0xMiAtMTIgbDEyIDEyIGwtMTIgMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHJlY3QgeD0iMjgyIiB5PSIzNiIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjE4OCIgZmlsbD0iI2Y3ZjRlYyIvPg0KICA8ZyBzdHJva2U9IiNiOWI0YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4NCiAgICA8bGluZSB4MT0iMjk2IiB5MT0iNjIiIHgyPSIzNjQiIHkyPSI2MiIvPjxsaW5lIHgxPSIyOTYiIHkxPSI4NCIgeDI9IjM0NiIgeTI9Ijg0Ii8+DQogICAgPGxpbmUgeDE9IjI5NiIgeTE9IjEwNiIgeDI9IjM2NCIgeTI9IjEwNiIvPjxsaW5lIHgxPSIyOTYiIHkxPSIxMjgiIHgyPSIzMzgiIHkyPSIxMjgiLz4NCiAgICA8bGluZSB4MT0iMzMwIiB5MT0iMTkwIiB4Mj0iMzY0IiB5Mj0iMTkwIi8+DQogIDwvZz4NCiAgPHJlY3QgeD0iMjc2IiB5PSIzMCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIyMDAiIGZpbGw9InJnYmEoMzksMTc0LDk2LDAuMikiIHN0cm9rZT0iIzI3YWU2MCIgc3Ryb2tlLXdpZHRoPSI1Ii8+DQogIDxjaXJjbGUgY3g9IjM4NCIgY3k9IjMwIiByPSIxNSIgZmlsbD0iIzI3YWU2MCIvPg0KICA8cGF0aCBkPSJNMzc2IDMwIGw2IDYgbDEwIC0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="Riquadro arancione mentre l'app allinea lo scontrino, verde quando è pronto" /></p>
 <p>In alto un messaggio indica cosa sta succedendo, per esempio <bdi class="ui">Allinea e tieni fermo lo scontrino...</bdi> oppure <bdi class="ui">Inquadra lo scontrino su uno sfondo contrastato</bdi>.</p>
-<h2 id="capture-modes">Modalità di acquisizione</h2>
-<p>La modalità decide cosa succede quando il riquadro diventa verde. Si sceglie in <bdi class="ui">Impostazioni</bdi> › <bdi class="ui">Acquisizione</bdi> › <bdi class="ui">Modalità di Acquisizione</bdi>.</p>
-<table>
-<thead>
-<tr>
-<th>Modalità</th>
-<th>Quando il riquadro è verde</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><bdi class="ui">Rapida automatica</bdi></td>
-<td>Lo scontrino viene acquisito e salvato subito; la scansione continua</td>
-</tr>
-<tr>
-<td><bdi class="ui">Rapida con conferma</bdi></td>
-<td>L'app aspetta che tu prema il pulsante di acquisizione, poi salva direttamente</td>
-</tr>
-<tr>
-<td><bdi class="ui">Con verifica</bdi></td>
-<td>Si apre la schermata di <a href="#review">verifica</a>: con OK lo scontrino viene salvato, con <bdi class="ui">Annulla</bdi> viene scartato e la scansione riprende</td>
-</tr>
-</tbody>
-</table>
-<p><bdi class="ui">Con verifica</bdi> è la modalità predefinita: è la più sicura quando i dati letti vanno controllati subito.</p>
+<h2 id="capture-modes">Conferma dopo lo scatto</h2>
+<p>Quando il riquadro diventa verde, si apre la schermata di <a href="#review">conferma</a>: con <strong>OK</strong> l'immagine originale viene salvata in archivio, con <bdi class="ui">Annulla</bdi> viene scartata e la scansione riprende.</p>
 <h2>Lo stesso scontrino due volte</h2>
-<p>Ogni scatto della fotocamera viene confrontato con gli ultimi 3 scontrini salvati nella scansione in corso. Se è lo stesso scontrino non viene acquisito e in alto compare <bdi class="ui">Scontrino già acquisito: non salvato di nuovo</bdi>. Vale per tutte le modalità di acquisizione, non per le immagini importate; uno scontrino scartato nella verifica si può inquadrare di nuovo.</p>
-<p>Il confronto avviene sul dispositivo. A ogni scatto l'app legge il numero del documento (per esempio «DOCUMENTO N. 0123-0045») e il numero di matricola del registratore di cassa, spesso preceduto da «RT»: se coincidono è lo stesso scontrino, anche inquadrato in modo diverso. La lettura avviene anche con il livello che salva solo l'immagine; serve al confronto; dello scontrino si conservano solo il numero del documento e la matricola, senza mostrarli, per riconoscerlo in archivio. Quando il numero non si legge, si confrontano le immagini: due scontrini quasi identici possono allora sembrare lo stesso. In quel caso ferma la scansione e riavviala, poi acquisisci il secondo. Inquadra anche il fondo dello scontrino, dove di solito sono stampati questi numeri. Se lo scontrino risulta già in archivio, e non è tra gli ultimi 3, l'app te lo segnala e scegli se acquisirlo di nuovo.</p>
+<p>Durante una scansione continua dalla fotocamera, ogni scatto viene confrontato con gli ultimi 3 scontrini salvati nella sessione in corso per evitare duplicati accidentali; in caso di duplicato compare <bdi class="ui">Scontrino già acquisito: non salvato di nuovo</bdi>. Uno scontrino scartato nella conferma può essere inquadrato di nuovo.</p>
 <h2>Importare immagini</h2>
-<p>Premi <bdi class="ui">🖼 Importa file</bdi> e scegli uno o più file. Ogni immagine viene ritagliata e letta come uno scontrino acquisito con la webcam.</p>
+<p>Premi <bdi class="ui">🖼 Importa file</bdi> e scegli uno o più file. Ogni immagine viene salvata come immagine originale alla risoluzione configurata.</p>
 <h2>Consigli per una buona acquisizione</h2>
 <ul>
 <li>Appoggia lo scontrino su un piano scuro e uniforme: il bordo della carta si riconosce meglio.</li>
@@ -190,60 +166,21 @@ html[dir="rtl"] a.external::after { content: " ↖"; }
 </tbody>
 </table>
 <p class="back"><a href="#contents">↑ Indice</a></p></section>
-<section class="chapter"><h1 id="review">Verificare e correggere</h1>
-<p>Con la modalità <bdi class="ui">Con verifica</bdi>, dopo ogni scatto si apre la schermata <bdi class="ui">Conferma Scontrino</bdi>. In alto vedi la miniatura, il numero progressivo, l'ora di acquisizione e il riconoscitore usato, con l'esito:</p>
+<section class="chapter"><h1 id="review">Confermare e annotare</h1>
+<p>Dopo ogni scatto si apre la schermata <bdi class="ui">Conferma Scontrino</bdi>, dove controlli l'immagine acquisita prima di salvarla in archivio.</p>
+<h2>Cosa mostra la schermata</h2>
 <ul>
-<li><bdi class="ui">Verificato</bdi>: i dati principali sono stati letti con sicurezza;</li>
-<li><bdi class="ui">Da verificare</bdi>: almeno un dato, di solito importo o data, va controllato.</li>
+<li><strong>Miniatura</strong>: l'anteprima dell'immagine originale acquisita.</li>
+<li><strong>Numero progressivo</strong>: il numero assegnato allo scontrino (<code>#</code>).</li>
+<li><strong>Data e ora di acquisizione</strong>: il momento dello scatto.</li>
+<li><strong><bdi class="ui">Note</bdi></strong>: un campo di testo libero per aggiungere un eventuale appunto (facoltativo).</li>
 </ul>
-<h2>I campi</h2>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Contenuto</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><bdi class="ui">Prezzo finale</bdi></td>
-<td>Il totale pagato. I decimali si scrivono con la virgola o con il punto</td>
-</tr>
-<tr>
-<td><bdi class="ui">Data scontrino</bdi></td>
-<td>La data stampata sullo scontrino</td>
-</tr>
-<tr>
-<td><bdi class="ui">Esercente</bdi></td>
-<td>Il nome del negozio o la ragione sociale</td>
-</tr>
-<tr>
-<td><bdi class="ui">Categoria</bdi></td>
-<td>Solo nel dettaglio: una voce libera per tutto lo scontrino, per esempio una voce di spesa del rimborso</td>
-</tr>
-<tr>
-<td><bdi class="ui">Note</bdi></td>
-<td>Un appunto libero, per esempio il motivo della spesa</td>
-</tr>
-</tbody>
-</table>
-<p>Per uno scontrino acquisito con <bdi class="ui">Solo immagine originale</bdi> la schermata mostra solo la miniatura, il numero progressivo, l'ora di acquisizione e le note: vedi <a href="#capture-settings">Livello di acquisizione</a>.</p>
-<p>Correggi ciò che serve, poi premi <strong>OK</strong> per salvare oppure <bdi class="ui">Annulla</bdi> per scartare lo scontrino e riprendere la scansione.</p>
-<p>Gli stessi campi si modificano in qualsiasi momento dal <a href="#receipt-detail">dettaglio</a> dello scontrino.</p>
-<h2>Quando la lettura non basta</h2>
-<p>Se lo scontrino è <bdi class="ui">Da verificare</bdi> e hai configurato un riconoscitore AI nel cloud, apri il dettaglio e premi <bdi class="ui">Riprova con AI</bdi>: l'immagine viene inviata al provider scelto e i campi vengono aggiornati. Serve la rete. Vedi <a href="#recognition">Riconoscimento</a>.</p>
+<p>QgsReceipts non esegue alcun riconoscimento automatico dei dati sullo scontrino: non compaiono campi di importo, data dello scontrino, esercente o categoria, né pulsanti di rilettura AI.</p>
+<p>Premi <strong>OK</strong> per salvare lo scontrino oppure <bdi class="ui">Annulla</bdi> per scartarlo e riprendere la scansione. Le note si possono modificare in qualsiasi momento dal <a href="#receipt-detail">dettaglio</a> dello scontrino.</p>
 <p class="back"><a href="#contents">↑ Indice</a></p></section>
-<section class="chapter"><h1 id="items">Articoli e categorie</h1>
-<p>Con il livello <bdi class="ui">Immagini + dati completi</bdi> l'app legge anche le righe dello scontrino: per ogni articolo una descrizione, un prezzo e una categoria. Le trovi nella sezione <bdi class="ui">Articoli acquistati</bdi> della verifica e del dettaglio.</p>
-<ul>
-<li>Tocca una riga per correggerne descrizione, prezzo o categoria.</li>
-<li><bdi class="ui">Aggiungi articolo</bdi> aggiunge una riga che la lettura ha saltato.</li>
-<li>Sotto l'elenco appare la somma degli articoli. Se non coincide con il <bdi class="ui">Prezzo finale</bdi> compare un avviso: di solito manca una riga o un prezzo è stato letto male.</li>
-</ul>
-<h2>Categorie</h2>
-<p>L'elenco delle categorie è fisso e tradotto nella lingua dell'app:</p>
-<p><bdi class="ui">Alimentari</bdi> · <bdi class="ui">Bevande</bdi> · <bdi class="ui">Casa e pulizia</bdi> · <bdi class="ui">Igiene e cura</bdi> · <bdi class="ui">Salute</bdi> · <bdi class="ui">Abbigliamento</bdi> · <bdi class="ui">Casa e arredo</bdi> · <bdi class="ui">Elettronica</bdi> · <bdi class="ui">Trasporti e carburante</bdi> · <bdi class="ui">Ristorazione</bdi> · <bdi class="ui">Altro</bdi></p>
-<p>Un articolo che la lettura non sa classificare resta <bdi class="ui">Senza categoria</bdi>.</p>
+<section class="chapter"><h1 id="items">Note sullo scontrino</h1>
+<p>QgsReceipts salva esclusivamente l'immagine originale dello scontrino senza estrarre articoli, prezzi o categorie.</p>
+<p>Per annotare dettagli utili (ad esempio il motivo della spesa) usa il campo <strong><bdi class="ui">Note</bdi></strong> nella schermata di <a href="#review">conferma</a> o nel <a href="#receipt-detail">dettaglio dello scontrino</a>.</p>
 <p class="back"><a href="#contents">↑ Indice</a></p></section>
 <section class="chapter"><h1 id="archive">Archivio degli scontrini</h1>
 <p>La sezione <bdi class="ui">Scontrini</bdi> elenca tutti gli scontrini salvati, i più recenti in alto.</p>
